@@ -134,13 +134,13 @@ def verify():
                           'bad thumbnail for ' + item)
                 inspect()
 
-            # finish switch and lid animation must repaint
-            page.locator('#variant-noir').first.click()
-            page.wait_for_timeout(250)
-            after_finish = canvas.screenshot()
-            page.locator('#lid').first.click()
-            page.wait_for_timeout(900)
-            check(canvas.screenshot() != after_finish, 'lid animation does not repaint')
+            # an option switch must repaint the live scene
+            before_switch = canvas.screenshot()
+            switch = next((s.get('click') for s in steps if s.get('click')), None)
+            check(switch, 'journey.json needs one option switch, for example {"click": "#variant-b"}')
+            page.locator(switch).first.click()
+            page.wait_for_timeout(320)
+            check(canvas.screenshot() != before_switch, 'option switch does not repaint the scene')
 
             perf = canvas.evaluate('c => c.vitrine.bench(24)')
             results.append(dict(viewport=[width, height], stages=stages, draws=len(expected),

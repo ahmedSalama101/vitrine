@@ -19,4 +19,12 @@ separate page does not satisfy it.
 - **When it fails.** Fix the build path, or deliver the source and what you could test, and state
   the obstacle. Do not fall back to an image generator.
 
-Read [SKILL.md](SKILL.md) for the working rules and [README.md](README.md) for the build path.
+## Read in this order
+
+1. [SKILL.md](SKILL.md) — the eight-step path, the rules and the delivery checklist.
+2. [README.md](README.md) — the mechanics: patches, materials, the viewer, the build.
+3. `references/` — intake, archetypes, concept lab, art direction, grading, benchmarks, studio
+   finish. Each is linked from the step that needs it.
+
+Nothing is delivered before `build`, `audit` and `verify` pass, and before the person has seen the
+images.

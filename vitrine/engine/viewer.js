@@ -20,7 +20,7 @@ window.vitrine = function (canvas, scene = window.VITRINE_SCENE, options = {}) {
   // Built the same way the C++ renderer builds it: a lat-long radiance map, blurred
   // copies for rougher reflections, and a cosine-convolved irradiance table. The two
   // renderers then agree because they are fed the same numbers, not similar ones.
-  const ENV_W = 256, ENV_H = 128, ENV_LEVELS = 5, ENV_SCALE = 24, IRR_SCALE = 4;
+  const ENV_W = 256, ENV_H = 128, ENV_LEVELS = 5, ENV_SCALE = 3.0, IRR_SCALE = 9;
   const ENV_W2 = 64, ENV_H2 = 32;
 
   function envRadiance(d) {
@@ -219,8 +219,8 @@ window.vitrine = function (canvas, scene = window.VITRINE_SCENE, options = {}) {
     'uniform sampler2D shadowMap; uniform float shadowTexel;',
     'uniform sampler2D envMap; uniform sampler2D irrMap;',
     'const float PI = 3.14159265;',
-    'const float ENV_SCALE = 24.0;',
-    'const float IRR_SCALE = 4.0;',
+    'const float ENV_SCALE = 3.0;',
+    'const float IRR_SCALE = 9.0;',
     'const float ENV_LEVELS = 5.0;',
     'vec2 latlong(vec3 d){ float u = atan(-d.z, d.x) / 6.2831853; if(u < 0.) u += 1.;',
     '  return vec2(u, acos(clamp(d.y,-1.,1.)) / 3.14159265); }',
@@ -255,13 +255,13 @@ window.vitrine = function (canvas, scene = window.VITRINE_SCENE, options = {}) {
     '    float NoH = max(dot(n,h),0.), VoH = max(dot(v,h),0.);',
     '    vec3 F = fresnel(f0,VoH);',
     '    float spec = D_GGX(NoH,a)*G_Smith(NoV,NoL,a)/(4.*NoV*NoL+1e-6);',
-    '    color += (F*spec + (1.-F)*(1.-metal)*albedo/PI) * (NoL*vis*3.1);',
+    '    color += (F*spec + (1.-F)*(1.-metal)*albedo/PI) * (NoL*vis*4.2);',
     '  }',
-    '  color += albedo*(1.-metal)*(max(dot(n,fillDir),0.)*.55/PI);',
+    '  color += albedo*(1.-metal)*(max(dot(n,fillDir),0.)*1.15/PI);',
     '  vec3 r = reflect(-v,n);',
     '  vec3 irr = texture(irrMap, latlong(n)).rgb * IRR_SCALE;',
     '  vec3 pre = textureLod(envMap, latlong(r), clamp(rough,0.,1.) * (ENV_LEVELS - 1.)).rgb * ENV_SCALE;',
-    '  float scale = 1. - rough*.5, bias = rough*.10;',
+    '  float scale = 1. - rough*.5, bias = rough*.045;',
     '  color += albedo*(1.-metal)*irr/PI + pre*(f0*scale + vec3(bias));',
     '  color *= exposure;',
     '  color = clamp((color*(2.51*color+.03))/(color*(2.43*color+.59)+.14),0.,1.);',

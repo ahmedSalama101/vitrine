@@ -1,0 +1,62 @@
+{
+  "hero": {
+    "size": [
+      1200,
+      1200
+    ],
+    "distance": 3.45,
+    "yaw": 0.62,
+    "pitch": 0.17,
+    "samples": 2,
+    "exposure": 1.02,
+    "progress": 1
+  },
+  "frame": {
+    "size": [
+      720,
+      720
+    ],
+    "distance": 3.45,
+    "yaw": 0.62,
+    "pitch": 0.17,
+    "samples": 2,
+    "exposure": 1.02,
+    "progress": 0
+  },
+  "low": {
+    "size": [
+      720,
+      720
+    ],
+    "distance": 3.35,
+    "yaw": 0.3,
+    "pitch": 0.02,
+    "samples": 2,
+    "exposure": 1.02,
+    "progress": 1
+  },
+  "side": {
+    "size": [
+      720,
+      720
+    ],
+    "distance": 3.15,
+    "yaw": -0.62,
+    "pitch": -0.04,
+    "samples": 2,
+    "exposure": 1.02,
+    "progress": 0.55
+  },
+  "top": {
+    "size": [
+      720,
+      720
+    ],
+    "distance": 3.35,
+    "yaw": 0.9,
+    "pitch": 0.2,
+    "samples": 2,
+    "exposure": 1.02,
+    "progress": 1
+  }
+}

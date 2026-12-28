@@ -1,0 +1,3 @@
+[{"stage": "catalog", "items": ["low", "side", "top"]},
+ {"stage": "detail", "click": "#assemble", "items": ["frame"]},
+ {"stage": "cart", "items": ["low", "side", "top"]}]
