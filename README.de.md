@@ -19,7 +19,7 @@ Nichts wird heruntergeladen, nichts von einem Modell erzeugt, und die Bilder ver
 
 - Das Skill-Paket, bereit zum Anhängen an einen Agenten: [`VITRINE-SKILL.zip`](VITRINE-SKILL.zip).
 - Dieselben Dateien, lesbar: [`vitrine/`](vitrine/).
-- Drei vollständige Beispiele in [`examples/`](examples/): ein Stuhl, der sich zusammensetzt, eine Kerze, die abbrennt, ein Ring mit zwei Schliffen.
+- Sechs Beispiele in [`examples/`](examples/): ein Eis-Shop, ein Portfolio und eine Baufirma als vollständige Seiten, dazu ein Stuhl, der sich zusammensetzt, eine Kerze, die abbrennt, und ein Ring mit zwei Schliffen.
 
 > **Ehrlicher Hinweis zur Demo.** Preise, Warenkorb und Bezahlung im Beispiel sind illustrativ; es wird nichts berechnet oder versendet. Alle Produktbilder, auch der Banner oben, rendert `vitrine/engine/render.cpp` während `python build.py`.
 
@@ -41,23 +41,34 @@ Nichts wird heruntergeladen, nichts von einem Modell erzeugt, und die Bilder ver
 <a name="see"></a>
 ## 🖼️ 1. Erst sehen, dann lesen
 
-Beide Aufnahmen stammen aus dem Beispiel-Shop dieses Repositorys, aufgenommen nach dem Bau unter Linux mit `g++` und dem Prüflauf. Es sind keine Entwürfe.
+Drei vollständige Seiten liegen in diesem Repository: ein Shop, ein Portfolio und eine Firmenseite. Jede wurde unter Linux mit `g++` gebaut, geprüft und bei 1440 px und 390 px Ende zu Ende durchlaufen. Die Bilder unten stammen aus diesen Läufen, nicht aus Entwürfen.
+
+### Drei vollständige Seiten, mit dem Skill gebaut
+
+Jede Seite lief durch den ganzen Weg: Seitentyp, geschriebenes Konzept, Art Direction, Bau, `build` / `audit` / `verify`, dann eine benotete Kritik. Nichts davon ist von Hand gezeichnet oder von einem Modell erzeugt: jedes Bild ist ein Render der C++-Geometrie in der `product.cpp` des jeweiligen Beispiels.
+
+| Typ | Die Idee | Was sich bewegt | Dateien |
+| --- | --- | --- | --- |
+| **Shop**<br><sub>Gelato</sub> | Ein Becher, der vor dir entsteht. Die gewählte Sorte ändert Farbe **und** Form der Kugel; die Anzahl fügt eine echte dritte Kugel mit eigener Neigung hinzu. | Sortenfelder, Kugel-Regler, Warenkorb | [`examples/gelato`](examples/gelato) · <img src="assets/gelato.png" width="220" alt="Eis-Shop"> |
+| **Portfolio**<br><sub>Index</sub> | Vier Platten und eine Kugel: geschlossen eine Skulptur, geöffnet wird jede Platte ein Projekt im Index. Ruhig und redaktionell, ohne Preise, ohne Warenkorb. | Ziehen zum Drehen, Leertaste öffnet den Index, die Zeilen treiben die Trennung | [`examples/portfolio`](examples/portfolio) · <img src="assets/portfolio.png" width="220" alt="Portfolio-Seite"> |
+| **Firma**<br><sub>Sections</sub> | Ein Betonskelett, das so ankommt, wie eine Baustelle es baut: sechs Decken auf dem Fundament gestapelt, vier Stützen stehen, der gestrichene Kern sitzt. Ein Klick, und jede Decke steigt der Reihe nach auf. | Skelett bauen, ziehen zum Drehen, Etagenzähler | [`examples/sections`](examples/sections) · <img src="assets/sections.png" width="220" alt="Baufirmen-Seite"> |
+
+Jeder Beispielordner enthält `product.cpp` (die Geometrie), `views.json` (die Kameras), `journey.json` (den Weg, den die Prüfung geht) und `design.md` (das geschriebene Konzept, die verworfenen Alternativen, das Einzigartigkeits-Gate und die Benotung). Kopiere die vier Dateien in eine Arbeitskopie dieses Pakets und führe `python3 build.py && python3 audit.py && python3 verify.py` aus, um dieselben Zahlen zu erhalten.
+
+| Beispiel | Dreiecke | Bau | Langsamstes Bild (1440) | Benotung |
+| --- | --- | --- | --- | --- |
+| Gelato | 52.752 | 2,30 s | 89,7 ms | 78 / 100 |
+| Portfolio | 41.616 | 3,41 s | 78,0 ms | 79 / 100 |
+| Sections | 79.904 | 2,72 s | 193,0 ms | 82 / 100 |
+
+<sub>Software-GL auf einer Maschine. Eine echte GPU ist deutlich schneller; das sind gemessene Zahlen, keine Schätzungen.</sub>
 
 <p align="center">
-  <img src="assets/example-desktop.png" alt="Beispiel-Shop bei 1440 px: Live-3D-Ansicht, Finishes, Warenkorb" width="100%">
+  <img src="assets/example-desktop.png" alt="Beispiel-Shop bei 1440 px" width="100%">
+  <img src="assets/example-mobile.png" alt="Beispiel-Shop bei 390 px" width="42%">
 </p>
 
-<p align="center"><sub>Die Live-Ansicht bei 1440 px. Das Gefäß im Bild zeichnet WebGL 2; die drei Katalogkarten darunter sind PNGs aus dem C++-Renderer.</sub></p>
-
-<p align="center">
-  <img src="assets/example-mobile.png" alt="Beispiel-Shop bei 390 px" width="52%">
-</p>
-
-<p align="center">
-  <img src="assets/example-exploded.png" alt="exploded view" width="100%">
-</p>
-
-<p align="center"><sub>Explosionsansicht: die fünf gedrehten Teile trennen sich entlang ihrer eigenen Achsen, gesteuert von einem Fortschrittswert. Dieselbe Seite nach einem Klick. Jedes Teil bewegt sich aus derselben Szene, aus der die Renderings stammen.</sub></p>
+<p align="center"><sub>Die früheren Beispiele bleiben, wie sie sind: <b>Cartesian</b>, ein Stuhl aus sechzehn Teilen, <b>Ember No. 3</b>, eine Kerze, deren Wachs sich in einer einzigen Verschiebung verbraucht, und <b>Lattice</b>, ein Ring in zwei Schliffen aus derselben Quelle. Jedes Teil trägt seine eigene Bewegung und Achse, sodass ein Fortschrittswert den Stapel in seine Fugen führt.</sub></p>
 
 <a name="what"></a>
 ## 🧠 2. Was VITRINE ist
