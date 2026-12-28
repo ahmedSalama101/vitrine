@@ -6,7 +6,7 @@
 <a href="README.md">العربية</a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md"><b>Türkçe</b></a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a>
 </sub></p>
 
-# 🧊 Saql: etkileşimli 3D mağazalar… yalnızca koddan
+# 🧊 Vitrine: etkileşimli 3D mağazalar… yalnızca koddan
 
 **📺 YouTube'daki bölüm: [Python Arabic kanalında izleyin](https://youtu.be/JKZITJka0wk)**
 
@@ -14,7 +14,7 @@
 
 Bu depo, bölümde söz verdiğimiz şey:
 
-- «Saql» beceri paketi, bölümde Codex'e eklediğimiz hâliyle: [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip).
+- «Vitrine» beceri paketi, bölümde Codex'e eklediğimiz hâliyle: [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip).
 - Aynı dosyalar, kullanmadan önce okumanız için [`skill/`](skill/) klasöründe açık.
 - Makinenizde denemeye hazır küçük bir örnek: [`example/`](example/) klasöründe üç yüzeyden bir lamba.
 - Bölümdeki beş mağazanın bağlantıları, kendiniz deneyin diye.
@@ -22,7 +22,7 @@ Bu depo, bölümde söz verdiğimiz şey:
 ## 📑 İçindekiler
 
 1. [Mağazaları kendiniz deneyin](#stores)
-2. [«Saql» nedir?](#what)
+2. [«Vitrine» nedir?](#what)
 3. [Bölümdeki gibi Codex'te başlayın](#codex)
 4. [Mağazanızı Hostinger Connector ile Hostinger'da yayınlayın](#hostinger)
 5. [Aynı beceri, ücretsiz bir ajanla: OpenCode](#opencode)
@@ -52,7 +52,7 @@ Bir de bölümde Codex'in gözünüzün önünde yaptığı ve sonra Hostinger i
 > Bunlar tanıtım mağazaları: fiyatlar ve sepet yalnızca gösterim içindir, gerçek ödeme yoktur. «Mawj One» sesi bir simülasyondur, hoparlör yalıtımının gerçek testi değildir.
 
 <a name="what"></a>
-## 🧠 2. «Saql» nedir?
+## 🧠 2. «Vitrine» nedir?
 
 Beceri, bir kodlama ajanının (Codex, Claude Code veya OpenCode) başlamadan önce okuduğu talimatlar ve küçük bir motordur. İlk kuralı basit: **hiçbir aşamada görsel üretici yok.** Sayfadaki her görsel ve her model <bdi>C++</bdi> kodundan çıkar.
 
@@ -69,12 +69,12 @@ Beceri, bir kodlama ajanının (Codex, Claude Code veya OpenCode) başlamadan ö
 
 <p align="center"><img src="images/codex.jpg" alt="Beceriyi Codex'e ekleyip lamba mağazası istemek" width="70%"></p>
 
-1. Bu depodan [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip) dosyasını indirin.
+1. Bu depodan [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip) dosyasını indirin.
 2. [Codex](https://openai.com/codex/) içinde yeni ve boş bir proje açın.
 3. Dosyayı ekleyin ve isteğinizi yazın, iki kelime olsa bile: «lamba mağazası».
 4. Derleme bitene kadar bekleyin, sonra yerel önizlemeyi açıp mağazayı deneyin.
 
-İkinci bir yol var: [`skill/`](skill/) klasörünün içeriğini projenizin köküne kopyalayın. İçinde Codex için `AGENTS.md`, Claude Code için `CLAUDE.md` ve `GEMINI.md` bulacaksınız; hepsi `SKILL.md` dosyasını gösterir. Ayrıca `.agents/skills/saql` ve `.claude/skills/saql` içinde hazır bir beceri kopyası var.
+İkinci bir yol var: [`skill/`](skill/) klasörünün içeriğini projenizin köküne kopyalayın. İçinde Codex için `AGENTS.md`, Claude Code için `CLAUDE.md` ve `GEMINI.md` bulacaksınız; hepsi `SKILL.md` dosyasını gösterir. Ayrıca `.agents/skills/vitrine` ve `.claude/skills/vitrine` içinde hazır bir beceri kopyası var.
 
 **Makinenizde gerekenler:** Python 3 ve g++, clang++ veya MSVC gibi bir <bdi>C++17</bdi> derleyicisi. Belirli bir derleyiciyi göstermek için `CXX` değişkenini ayarlayın. Dış kütüphane yok, indirme yok. Yalnızca `verify.py` içindeki otomatik kontrol Playwright ister.
 
@@ -142,19 +142,19 @@ Bu örneği Linux'ta g++ ve Python 3 ile denedik: derleme `generated/hero.png` v
 ## 📁 8. Depo içeriği
 
 ```
-saql-3d-stores/
-├── SAQL-CPP-ONLY-NO-IMAGEGEN.zip   paket, bölümde eklediğimiz hâliyle
+vitrine-3d-stores/
+├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   paket, bölümde eklediğimiz hâliyle
 ├── skill/                          aynı paket, okumaya açık
 │   ├── SKILL.md                    beceri talimatları
 │   ├── README.md                   motor ve doğrulama rehberi
 │   ├── AGENTS.md · CLAUDE.md · GEMINI.md
 │   ├── build.py · native.py        derleme ve işleme
 │   ├── audit.py · verify.py        varlık ve sayfa kontrolleri
-│   ├── engine/                     saql.hpp · render.cpp · viewer.js
+│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
 │   ├── references/studio-polish.md
 │   ├── agents/openai.yaml
-│   ├── .agents/skills/saql/        Codex için kopya
-│   └── .claude/skills/saql/        Claude Code için kopya
+│   ├── .agents/skills/vitrine/        Codex için kopya
+│   └── .claude/skills/vitrine/        Claude Code için kopya
 ├── example/                        lamba örneği
 │   ├── product.cpp
 │   ├── views.json
@@ -175,6 +175,6 @@ saql-3d-stores/
 
 - İşinize yaradıysa depoya ⭐ verin; bir hata bulursanız ya da iyileştirme öneriniz varsa Issue açın.
 - Kanalı [Patreon](https://www.patreon.com/pythonation) veya [PayPal](https://www.paypal.me/pythonation) üzerinden destekleyin.
-- Bizi izleyin: [YouTube](https://www.youtube.com/@PythonArab) · [X](https://x.com/python_ar) · [Instagram](https://www.instagram.com/python.ar/) · [TikTok](https://www.tiktok.com/@pythonation) · [LinkedIn](https://www.linkedin.com/company/pythonation/) · [Facebook](https://facebook.com/pythonation)
+- Bizi izleyin: [GitHub](https://github.com/ahmedSalama101/vitrine)
 
 İlk hangi mağazayı kuracaksınız? Bölümün yorumlarında yazın.

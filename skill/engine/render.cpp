@@ -1,7 +1,7 @@
 // Native C++17 CPU renderer. Input: little-endian indexed mesh + camera.
 // Output: straight-alpha sRGB RGBA8. Only the lossless file container is packed externally.
-#define SAQL_RENDERER
-#include "saql.hpp"
+#define VITRINE_RENDERER
+#include "vitrine.hpp"
 #include <vector>
 #include <algorithm>
 #include <cstdint>
@@ -9,7 +9,7 @@
 #include <io.h>
 #include <fcntl.h>
 #endif
-using namespace saql;
+using namespace vitrine;
 using namespace std;
 template<typename T> T get(){T x;if(fread(&x,sizeof x,1,stdin)!=1) exit(3);return x;}
 float f(){return get<float>();}

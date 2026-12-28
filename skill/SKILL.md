@@ -1,5 +1,5 @@
 ---
-name: saql
+name: vitrine
 description: >-
   صمّم واجهة تفاعلية دون استخدام أدوات توليد الصور في أي مرحلة. All product and scene imagery must come from native C++ rendering. No image generation tools, including for hero, catalog, thumbnails, backgrounds or delegated work. Use WebGL 2 for live interaction.
 ---

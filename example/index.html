@@ -33,7 +33,7 @@
 <script>
 const canvas = document.querySelector('#product');
 let view = null, yaw = .3, shade = 0xE8D9B5;
-try { view = saql(canvas); } catch (e) {
+try { view = vitrine(canvas); } catch (e) {
   canvas.style.display = 'none';
   document.querySelector('.fallback').style.display = 'block';
 }

@@ -6,7 +6,7 @@
 <a href="README.md">العربية</a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md"><b>Bahasa Indonesia</b></a>
 </sub></p>
 
-# 🧊 Saql: toko 3D interaktif… dari kode saja
+# 🧊 Vitrine: toko 3D interaktif… dari kode saja
 
 **📺 Episode di YouTube: [tonton di kanal Python Arabic](https://youtu.be/JKZITJka0wk)**
 
@@ -14,7 +14,7 @@ Pernah melihat toko yang produknya terbuka di depan Anda, berputar dengan mouse,
 
 Repositori ini adalah yang kami janjikan di episode:
 
-- Paket skill "Saql" persis seperti yang kami lampirkan ke Codex di episode: [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip).
+- Paket skill "Vitrine" persis seperti yang kami lampirkan ke Codex di episode: [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip).
 - Berkas yang sama, terbuka di folder [`skill/`](skill/) supaya Anda baca sebelum memakainya.
 - Contoh kecil siap dicoba di komputer Anda: lampu dari tiga permukaan di folder [`example/`](example/).
 - Tautan kelima toko dari episode untuk Anda coba sendiri.
@@ -22,7 +22,7 @@ Repositori ini adalah yang kami janjikan di episode:
 ## 📑 Daftar isi
 
 1. [Coba tokonya sendiri](#stores)
-2. [Apa itu "Saql"?](#what)
+2. [Apa itu "Vitrine"?](#what)
 3. [Mulai di Codex seperti di episode](#codex)
 4. [Terbitkan toko Anda di Hostinger lewat Hostinger Connector](#hostinger)
 5. [Skill yang sama dengan agen gratis: OpenCode](#opencode)
@@ -52,7 +52,7 @@ Dan toko yang dibangun Codex di depan Anda dalam episode lalu diterbitkan lewat 
 > Ini toko demo: harga dan keranjang hanya untuk tampilan, dan tidak ada pembayaran sungguhan. Suara "Mawj One" adalah simulasi, bukan uji nyata isolasi speaker.
 
 <a name="what"></a>
-## 🧠 2. Apa itu "Saql"?
+## 🧠 2. Apa itu "Vitrine"?
 
 Skill adalah berkas instruksi dan mesin kecil yang dibaca agen coding (Codex, Claude Code, atau OpenCode) sebelum mulai. Aturan pertamanya sederhana: **tidak ada generator gambar di tahap mana pun.** Setiap gambar dan setiap model di halaman keluar dari kode <bdi>C++</bdi>.
 
@@ -69,12 +69,12 @@ Skill adalah berkas instruksi dan mesin kecil yang dibaca agen coding (Codex, Cl
 
 <p align="center"><img src="images/codex.jpg" alt="Melampirkan skill di Codex dan meminta toko lampu" width="70%"></p>
 
-1. Unduh [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip) dari repositori ini.
+1. Unduh [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip) dari repositori ini.
 2. Buka proyek kosong baru di [Codex](https://openai.com/codex/).
 3. Lampirkan berkasnya dan tulis permintaan Anda, walau hanya dua kata: "toko lampu".
 4. Tunggu build selesai, lalu buka pratinjau lokal dan coba tokonya.
 
-Ada cara kedua: salin isi folder [`skill/`](skill/) ke akar proyek Anda. Di dalamnya ada `AGENTS.md` untuk Codex, `CLAUDE.md` untuk Claude Code, dan `GEMINI.md`, semuanya menunjuk ke `SKILL.md`. Ada juga salinan skill siap pakai di `.agents/skills/saql` dan `.claude/skills/saql`.
+Ada cara kedua: salin isi folder [`skill/`](skill/) ke akar proyek Anda. Di dalamnya ada `AGENTS.md` untuk Codex, `CLAUDE.md` untuk Claude Code, dan `GEMINI.md`, semuanya menunjuk ke `SKILL.md`. Ada juga salinan skill siap pakai di `.agents/skills/vitrine` dan `.claude/skills/vitrine`.
 
 **Yang Anda butuhkan di komputer:** Python 3 dan kompiler <bdi>C++17</bdi> seperti g++, clang++ atau MSVC. Untuk menunjuk kompiler tertentu, setel variabel `CXX`. Tanpa pustaka eksternal dan tanpa unduhan. Hanya pemeriksaan otomatis di `verify.py` yang memerlukan Playwright.
 
@@ -142,19 +142,19 @@ Kami menguji contoh ini di Linux dengan g++ dan Python 3: build menghasilkan `ge
 ## 📁 8. Isi repositori
 
 ```
-saql-3d-stores/
-├── SAQL-CPP-ONLY-NO-IMAGEGEN.zip   paket persis seperti yang kami lampirkan di episode
+vitrine-3d-stores/
+├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   paket persis seperti yang kami lampirkan di episode
 ├── skill/                          paket yang sama, terbuka untuk dibaca
 │   ├── SKILL.md                    instruksi skill
 │   ├── README.md                   panduan mesin dan verifikasi
 │   ├── AGENTS.md · CLAUDE.md · GEMINI.md
 │   ├── build.py · native.py        build dan render
 │   ├── audit.py · verify.py        pemeriksaan aset dan halaman
-│   ├── engine/                     saql.hpp · render.cpp · viewer.js
+│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
 │   ├── references/studio-polish.md
 │   ├── agents/openai.yaml
-│   ├── .agents/skills/saql/        salinan untuk Codex
-│   └── .claude/skills/saql/        salinan untuk Claude Code
+│   ├── .agents/skills/vitrine/        salinan untuk Codex
+│   └── .claude/skills/vitrine/        salinan untuk Claude Code
 ├── example/                        contoh lampu
 │   ├── product.cpp
 │   ├── views.json
@@ -175,6 +175,6 @@ saql-3d-stores/
 
 - Beri ⭐ pada repositori jika bermanfaat, dan buka Issue jika menemukan kesalahan atau punya perbaikan.
 - Dukung kanalnya di [Patreon](https://www.patreon.com/pythonation) atau [PayPal](https://www.paypal.me/pythonation).
-- Ikuti kami: [YouTube](https://www.youtube.com/@PythonArab) · [X](https://x.com/python_ar) · [Instagram](https://www.instagram.com/python.ar/) · [TikTok](https://www.tiktok.com/@pythonation) · [LinkedIn](https://www.linkedin.com/company/pythonation/) · [Facebook](https://facebook.com/pythonation)
+- Ikuti kami: [GitHub](https://github.com/ahmedSalama101/vitrine)
 
 Toko apa yang akan Anda bangun pertama? Tulis di komentar episode.

@@ -6,7 +6,7 @@
 <a href="README.md">العربية</a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md"><b>हिन्दी</b></a> · <a href="README.id.md">Bahasa Indonesia</a>
 </sub></p>
 
-# 🧊 Saql: सिर्फ़ कोड से बनी इंटरैक्टिव 3D दुकानें
+# 🧊 Vitrine: सिर्फ़ कोड से बनी इंटरैक्टिव 3D दुकानें
 
 **📺 YouTube पर एपिसोड: [Python Arabic चैनल पर देखिए](https://youtu.be/JKZITJka0wk)**
 
@@ -14,7 +14,7 @@
 
 यह रिपॉज़िटरी वही है जिसका वादा हमने एपिसोड में किया था:
 
-- «Saql» स्किल पैकेज ठीक वैसा ही जैसा हमने एपिसोड में Codex के साथ जोड़ा था: [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip)।
+- «Vitrine» स्किल पैकेज ठीक वैसा ही जैसा हमने एपिसोड में Codex के साथ जोड़ा था: [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip)।
 - वही फ़ाइलें [`skill/`](skill/) फ़ोल्डर में खुली, ताकि इस्तेमाल से पहले पढ़ सकें।
 - अपनी मशीन पर आज़माने के लिए एक छोटा उदाहरण: तीन सतहों से बना लैंप [`example/`](example/) फ़ोल्डर में।
 - एपिसोड की पाँच दुकानों के लिंक, ताकि आप ख़ुद आज़मा सकें।
@@ -22,7 +22,7 @@
 ## 📑 विषय-सूची
 
 1. [दुकानें ख़ुद आज़माइए](#stores)
-2. [«Saql» क्या है?](#what)
+2. [«Vitrine» क्या है?](#what)
 3. [एपिसोड की तरह Codex में शुरू कीजिए](#codex)
 4. [Hostinger Connector से अपनी दुकान Hostinger पर छापिए](#hostinger)
 5. [वही स्किल एक मुफ़्त एजेंट के साथ: OpenCode](#opencode)
@@ -52,7 +52,7 @@
 > ये प्रदर्शन दुकानें हैं: कीमतें और बैग सिर्फ़ दिखाने के लिए हैं, कोई असली भुगतान नहीं होता। «Mawj One» की आवाज़ एक अनुकरण है, स्पीकर के आइसोलेशन का असली परीक्षण नहीं।
 
 <a name="what"></a>
-## 🧠 2. «Saql» क्या है?
+## 🧠 2. «Vitrine» क्या है?
 
 स्किल निर्देशों का एक समूह और एक छोटा इंजन है जिसे कोडिंग एजेंट (Codex, Claude Code या OpenCode) शुरू करने से पहले पढ़ता है। इसका पहला नियम सरल है: **किसी भी चरण में इमेज जनरेटर नहीं।** पेज की हर तस्वीर और हर मॉडल <bdi>C++</bdi> कोड से निकलता है।
 
@@ -69,12 +69,12 @@
 
 <p align="center"><img src="images/codex.jpg" alt="Codex में स्किल जोड़कर लैंप की दुकान माँगना" width="70%"></p>
 
-1. इस रिपॉज़िटरी से [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip) डाउनलोड कीजिए।
+1. इस रिपॉज़िटरी से [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip) डाउनलोड कीजिए।
 2. [Codex](https://openai.com/codex/) में एक ख़ाली नया प्रोजेक्ट खोलिए।
 3. फ़ाइल जोड़िए और अपना अनुरोध लिखिए, चाहे दो शब्द हों: «लैंप की दुकान»।
 4. बिल्ड पूरा होने का इंतज़ार कीजिए, फिर लोकल प्रीव्यू खोलकर दुकान आज़माइए।
 
-दूसरा तरीक़ा भी है: [`skill/`](skill/) फ़ोल्डर की सामग्री अपने प्रोजेक्ट की जड़ में कॉपी कीजिए। वहाँ Codex के लिए `AGENTS.md`, Claude Code के लिए `CLAUDE.md` और `GEMINI.md` मिलेंगे, सब `SKILL.md` की ओर इशारा करते हैं। `.agents/skills/saql` और `.claude/skills/saql` में स्किल की तैयार प्रति भी है।
+दूसरा तरीक़ा भी है: [`skill/`](skill/) फ़ोल्डर की सामग्री अपने प्रोजेक्ट की जड़ में कॉपी कीजिए। वहाँ Codex के लिए `AGENTS.md`, Claude Code के लिए `CLAUDE.md` और `GEMINI.md` मिलेंगे, सब `SKILL.md` की ओर इशारा करते हैं। `.agents/skills/vitrine` और `.claude/skills/vitrine` में स्किल की तैयार प्रति भी है।
 
 **आपकी मशीन पर क्या चाहिए:** Python 3 और <bdi>C++17</bdi> कंपाइलर जैसे g++, clang++ या MSVC। कोई ख़ास कंपाइलर चुनने के लिए `CXX` वेरिएबल सेट कीजिए। कोई बाहरी लाइब्रेरी नहीं और कोई डाउनलोड नहीं। सिर्फ़ `verify.py` की स्वचालित जाँच को Playwright चाहिए।
 
@@ -142,19 +142,19 @@ python -m http.server 8000
 ## 📁 8. रिपॉज़िटरी की सामग्री
 
 ```
-saql-3d-stores/
-├── SAQL-CPP-ONLY-NO-IMAGEGEN.zip   वही पैकेज जो एपिसोड में जोड़ा था
+vitrine-3d-stores/
+├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   वही पैकेज जो एपिसोड में जोड़ा था
 ├── skill/                          वही पैकेज, पढ़ने के लिए खुला
 │   ├── SKILL.md                    स्किल के निर्देश
 │   ├── README.md                   इंजन और जाँच की गाइड
 │   ├── AGENTS.md · CLAUDE.md · GEMINI.md
 │   ├── build.py · native.py        बिल्ड और रेंडर
 │   ├── audit.py · verify.py        एसेट और पेज की जाँच
-│   ├── engine/                     saql.hpp · render.cpp · viewer.js
+│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
 │   ├── references/studio-polish.md
 │   ├── agents/openai.yaml
-│   ├── .agents/skills/saql/        Codex के लिए प्रति
-│   └── .claude/skills/saql/        Claude Code के लिए प्रति
+│   ├── .agents/skills/vitrine/        Codex के लिए प्रति
+│   └── .claude/skills/vitrine/        Claude Code के लिए प्रति
 ├── example/                        लैंप का उदाहरण
 │   ├── product.cpp
 │   ├── views.json
@@ -175,6 +175,6 @@ saql-3d-stores/
 
 - अगर काम आया तो रिपॉज़िटरी को ⭐ दीजिए, और कोई ग़लती या सुधार हो तो Issue खोलिए।
 - चैनल को [Patreon](https://www.patreon.com/pythonation) या [PayPal](https://www.paypal.me/pythonation) पर सहयोग दीजिए।
-- हमें फ़ॉलो कीजिए: [YouTube](https://www.youtube.com/@PythonArab) · [X](https://x.com/python_ar) · [Instagram](https://www.instagram.com/python.ar/) · [TikTok](https://www.tiktok.com/@pythonation) · [LinkedIn](https://www.linkedin.com/company/pythonation/) · [Facebook](https://facebook.com/pythonation)
+- हमें फ़ॉलो कीजिए: [GitHub](https://github.com/ahmedSalama101/vitrine)
 
 आप पहली दुकान कौन-सी बनाएँगे? एपिसोड की टिप्पणियों में बताइए।

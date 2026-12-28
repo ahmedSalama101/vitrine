@@ -6,7 +6,7 @@
 <a href="README.md">العربية</a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md"><b>日本語</b></a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a>
 </sub></p>
 
-# 🧊 Saql: コードだけで作るインタラクティブな 3D ストア
+# 🧊 Vitrine: コードだけで作るインタラクティブな 3D ストア
 
 **📺 YouTube のエピソード：[Python Arabic チャンネルで見る](https://youtu.be/JKZITJka0wk)**
 
@@ -14,7 +14,7 @@
 
 このリポジトリは、エピソードで約束したものです：
 
-- エピソードで Codex に添付したそのままの「Saql」スキルパッケージ：[`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip)。
+- エピソードで Codex に添付したそのままの「Vitrine」スキルパッケージ：[`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip)。
 - 同じファイルを [`skill/`](skill/) フォルダに開いてあります。使う前に読めます。
 - 自分のマシンで試せる小さな例：3 つの曲面でできたランプが [`example/`](example/) フォルダにあります。
 - エピソードの 5 つのストアへのリンク。自分で試せます。
@@ -22,7 +22,7 @@
 ## 📑 目次
 
 1. [ストアを自分で試す](#stores)
-2. [「Saql」とは](#what)
+2. [「Vitrine」とは](#what)
 3. [エピソードと同じく Codex で始める](#codex)
 4. [Hostinger Connector で Hostinger に公開する](#hostinger)
 5. [同じスキルを無料のエージェントで：OpenCode](#opencode)
@@ -52,7 +52,7 @@
 > これらはデモ用のストアです。価格とカートは表示のみで、実際の支払いはありません。「Mawj One」の音はシミュレーションで、スピーカーの遮音の実際のテストではありません。
 
 <a name="what"></a>
-## 🧠 2. 「Saql」とは
+## 🧠 2. 「Vitrine」とは
 
 スキルとは、コーディングエージェント（Codex、Claude Code、OpenCode）が始める前に読む指示と小さなエンジンのことです。最初のルールは単純です：**どの段階でも画像生成は使わない。** ページのすべての画像とすべてのモデルは <bdi>C++</bdi> のコードから出てきます。
 
@@ -69,12 +69,12 @@
 
 <p align="center"><img src="images/codex.jpg" alt="Codex にスキルを添付してランプのストアを頼む" width="70%"></p>
 
-1. このリポジトリから [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip) をダウンロードします。
+1. このリポジトリから [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip) をダウンロードします。
 2. [Codex](https://openai.com/codex/) で空の新規プロジェクトを開きます。
 3. ファイルを添付し、二言でもいいので依頼を書きます：「ランプのストア」。
 4. ビルドが終わるのを待ち、ローカルプレビューを開いてストアを試します。
 
-もうひとつの方法： [`skill/`](skill/) フォルダの中身をプロジェクトのルートにコピーします。Codex 用の `AGENTS.md`、Claude Code 用の `CLAUDE.md`、`GEMINI.md` があり、どれも `SKILL.md` を指しています。`.agents/skills/saql` と `.claude/skills/saql` にスキルの複製も入っています。
+もうひとつの方法： [`skill/`](skill/) フォルダの中身をプロジェクトのルートにコピーします。Codex 用の `AGENTS.md`、Claude Code 用の `CLAUDE.md`、`GEMINI.md` があり、どれも `SKILL.md` を指しています。`.agents/skills/vitrine` と `.claude/skills/vitrine` にスキルの複製も入っています。
 
 **マシンに必要なもの：** Python 3 と <bdi>C++17</bdi> コンパイラ（g++、clang++、MSVC など）。特定のコンパイラを指定するには `CXX` 変数を設定します。外部ライブラリもダウンロードも不要です。`verify.py` の自動チェックだけは Playwright が必要です。
 
@@ -142,19 +142,19 @@ python -m http.server 8000
 ## 📁 8. リポジトリの中身
 
 ```
-saql-3d-stores/
-├── SAQL-CPP-ONLY-NO-IMAGEGEN.zip   エピソードで添付したそのままのパッケージ
+vitrine-3d-stores/
+├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   エピソードで添付したそのままのパッケージ
 ├── skill/                          同じパッケージを読める形で
 │   ├── SKILL.md                    スキルの指示
 │   ├── README.md                   エンジンと検証のガイド
 │   ├── AGENTS.md · CLAUDE.md · GEMINI.md
 │   ├── build.py · native.py        ビルドとレンダリング
 │   ├── audit.py · verify.py        アセットとページの検査
-│   ├── engine/                     saql.hpp · render.cpp · viewer.js
+│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
 │   ├── references/studio-polish.md
 │   ├── agents/openai.yaml
-│   ├── .agents/skills/saql/        Codex 用の複製
-│   └── .claude/skills/saql/        Claude Code 用の複製
+│   ├── .agents/skills/vitrine/        Codex 用の複製
+│   └── .claude/skills/vitrine/        Claude Code 用の複製
 ├── example/                        ランプの例
 │   ├── product.cpp
 │   ├── views.json
@@ -175,6 +175,6 @@ saql-3d-stores/
 
 - 役に立ったらリポジトリに ⭐ を、誤りや改善点があれば Issue を開いてください。
 - [Patreon](https://www.patreon.com/pythonation) か [PayPal](https://www.paypal.me/pythonation) でチャンネルを支援できます。
-- フォロー：[YouTube](https://www.youtube.com/@PythonArab) · [X](https://x.com/python_ar) · [Instagram](https://www.instagram.com/python.ar/) · [TikTok](https://www.tiktok.com/@pythonation) · [LinkedIn](https://www.linkedin.com/company/pythonation/) · [Facebook](https://facebook.com/pythonation)
+- フォロー：[GitHub](https://github.com/ahmedSalama101/vitrine)
 
 最初に作るストアはどれですか。エピソードのコメントで教えてください。

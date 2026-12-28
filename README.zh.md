@@ -6,7 +6,7 @@
 <a href="README.md">العربية</a> · <a href="README.en.md">English</a> · <a href="README.zh.md"><b>简体中文</b></a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a>
 </sub></p>
 
-# 🧊 Saql：交互式 3D 商店……只用代码
+# 🧊 Vitrine：交互式 3D 商店……只用代码
 
 **📺 YouTube 上的这期节目：[在 Python Arabic 频道观看](https://youtu.be/JKZITJka0wk)**
 
@@ -14,7 +14,7 @@
 
 这个仓库就是我们在节目里承诺的东西：
 
-- 与节目中附给 Codex 完全相同的「Saql」技能包：[`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip)。
+- 与节目中附给 Codex 完全相同的「Vitrine」技能包：[`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip)。
 - 同样的文件在 [`skill/`](skill/) 目录里敞开，用之前可以先读。
 - 一个可以在你自己机器上跑的小例子：三张曲面做的台灯，在 [`example/`](example/) 目录里。
 - 节目中五个商店的链接，你可以自己试。
@@ -22,7 +22,7 @@
 ## 📑 目录
 
 1. [自己试试这些商店](#stores)
-2. [「Saql」是什么？](#what)
+2. [「Vitrine」是什么？](#what)
 3. [像节目里那样在 Codex 里开始](#codex)
 4. [通过 Hostinger Connector 把商店发布到 Hostinger](#hostinger)
 5. [同一个技能，免费的代理：OpenCode](#opencode)
@@ -52,7 +52,7 @@
 > 这些是演示商店：价格和购物车只作展示，没有真实支付。「Mawj One」的声音是模拟，不是对音箱隔音的真实测试。
 
 <a name="what"></a>
-## 🧠 2. 「Saql」是什么？
+## 🧠 2. 「Vitrine」是什么？
 
 技能是一份指令加一个小引擎，编程代理（Codex、Claude Code 或 OpenCode）在开始前读它。它的第一条规则很简单：**任何阶段都没有图像生成器。** 页面上的每张图和每个模型都出自 <bdi>C++</bdi> 代码。
 
@@ -69,12 +69,12 @@
 
 <p align="center"><img src="images/codex.jpg" alt="在 Codex 里附上技能并要一个台灯商店" width="70%"></p>
 
-1. 从这个仓库下载 [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip)。
+1. 从这个仓库下载 [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip)。
 2. 在 [Codex](https://openai.com/codex/) 里打开一个空的新项目。
 3. 附上文件并写下你的要求，哪怕只有两个词：「台灯商店」。
 4. 等构建结束，然后打开本地预览，试试这个商店。
 
-还有第二种方式：把 [`skill/`](skill/) 目录的内容复制到你项目的根目录。里面有给 Codex 的 `AGENTS.md`、给 Claude Code 的 `CLAUDE.md` 和 `GEMINI.md`，全都指向 `SKILL.md`。里面还有现成的技能副本：`.agents/skills/saql` 和 `.claude/skills/saql`。
+还有第二种方式：把 [`skill/`](skill/) 目录的内容复制到你项目的根目录。里面有给 Codex 的 `AGENTS.md`、给 Claude Code 的 `CLAUDE.md` 和 `GEMINI.md`，全都指向 `SKILL.md`。里面还有现成的技能副本：`.agents/skills/vitrine` 和 `.claude/skills/vitrine`。
 
 **你机器上需要的：** Python 3 和一个 <bdi>C++17</bdi> 编译器，比如 g++、clang++ 或 MSVC。要指定编译器路径就用 `CXX` 变量。没有外部库，也不需要下载。只有 `verify.py` 里的自动检查需要 Playwright。
 
@@ -142,19 +142,19 @@ python -m http.server 8000
 ## 📁 8. 仓库内容
 
 ```
-saql-3d-stores/
-├── SAQL-CPP-ONLY-NO-IMAGEGEN.zip   与节目中附件完全相同的包
+vitrine-3d-stores/
+├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   与节目中附件完全相同的包
 ├── skill/                          同样的包，敞开可读
 │   ├── SKILL.md                    技能指令
 │   ├── README.md                   引擎与验证指南
 │   ├── AGENTS.md · CLAUDE.md · GEMINI.md
 │   ├── build.py · native.py        构建与渲染
 │   ├── audit.py · verify.py        资源与页面检查
-│   ├── engine/                     saql.hpp · render.cpp · viewer.js
+│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
 │   ├── references/studio-polish.md
 │   ├── agents/openai.yaml
-│   ├── .agents/skills/saql/        给 Codex 的副本
-│   └── .claude/skills/saql/        给 Claude Code 的副本
+│   ├── .agents/skills/vitrine/        给 Codex 的副本
+│   └── .claude/skills/vitrine/        给 Claude Code 的副本
 ├── example/                        台灯例子
 │   ├── product.cpp
 │   ├── views.json
@@ -175,6 +175,6 @@ saql-3d-stores/
 
 - 如果对你有用，给仓库一个 ⭐；发现错误或有改进，开一个 Issue。
 - 在 [Patreon](https://www.patreon.com/pythonation) 或 [PayPal](https://www.paypal.me/pythonation) 支持频道。
-- 关注我们：[YouTube](https://www.youtube.com/@PythonArab) · [X](https://x.com/python_ar) · [Instagram](https://www.instagram.com/python.ar/) · [TikTok](https://www.tiktok.com/@pythonation) · [LinkedIn](https://www.linkedin.com/company/pythonation/) · [Facebook](https://facebook.com/pythonation)
+- 关注我们：[GitHub](https://github.com/ahmedSalama101/vitrine)
 
 你会先建哪个商店？在节目评论里告诉我们。

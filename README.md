@@ -15,7 +15,7 @@
 
 هذا المستودع هو ما وعدناكم به في الحلقة:
 
-- حزمة السكيل «صَقْل» كما أرفقناها لـ Codex في الحلقة: [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip).
+- حزمة السكيل «صَقْل» كما أرفقناها لـ Codex في الحلقة: [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip).
 - الملفات نفسها مفتوحة في المجلد [`skill/`](skill/) لتقرأها قبل أن تستخدمها.
 - مثال صغير جاهز للتجربة على جهازك: أباجورة من ثلاثة أسطح في المجلد [`example/`](example/).
 - روابط المتاجر الخمسة من الحلقة لتجرّبها بنفسك.
@@ -70,12 +70,12 @@
 
 <p align="center"><img src="images/codex.jpg" alt="نرفق السكيل في Codex ونكتب متجر أباجورة" width="70%"></p>
 
-1. حمّل الملف [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip) من هذا المستودع.
+1. حمّل الملف [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip) من هذا المستودع.
 2. افتح مشروعًا جديدًا فارغًا في [Codex](https://openai.com/codex/).
 3. أرفق الملف واكتب طلبك، ولو كان كلمتين فقط: «متجر أباجورة».
 4. انتظر حتى ينتهي البناء، ثم افتح المعاينة المحلية وجرّب المتجر.
 
-وهناك طريقة ثانية: انسخ محتوى المجلد [`skill/`](skill/) إلى جذر مشروعك. ستجد فيه `AGENTS.md` لـ Codex و`CLAUDE.md` لـ Claude Code و`GEMINI.md`، وكلها تشير إلى `SKILL.md`. وفيه أيضًا نسخة جاهزة من السكيل في `.agents/skills/saql` و`.claude/skills/saql`.
+وهناك طريقة ثانية: انسخ محتوى المجلد [`skill/`](skill/) إلى جذر مشروعك. ستجد فيه `AGENTS.md` لـ Codex و`CLAUDE.md` لـ Claude Code و`GEMINI.md`، وكلها تشير إلى `SKILL.md`. وفيه أيضًا نسخة جاهزة من السكيل في `.agents/skills/vitrine` و`.claude/skills/vitrine`.
 
 **ما تحتاجه على جهازك:** Python 3 ومترجم <bdi>C++17</bdi> مثل g++ أو clang++ أو MSVC. لتحديد مسار المترجم استخدم المتغير `CXX`. لا مكتبات خارجية ولا تحميلات. الفحص الآلي في `verify.py` وحده يحتاج Playwright.
 
@@ -143,19 +143,19 @@ python -m http.server 8000
 ## 📁 8. محتوى المستودع
 
 ```
-saql-3d-stores/
-├── SAQL-CPP-ONLY-NO-IMAGEGEN.zip   الحزمة كما أرفقناها في الحلقة
+vitrine-3d-stores/
+├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   الحزمة كما أرفقناها في الحلقة
 ├── skill/                          الحزمة نفسها مفتوحة للقراءة
 │   ├── SKILL.md                    تعليمات السكيل
 │   ├── README.md                   دليل المحرّك والتحقق
 │   ├── AGENTS.md · CLAUDE.md · GEMINI.md
 │   ├── build.py · native.py        البناء والتصيير
 │   ├── audit.py · verify.py        فحص الأصول والصفحة
-│   ├── engine/                     saql.hpp · render.cpp · viewer.js
+│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
 │   ├── references/studio-polish.md
 │   ├── agents/openai.yaml
-│   ├── .agents/skills/saql/        نسخة لـ Codex
-│   └── .claude/skills/saql/        نسخة لـ Claude Code
+│   ├── .agents/skills/vitrine/        نسخة لـ Codex
+│   └── .claude/skills/vitrine/        نسخة لـ Claude Code
 ├── example/                        مثال الأباجورة
 │   ├── product.cpp
 │   ├── views.json
@@ -176,6 +176,6 @@ saql-3d-stores/
 
 - ضع ⭐ للمستودع إذا أفادك، وافتح Issue إذا وجدت خطأً أو عندك تحسين.
 - ادعم القناة على [Patreon](https://www.patreon.com/pythonation) أو [PayPal](https://www.paypal.me/pythonation).
-- تابعنا: [YouTube](https://www.youtube.com/@PythonArab) · [X](https://x.com/python_ar) · [Instagram](https://www.instagram.com/python.ar/) · [TikTok](https://www.tiktok.com/@pythonation) · [LinkedIn](https://www.linkedin.com/company/pythonation/) · [Facebook](https://facebook.com/pythonation)
+- تابعنا: [GitHub](https://github.com/ahmedSalama101/vitrine)
 
 ما المتجر الذي ستبنيه أولًا؟ اكتب لنا في تعليقات الحلقة.

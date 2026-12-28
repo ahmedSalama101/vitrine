@@ -6,7 +6,7 @@
 <a href="README.md">العربية</a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md"><b>Português</b></a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a>
 </sub></p>
 
-# 🧊 Saql: lojas 3D interativas… só com código
+# 🧊 Vitrine: lojas 3D interativas… só com código
 
 **📺 O episódio no YouTube: [assista no canal Python Arabic](https://youtu.be/JKZITJka0wk)**
 
@@ -14,7 +14,7 @@ Já viu uma loja em que a peça se abre na sua frente, gira com o mouse e muda d
 
 Este repositório é o que prometemos no episódio:
 
-- O pacote da skill "Saql" exatamente como o anexamos ao Codex no episódio: [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip).
+- O pacote da skill "Vitrine" exatamente como o anexamos ao Codex no episódio: [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip).
 - Os mesmos arquivos, abertos na pasta [`skill/`](skill/) para você ler antes de usar.
 - Um exemplo pequeno pronto para rodar na sua máquina: um abajur de três superfícies na pasta [`example/`](example/).
 - Os links das cinco lojas do episódio para você experimentar.
@@ -22,7 +22,7 @@ Este repositório é o que prometemos no episódio:
 ## 📑 Sumário
 
 1. [Experimente as lojas você mesmo](#stores)
-2. [O que é o "Saql"?](#what)
+2. [O que é o "Vitrine"?](#what)
 3. [Começar no Codex como no episódio](#codex)
 4. [Publicar sua loja na Hostinger pelo Hostinger Connector](#hostinger)
 5. [A mesma skill com um agente gratuito: OpenCode](#opencode)
@@ -52,7 +52,7 @@ E a loja que o Codex construiu na sua frente no episódio e depois publicou pela
 > Estas são lojas de demonstração: preços e carrinho são só para exibição e não há pagamento real. O som do "Mawj One" é uma simulação, não um teste real do isolamento da caixa.
 
 <a name="what"></a>
-## 🧠 2. O que é o "Saql"?
+## 🧠 2. O que é o "Vitrine"?
 
 Uma skill é um conjunto de instruções e um motor pequeno que um agente de código (Codex, Claude Code ou OpenCode) lê antes de começar. A primeira regra é simples: **nenhum gerador de imagens em nenhuma etapa.** Cada imagem e cada modelo da página sai de código <bdi>C++</bdi>.
 
@@ -69,12 +69,12 @@ Uma skill é um conjunto de instruções e um motor pequeno que um agente de có
 
 <p align="center"><img src="images/codex.jpg" alt="Anexar a skill no Codex e pedir uma loja de abajures" width="70%"></p>
 
-1. Baixe [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip) deste repositório.
+1. Baixe [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip) deste repositório.
 2. Abra um projeto novo e vazio no [Codex](https://openai.com/codex/).
 3. Anexe o arquivo e escreva seu pedido, mesmo que sejam duas palavras: "loja de abajures".
 4. Espere a build terminar, abra a prévia local e experimente a loja.
 
-Há um segundo caminho: copie o conteúdo da pasta [`skill/`](skill/) para a raiz do seu projeto. Você vai encontrar `AGENTS.md` para o Codex, `CLAUDE.md` para o Claude Code e `GEMINI.md`, todos apontando para `SKILL.md`. Também há uma cópia pronta da skill em `.agents/skills/saql` e `.claude/skills/saql`.
+Há um segundo caminho: copie o conteúdo da pasta [`skill/`](skill/) para a raiz do seu projeto. Você vai encontrar `AGENTS.md` para o Codex, `CLAUDE.md` para o Claude Code e `GEMINI.md`, todos apontando para `SKILL.md`. Também há uma cópia pronta da skill em `.agents/skills/vitrine` e `.claude/skills/vitrine`.
 
 **O que você precisa na sua máquina:** Python 3 e um compilador <bdi>C++17</bdi> como g++, clang++ ou MSVC. Para indicar um compilador específico, defina a variável `CXX`. Sem bibliotecas externas e sem downloads. Só a verificação automática em `verify.py` precisa do Playwright.
 
@@ -142,19 +142,19 @@ Testamos este exemplo no Linux com g++ e Python 3: a build produz `generated/her
 ## 📁 8. Conteúdo do repositório
 
 ```
-saql-3d-stores/
-├── SAQL-CPP-ONLY-NO-IMAGEGEN.zip   o pacote exatamente como anexamos no episódio
+vitrine-3d-stores/
+├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   o pacote exatamente como anexamos no episódio
 ├── skill/                          o mesmo pacote, aberto para leitura
 │   ├── SKILL.md                    as instruções da skill
 │   ├── README.md                   o guia do motor e da verificação
 │   ├── AGENTS.md · CLAUDE.md · GEMINI.md
 │   ├── build.py · native.py        build e renderização
 │   ├── audit.py · verify.py        checagens de assets e da página
-│   ├── engine/                     saql.hpp · render.cpp · viewer.js
+│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
 │   ├── references/studio-polish.md
 │   ├── agents/openai.yaml
-│   ├── .agents/skills/saql/        cópia para o Codex
-│   └── .claude/skills/saql/        cópia para o Claude Code
+│   ├── .agents/skills/vitrine/        cópia para o Codex
+│   └── .claude/skills/vitrine/        cópia para o Claude Code
 ├── example/                        o exemplo do abajur
 │   ├── product.cpp
 │   ├── views.json
@@ -175,6 +175,6 @@ saql-3d-stores/
 
 - Dê uma ⭐ ao repositório se ele ajudou, e abra uma Issue se encontrar um erro ou tiver uma melhoria.
 - Apoie o canal no [Patreon](https://www.patreon.com/pythonation) ou no [PayPal](https://www.paypal.me/pythonation).
-- Siga a gente: [YouTube](https://www.youtube.com/@PythonArab) · [X](https://x.com/python_ar) · [Instagram](https://www.instagram.com/python.ar/) · [TikTok](https://www.tiktok.com/@pythonation) · [LinkedIn](https://www.linkedin.com/company/pythonation/) · [Facebook](https://facebook.com/pythonation)
+- Siga a gente: [GitHub](https://github.com/ahmedSalama101/vitrine)
 
 Qual loja você vai construir primeiro? Conte nos comentários do episódio.

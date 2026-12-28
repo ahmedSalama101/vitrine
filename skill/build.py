@@ -45,9 +45,9 @@ def encode(x): return json.dumps(x,allow_nan=False,separators=(',',':'))
 data['build']=hashlib.sha256(encode(data).encode()).hexdigest()[:16]
 with tempfile.TemporaryDirectory(dir=root) as d:
     assets=render(root,compile_cpp(root/'engine/render.cpp',d),data,out)
-(out/'scene.js').write_text('window.SAQL_SCENE='+encode(data)+';\n',encoding='utf8')
+(out/'scene.js').write_text('window.VITRINE_SCENE='+encode(data)+';\n',encoding='utf8')
 report=dict(input=source.name,compiler=Path(cxx).name,build=data['build'],parts=sorted(ids),vertices=vertices,triangles=triangles)
 report['assets']=assets
-report['sources']={k:digest((root/k).read_bytes()) for k in ['product.cpp','views.json','engine/saql.hpp','engine/render.cpp','engine/viewer.js','native.py','build.py','generated/scene.js']}
+report['sources']={k:digest((root/k).read_bytes()) for k in ['product.cpp','views.json','engine/vitrine.hpp','engine/render.cpp','engine/viewer.js','native.py','build.py','generated/scene.js']}
 (out/'build.json').write_text(json.dumps(report,indent=2),encoding='utf8')
 print(encode(report))

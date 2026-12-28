@@ -6,7 +6,7 @@
 <a href="README.md">العربية</a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md"><b>한국어</b></a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a>
 </sub></p>
 
-# 🧊 Saql: 코드만으로 만드는 인터랙티브 3D 스토어
+# 🧊 Vitrine: 코드만으로 만드는 인터랙티브 3D 스토어
 
 **📺 YouTube 에피소드: [Python Arabic 채널에서 보기](https://youtu.be/JKZITJka0wk)**
 
@@ -14,7 +14,7 @@
 
 이 저장소는 에피소드에서 약속한 것입니다:
 
-- 에피소드에서 Codex에 첨부한 그대로의 「Saql」 스킬 패키지: [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip).
+- 에피소드에서 Codex에 첨부한 그대로의 「Vitrine」 스킬 패키지: [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip).
 - 같은 파일을 [`skill/`](skill/) 폴더에 열어 두었습니다. 쓰기 전에 읽어 보세요.
 - 내 컴퓨터에서 바로 시험할 수 있는 작은 예제: 세 개의 곡면으로 만든 램프가 [`example/`](example/) 폴더에 있습니다.
 - 에피소드의 다섯 스토어 링크. 직접 시험해 보세요.
@@ -22,7 +22,7 @@
 ## 📑 목차
 
 1. [스토어를 직접 시험해 보기](#stores)
-2. [「Saql」이란](#what)
+2. [「Vitrine」이란](#what)
 3. [에피소드처럼 Codex에서 시작하기](#codex)
 4. [Hostinger Connector로 Hostinger에 배포하기](#hostinger)
 5. [같은 스킬을 무료 에이전트로: OpenCode](#opencode)
@@ -52,7 +52,7 @@
 > 이 스토어들은 데모입니다. 가격과 장바구니는 보여 주기 위한 것이고 실제 결제는 없습니다. 「Mawj One」의 소리는 시뮬레이션이며 스피커 차음의 실제 시험은 아닙니다.
 
 <a name="what"></a>
-## 🧠 2. 「Saql」이란
+## 🧠 2. 「Vitrine」이란
 
 스킬은 코딩 에이전트(Codex, Claude Code, OpenCode)가 시작 전에 읽는 지시와 작은 엔진입니다. 첫 규칙은 간단합니다: **어떤 단계에서도 이미지 생성기를 쓰지 않습니다.** 페이지의 모든 그림과 모든 모델은 <bdi>C++</bdi> 코드에서 나옵니다.
 
@@ -69,12 +69,12 @@
 
 <p align="center"><img src="images/codex.jpg" alt="Codex에 스킬을 첨부하고 램프 스토어를 요청하기" width="70%"></p>
 
-1. 이 저장소에서 [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip)을 내려받습니다.
+1. 이 저장소에서 [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip)을 내려받습니다.
 2. [Codex](https://openai.com/codex/)에서 비어 있는 새 프로젝트를 엽니다.
 3. 파일을 첨부하고 요청을 적습니다. 두 단어여도 됩니다: 「램프 스토어」.
 4. 빌드가 끝날 때까지 기다린 뒤 로컬 미리보기를 열어 스토어를 만져 봅니다.
 
-두 번째 방법도 있습니다: [`skill/`](skill/) 폴더의 내용을 프로젝트 루트로 복사하세요. Codex용 `AGENTS.md`, Claude Code용 `CLAUDE.md`, `GEMINI.md`가 있고 모두 `SKILL.md`를 가리킵니다. `.agents/skills/saql`과 `.claude/skills/saql`에 스킬 사본도 들어 있습니다.
+두 번째 방법도 있습니다: [`skill/`](skill/) 폴더의 내용을 프로젝트 루트로 복사하세요. Codex용 `AGENTS.md`, Claude Code용 `CLAUDE.md`, `GEMINI.md`가 있고 모두 `SKILL.md`를 가리킵니다. `.agents/skills/vitrine`과 `.claude/skills/vitrine`에 스킬 사본도 들어 있습니다.
 
 **내 컴퓨터에 필요한 것:** Python 3와 <bdi>C++17</bdi> 컴파일러(g++, clang++ 또는 MSVC). 특정 컴파일러를 지정하려면 `CXX` 변수를 설정하세요. 외부 라이브러리도, 내려받을 것도 없습니다. `verify.py`의 자동 검사만 Playwright가 필요합니다.
 
@@ -142,19 +142,19 @@ python -m http.server 8000
 ## 📁 8. 저장소 구성
 
 ```
-saql-3d-stores/
-├── SAQL-CPP-ONLY-NO-IMAGEGEN.zip   에피소드에서 첨부한 그대로의 패키지
+vitrine-3d-stores/
+├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   에피소드에서 첨부한 그대로의 패키지
 ├── skill/                          같은 패키지, 읽을 수 있게 열어 둠
 │   ├── SKILL.md                    스킬 지시
 │   ├── README.md                   엔진과 검증 안내
 │   ├── AGENTS.md · CLAUDE.md · GEMINI.md
 │   ├── build.py · native.py        빌드와 렌더링
 │   ├── audit.py · verify.py        자산과 페이지 검사
-│   ├── engine/                     saql.hpp · render.cpp · viewer.js
+│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
 │   ├── references/studio-polish.md
 │   ├── agents/openai.yaml
-│   ├── .agents/skills/saql/        Codex용 사본
-│   └── .claude/skills/saql/        Claude Code용 사본
+│   ├── .agents/skills/vitrine/        Codex용 사본
+│   └── .claude/skills/vitrine/        Claude Code용 사본
 ├── example/                        램프 예제
 │   ├── product.cpp
 │   ├── views.json
@@ -175,6 +175,6 @@ saql-3d-stores/
 
 - 도움이 되었다면 저장소에 ⭐를, 오류나 개선점이 있으면 Issue를 열어 주세요.
 - [Patreon](https://www.patreon.com/pythonation) 또는 [PayPal](https://www.paypal.me/pythonation)에서 채널을 후원할 수 있습니다.
-- 팔로우: [YouTube](https://www.youtube.com/@PythonArab) · [X](https://x.com/python_ar) · [Instagram](https://www.instagram.com/python.ar/) · [TikTok](https://www.tiktok.com/@pythonation) · [LinkedIn](https://www.linkedin.com/company/pythonation/) · [Facebook](https://facebook.com/pythonation)
+- 팔로우: [GitHub](https://github.com/ahmedSalama101/vitrine)
 
 가장 먼저 만들 스토어는 무엇인가요? 에피소드 댓글에 알려 주세요.

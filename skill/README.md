@@ -8,7 +8,7 @@ Use C++ for every rendered asset, from the first screen to the last. Do not call
 
 ## ربط المنتج بالمحرّك
 
-1. أنشئ `product.cpp` بجوار `build.py`. ضمّن `#include "engine/saql.hpp"` واكتب `void product(saql::Scene& s)` فقط. نقطة الدخول في الترويسة. استخدم `s.patch(id,nu,nv,rgb,rough,metal,pivot,travel,axis,angle,P)` لكل سطح. تعيد `P(u,v)` متّجهاً من نوع `saql::V` على مجال [0,1]². المحور Y للأعلى، والكاميرا في اتجاه +Z تنظر للأصل، والزاوية بالراديان. عرّف كل سطح باسم فريد بحروف لاتينية أو أرقام أو شرطة أو شرطة سفلية. أضف الخامات والمفاصل والظلال المناسبة للمنتج.
+1. أنشئ `product.cpp` بجوار `build.py`. ضمّن `#include "engine/vitrine.hpp"` واكتب `void product(vitrine::Scene& s)` فقط. نقطة الدخول في الترويسة. استخدم `s.patch(id,nu,nv,rgb,rough,metal,pivot,travel,axis,angle,P)` لكل سطح. تعيد `P(u,v)` متّجهاً من نوع `vitrine::V` على مجال [0,1]². المحور Y للأعلى، والكاميرا في اتجاه +Z تنظر للأصل، والزاوية بالراديان. عرّف كل سطح باسم فريد بحروف لاتينية أو أرقام أو شرطة أو شرطة سفلية. أضف الخامات والمفاصل والظلال المناسبة للمنتج.
 2. أنشئ `views.json` كما في المثال أدناه، ثم شغّل `python build.py` أو `python3 build.py`. يمكن تحديد مسار المترجم عبر `CXX`. يقرأ البرنامج المصدر ويجمعه ويشغّله ويتحقق من الشبكة ثم يُنتج `generated/scene.js` و`generated/build.json` وملفات PNG من مصيّر C++. افحص أي مصدر غير موثوق قبل تشغيله.
 3. اربط المشهد بالواجهة. يجب أن تكون للوحة أبعاد CSS واضحة. هذا أصغر ربط ممكن.
 
@@ -17,7 +17,7 @@ Use C++ for every rendered asset, from the first screen to the last. Do not call
 <script src="generated/scene.js"></script>
 <script src="engine/viewer.js"></script>
 <script>
-const view = saql(document.querySelector('#product'));
+const view = vitrine(document.querySelector('#product'));
 view.draw({yaw:0, pitch:0, distance:4, progress:0});
 </script>
 ```
@@ -38,7 +38,7 @@ view.draw({yaw:0, pitch:0, distance:4, progress:0});
 }
 ```
 
-يحسب `engine/render.cpp` الإسقاط والحجب والإضاءة والظلال وتنعيم الحواف واللون والشفافية لكل بكسل. يتولى `native.py` تعبئة الناتج في PNG دون رسمه. استخدم البنية المرفقة بدايةً وعدّل المُصيّر للخامات المتخصصة. اجعل الصورة البديلة `generated/hero.png`، واربط كل نسخة بمسارها، مثل `<img data-saql-view="option-a" src="generated/option-a.png" alt="...">`.
+يحسب `engine/render.cpp` الإسقاط والحجب والإضاءة والظلال وتنعيم الحواف واللون والشفافية لكل بكسل. يتولى `native.py` تعبئة الناتج في PNG دون رسمه. استخدم البنية المرفقة بدايةً وعدّل المُصيّر للخامات المتخصصة. اجعل الصورة البديلة `generated/hero.png`، واربط كل نسخة بمسارها، مثل `<img data-vitrine-view="option-a" src="generated/option-a.png" alt="...">`.
 
 ### اختبار المتجر المحلي
 
@@ -46,7 +46,7 @@ view.draw({yaw:0, pitch:0, distance:4, progress:0});
 
 - `python build.py` يعيد بناء المنتج ويصيّر الصور محلياً. ينتج `generated/build.json` مع بصمات الملفات وإعدادات البناء.
 - `python audit.py` يتحقق من البصمات ويفحص ملفات الموقع بحثاً عن صور خارج السجل. استخدم SVG مضمّناً لأيقونات مسارات بسيطة فقط.
-- `python verify.py` يبدأ من `index.html` دون رابط عميق، ويفحص ظهور المجسّم في أول شاشة بعرضي 1440 و390، ثم ينفذ إجراءات `journey.json` المحلية. لا تُدرِج إجراء تأكيد أو إرسال أو دفع. يمكن تحديد قناة المتصفح عبر `SAQL_BROWSER`. اختبر مسار الشراء حتى السلة فقط.
+- `python verify.py` يبدأ من `index.html` دون رابط عميق، ويفحص ظهور المجسّم في أول شاشة بعرضي 1440 و390، ثم ينفذ إجراءات `journey.json` المحلية. لا تُدرِج إجراء تأكيد أو إرسال أو دفع. يمكن تحديد قناة المتصفح عبر `VITRINE_BROWSER`. اختبر مسار الشراء حتى السلة فقط.
 
 `journey.json` يصف عناصر الواجهة الفعلية. المثال التالي يحتاج تغيير المحددات والأسماء لتناسب المشروع.
 

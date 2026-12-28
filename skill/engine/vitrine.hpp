@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-namespace saql {
+namespace vitrine {
 constexpr double tau=6.283185307179586;
 struct V {
     double x,y,z;
@@ -48,10 +48,10 @@ struct Scene {
     }
 };
 }
-#ifndef SAQL_RENDERER
-void product(saql::Scene&);
+#ifndef VITRINE_RENDERER
+void product(vitrine::Scene&);
 int main(){
-    saql::Scene scene;
+    vitrine::Scene scene;
     printf("{\"version\":1,\"parts\":[");
     product(scene);
     puts("]}");

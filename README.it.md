@@ -6,7 +6,7 @@
 <a href="README.md">العربية</a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md"><b>Italiano</b></a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a>
 </sub></p>
 
-# 🧊 Saql: negozi 3D interattivi… solo con il codice
+# 🧊 Vitrine: negozi 3D interattivi… solo con il codice
 
 **📺 L'episodio su YouTube: [guardalo sul canale Python Arabic](https://youtu.be/JKZITJka0wk)**
 
@@ -14,7 +14,7 @@ Hai mai visto un negozio in cui il pezzo si apre davanti a te, gira con il mouse
 
 Questo repository è quello che abbiamo promesso nell'episodio:
 
-- Il pacchetto della skill «Saql» esattamente come l'abbiamo allegato a Codex nell'episodio: [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip).
+- Il pacchetto della skill «Vitrine» esattamente come l'abbiamo allegato a Codex nell'episodio: [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip).
 - Gli stessi file, aperti nella cartella [`skill/`](skill/) per leggerli prima di usarli.
 - Un piccolo esempio pronto da provare sulla tua macchina: una lampada fatta di tre superfici nella cartella [`example/`](example/).
 - I link dei cinque negozi dell'episodio per provarli tu stesso.
@@ -22,7 +22,7 @@ Questo repository è quello che abbiamo promesso nell'episodio:
 ## 📑 Indice
 
 1. [Prova i negozi tu stesso](#stores)
-2. [Cos'è «Saql»?](#what)
+2. [Cos'è «Vitrine»?](#what)
 3. [Iniziare in Codex come nell'episodio](#codex)
 4. [Pubblicare il tuo negozio su Hostinger tramite Hostinger Connector](#hostinger)
 5. [La stessa skill con un agente gratuito: OpenCode](#opencode)
@@ -52,7 +52,7 @@ E il negozio che Codex ha costruito davanti a te nell'episodio e poi pubblicato 
 > Questi sono negozi dimostrativi: prezzi e carrello servono solo alla visualizzazione e non c'è alcun pagamento reale. Il suono di «Mawj One» è una simulazione, non un test reale dell'isolamento del diffusore.
 
 <a name="what"></a>
-## 🧠 2. Cos'è «Saql»?
+## 🧠 2. Cos'è «Vitrine»?
 
 Una skill è un insieme di istruzioni e un piccolo motore che un agente di codice (Codex, Claude Code o OpenCode) legge prima di iniziare. La prima regola è semplice: **nessun generatore di immagini in nessuna fase.** Ogni immagine e ogni modello della pagina escono da codice <bdi>C++</bdi>.
 
@@ -69,12 +69,12 @@ Una skill è un insieme di istruzioni e un piccolo motore che un agente di codic
 
 <p align="center"><img src="images/codex.jpg" alt="Allegare la skill in Codex e chiedere un negozio di lampade" width="70%"></p>
 
-1. Scarica [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip) da questo repository.
+1. Scarica [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip) da questo repository.
 2. Apri un progetto nuovo e vuoto in [Codex](https://openai.com/codex/).
 3. Allega il file e scrivi la tua richiesta, anche se sono due parole: «negozio di lampade».
 4. Aspetta che la build finisca, poi apri l'anteprima locale e prova il negozio.
 
-C'è un secondo modo: copia il contenuto della cartella [`skill/`](skill/) nella radice del tuo progetto. Troverai `AGENTS.md` per Codex, `CLAUDE.md` per Claude Code e `GEMINI.md`, tutti puntati a `SKILL.md`. C'è anche una copia pronta della skill in `.agents/skills/saql` e `.claude/skills/saql`.
+C'è un secondo modo: copia il contenuto della cartella [`skill/`](skill/) nella radice del tuo progetto. Troverai `AGENTS.md` per Codex, `CLAUDE.md` per Claude Code e `GEMINI.md`, tutti puntati a `SKILL.md`. C'è anche una copia pronta della skill in `.agents/skills/vitrine` e `.claude/skills/vitrine`.
 
 **Cosa serve sulla tua macchina:** Python 3 e un compilatore <bdi>C++17</bdi> come g++, clang++ o MSVC. Per indicare un compilatore preciso usa la variabile `CXX`. Nessuna libreria esterna e nessun download. Solo il controllo automatico in `verify.py` richiede Playwright.
 
@@ -142,19 +142,19 @@ Abbiamo provato questo esempio su Linux con g++ e Python 3: la build produce `ge
 ## 📁 8. Contenuto del repository
 
 ```
-saql-3d-stores/
-├── SAQL-CPP-ONLY-NO-IMAGEGEN.zip   il pacchetto esattamente come l'abbiamo allegato nell'episodio
+vitrine-3d-stores/
+├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   il pacchetto esattamente come l'abbiamo allegato nell'episodio
 ├── skill/                          lo stesso pacchetto, aperto da leggere
 │   ├── SKILL.md                    le istruzioni della skill
 │   ├── README.md                   la guida al motore e alla verifica
 │   ├── AGENTS.md · CLAUDE.md · GEMINI.md
 │   ├── build.py · native.py        build e rendering
 │   ├── audit.py · verify.py        controlli su asset e pagina
-│   ├── engine/                     saql.hpp · render.cpp · viewer.js
+│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
 │   ├── references/studio-polish.md
 │   ├── agents/openai.yaml
-│   ├── .agents/skills/saql/        copia per Codex
-│   └── .claude/skills/saql/        copia per Claude Code
+│   ├── .agents/skills/vitrine/        copia per Codex
+│   └── .claude/skills/vitrine/        copia per Claude Code
 ├── example/                        l'esempio della lampada
 │   ├── product.cpp
 │   ├── views.json
@@ -175,6 +175,6 @@ saql-3d-stores/
 
 - Metti una ⭐ al repository se ti è stato utile, e apri una Issue se trovi un errore o hai un miglioramento.
 - Sostieni il canale su [Patreon](https://www.patreon.com/pythonation) o [PayPal](https://www.paypal.me/pythonation).
-- Seguici: [YouTube](https://www.youtube.com/@PythonArab) · [X](https://x.com/python_ar) · [Instagram](https://www.instagram.com/python.ar/) · [TikTok](https://www.tiktok.com/@pythonation) · [LinkedIn](https://www.linkedin.com/company/pythonation/) · [Facebook](https://facebook.com/pythonation)
+- Seguici: [GitHub](https://github.com/ahmedSalama101/vitrine)
 
 Quale negozio costruirai per primo? Raccontacelo nei commenti dell'episodio.

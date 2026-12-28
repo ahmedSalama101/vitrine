@@ -1,7 +1,7 @@
 // WebGL 2 runtime. The page owns branding, layout, accessible controls and gestures.
-window.saql = function(canvas, scene=window.SAQL_SCENE) {
+window.vitrine = function(canvas, scene=window.VITRINE_SCENE) {
   const gl=canvas.getContext("webgl2",{alpha:true,antialias:true});
-  if(!gl||!scene?.parts?.length) throw Error("SAQL needs WebGL 2 and a built scene");
+  if(!gl||!scene?.parts?.length) throw Error("VITRINE needs WebGL 2 and a built scene");
   const program=gl.createProgram();
   function shader(type,body) {
     const s=gl.createShader(type);
@@ -74,8 +74,8 @@ window.saql = function(canvas, scene=window.SAQL_SCENE) {
       gl.uniform1f(u.t,parts[p.id]??progress);
       gl.drawElements(gl.TRIANGLES,p.indices.length,gl.UNSIGNED_INT,0);
     }
-    if(!draws && gl.getError()!==gl.NO_ERROR)throw Error("SAQL draw failed");
-    canvas.dataset.saqlBuild=scene.build; canvas.dataset.saqlFrames=String(++draws);
+    if(!draws && gl.getError()!==gl.NO_ERROR)throw Error("VITRINE draw failed");
+    canvas.dataset.vitrineBuild=scene.build; canvas.dataset.vitrineFrames=String(++draws);
   }
   function dispose(){
     for(const m of meshes){gl.deleteBuffer(m.vb);gl.deleteBuffer(m.ib);gl.deleteVertexArray(m.vao);}

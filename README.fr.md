@@ -6,7 +6,7 @@
 <a href="README.md">العربية</a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md"><b>Français</b></a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a>
 </sub></p>
 
-# 🧊 Saql : des boutiques 3D interactives… uniquement avec du code
+# 🧊 Vitrine : des boutiques 3D interactives… uniquement avec du code
 
 **📺 L'épisode sur YouTube : [regardez-le sur la chaîne Python Arabic](https://youtu.be/JKZITJka0wk)**
 
@@ -14,7 +14,7 @@ Vous avez déjà vu une boutique où l'objet s'ouvre devant vous, tourne à la s
 
 Ce dépôt est ce que nous avons promis dans l'épisode :
 
-- Le paquet de la compétence « Saql » exactement tel que nous l'avons joint à Codex dans l'épisode : [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip).
+- Le paquet de la compétence « Vitrine » exactement tel que nous l'avons joint à Codex dans l'épisode : [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip).
 - Les mêmes fichiers, ouverts dans le dossier [`skill/`](skill/) pour que vous les lisiez avant de les utiliser.
 - Un petit exemple prêt à essayer sur votre machine : une lampe faite de trois surfaces dans le dossier [`example/`](example/).
 - Les liens des cinq boutiques de l'épisode pour les essayer vous-même.
@@ -22,7 +22,7 @@ Ce dépôt est ce que nous avons promis dans l'épisode :
 ## 📑 Sommaire
 
 1. [Essayez les boutiques vous-même](#stores)
-2. [Qu'est-ce que « Saql » ?](#what)
+2. [Qu'est-ce que « Vitrine » ?](#what)
 3. [Commencer dans Codex comme dans l'épisode](#codex)
 4. [Publier votre boutique sur Hostinger via Hostinger Connector](#hostinger)
 5. [La même compétence avec un agent gratuit : OpenCode](#opencode)
@@ -52,7 +52,7 @@ Et la boutique que Codex a construite devant vous dans l'épisode, puis publiée
 > Ce sont des boutiques de démonstration : les prix et le panier sont là pour l'affichage seulement, et aucun paiement réel n'a lieu. Le son de « Mawj One » est une simulation, pas un test réel de l'isolation de l'enceinte.
 
 <a name="what"></a>
-## 🧠 2. Qu'est-ce que « Saql » ?
+## 🧠 2. Qu'est-ce que « Vitrine » ?
 
 Une compétence est un ensemble d'instructions et un petit moteur qu'un agent de code (Codex, Claude Code ou OpenCode) lit avant de commencer. Sa première règle est simple : **aucun générateur d'images à aucune étape.** Chaque image et chaque modèle de la page sortent de code <bdi>C++</bdi>.
 
@@ -69,12 +69,12 @@ Une compétence est un ensemble d'instructions et un petit moteur qu'un agent de
 
 <p align="center"><img src="images/codex.jpg" alt="Joindre la compétence dans Codex et demander une boutique de lampes" width="70%"></p>
 
-1. Téléchargez [`SAQL-CPP-ONLY-NO-IMAGEGEN.zip`](SAQL-CPP-ONLY-NO-IMAGEGEN.zip) depuis ce dépôt.
+1. Téléchargez [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip) depuis ce dépôt.
 2. Ouvrez un nouveau projet vide dans [Codex](https://openai.com/codex/).
 3. Joignez le fichier et écrivez votre demande, même en deux mots : « boutique de lampes ».
 4. Attendez la fin de la compilation, puis ouvrez l'aperçu local et essayez la boutique.
 
-Il existe une seconde méthode : copiez le contenu du dossier [`skill/`](skill/) à la racine de votre projet. Vous y trouverez `AGENTS.md` pour Codex, `CLAUDE.md` pour Claude Code et `GEMINI.md`, tous pointant vers `SKILL.md`. Il contient aussi une copie prête de la compétence dans `.agents/skills/saql` et `.claude/skills/saql`.
+Il existe une seconde méthode : copiez le contenu du dossier [`skill/`](skill/) à la racine de votre projet. Vous y trouverez `AGENTS.md` pour Codex, `CLAUDE.md` pour Claude Code et `GEMINI.md`, tous pointant vers `SKILL.md`. Il contient aussi une copie prête de la compétence dans `.agents/skills/vitrine` et `.claude/skills/vitrine`.
 
 **Ce qu'il vous faut sur votre machine :** Python 3 et un compilateur <bdi>C++17</bdi> comme g++, clang++ ou MSVC. Pour désigner un compilateur précis, utilisez la variable `CXX`. Aucune bibliothèque externe et aucun téléchargement. Seule la vérification automatique de `verify.py` a besoin de Playwright.
 
@@ -142,19 +142,19 @@ Nous avons testé cet exemple sous Linux avec g++ et Python 3 : la compilation p
 ## 📁 8. Contenu du dépôt
 
 ```
-saql-3d-stores/
-├── SAQL-CPP-ONLY-NO-IMAGEGEN.zip   le paquet tel que nous l'avons joint dans l'épisode
+vitrine-3d-stores/
+├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   le paquet tel que nous l'avons joint dans l'épisode
 ├── skill/                          le même paquet, ouvert à la lecture
 │   ├── SKILL.md                    les instructions de la compétence
 │   ├── README.md                   le guide du moteur et de la vérification
 │   ├── AGENTS.md · CLAUDE.md · GEMINI.md
 │   ├── build.py · native.py        compilation et rendu
 │   ├── audit.py · verify.py        contrôles des ressources et de la page
-│   ├── engine/                     saql.hpp · render.cpp · viewer.js
+│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
 │   ├── references/studio-polish.md
 │   ├── agents/openai.yaml
-│   ├── .agents/skills/saql/        copie pour Codex
-│   └── .claude/skills/saql/        copie pour Claude Code
+│   ├── .agents/skills/vitrine/        copie pour Codex
+│   └── .claude/skills/vitrine/        copie pour Claude Code
 ├── example/                        l'exemple de la lampe
 │   ├── product.cpp
 │   ├── views.json
@@ -175,6 +175,6 @@ saql-3d-stores/
 
 - Mettez une ⭐ au dépôt s'il vous a aidé, et ouvrez une Issue si vous trouvez une erreur ou avez une amélioration.
 - Soutenez la chaîne sur [Patreon](https://www.patreon.com/pythonation) ou [PayPal](https://www.paypal.me/pythonation).
-- Suivez-nous : [YouTube](https://www.youtube.com/@PythonArab) · [X](https://x.com/python_ar) · [Instagram](https://www.instagram.com/python.ar/) · [TikTok](https://www.tiktok.com/@pythonation) · [LinkedIn](https://www.linkedin.com/company/pythonation/) · [Facebook](https://facebook.com/pythonation)
+- Suivez-nous : [GitHub](https://github.com/ahmedSalama101/vitrine)
 
 Quelle boutique allez-vous construire en premier ? Dites-le nous dans les commentaires de l'épisode.

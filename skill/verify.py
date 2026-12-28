@@ -1,4 +1,4 @@
-"""Strict SAQL storefront check. Run from a clean, local project folder."""
+"""Strict VITRINE storefront check. Run from a clean, local project folder."""
 import sys,os,json
 from pathlib import Path
 from audit import audit,root,folder,check
@@ -14,7 +14,7 @@ def verify():
     scene=json.loads((folder/'scene.js').read_text('utf8').split('=',1)[1].strip()[:-1])
     expected=[len(m['indices']) for m in scene['parts']]
     with sync_playwright() as pw:
-        channel=os.environ.get('SAQL_BROWSER') or ('msedge' if sys.platform=='win32' else None)
+        channel=os.environ.get('VITRINE_BROWSER') or ('msedge' if sys.platform=='win32' else None)
         b=pw.chromium.launch(channel=channel,headless=True)
         results=[]
         for width,height in [(1440,900),(390,844)]:
@@ -24,13 +24,13 @@ def verify():
             p.on('pageerror',lambda e:errors.append(str(e)))
             p.on('request',lambda r:requests.add(r.url.split('?')[0]) if r.resource_type in ['image','media'] else None)
             p.add_init_script("""const draw=WebGL2RenderingContext.prototype.drawElements;
-            window.saqlDraws=new WeakMap();
+            window.vitrineDraws=new WeakMap();
             WebGL2RenderingContext.prototype.drawElements=function(...args){
               const result=draw.apply(this,args);
               if(args[0]===this.TRIANGLES){
-                const counts=saqlDraws.get(this.canvas)||[];
+                const counts=vitrineDraws.get(this.canvas)||[];
                 counts.push(args[1]);if(counts.length>50000)counts.splice(0,10000);
-                saqlDraws.set(this.canvas,counts)
+                vitrineDraws.set(this.canvas,counts)
               }
               return result
             }""")
@@ -42,12 +42,12 @@ def verify():
             p.goto((root/'index.html').as_uri())
             p.wait_for_timeout(550)
             inspect()
-            c=p.locator('canvas[data-saql-build="'+report['build']+'"]').first
+            c=p.locator('canvas[data-vitrine-build="'+report['build']+'"]').first
             c.wait_for(state='visible')
             r=c.bounding_box()
             visible=max(0,min(width,r['x']+r['width'])-max(0,r['x']))*max(0,min(height,r['y']+r['height'])-max(0,r['y']))
             check(visible>.09*width*height,'live hero must be in first viewport')
-            counts=c.evaluate('c=>window.saqlDraws.get(c)||[]')
+            counts=c.evaluate('c=>window.vitrineDraws.get(c)||[]')
             check(counts[-len(expected):]==expected,'draws differ from C++ scene')
             style=p.add_style_tag(content='*{animation-play-state:paused!important;transition:none!important}')
             before=p.screenshot()
@@ -65,7 +65,7 @@ def verify():
                     check(step.get('items'),'declare each expected product view')
                 for item in step.get('items',[]):
                     check(item!='hero' and (folder/(item+'.png')).as_uri() in allowed,'unknown SKU '+item)
-                    target=p.locator('img[data-saql-view="'+item+'"]:visible').first
+                    target=p.locator('img[data-vitrine-view="'+item+'"]:visible').first
                     target.wait_for(state='visible')
                     target.scroll_into_view_if_needed()
                     target.evaluate('img=>img.decode()')
