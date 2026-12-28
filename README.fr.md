@@ -6,7 +6,7 @@
 </p>
 
 <p align="center"><sub>
-<a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md"><b>Français</b></a> · <a href="README.de.md">Deutsch</a>
+<a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md"><b>Français</b></a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a>
 </sub></p>
 
 # 🛠️ VITRINE : une boutique 3D construite uniquement avec du code
@@ -258,11 +258,18 @@ VITRINE/
 │   ├── references/            studio-finish.md
 │   ├── .agents/skills/        copie pour Codex
 │   └── .claude/skills/        copie pour Claude Code
-├── examples/                  trois produits complets
-│   ├── product.cpp            surfaces paramétriques
-│   ├── views.json             vue principale et les trois finitions
-│   ├── index.html             la boutique
-│   └── journey.json           le parcours suivi par verify.py
+├── examples/                  six worked sites and products
+│   ├── gelato/                a storefront that builds a cup
+│   ├── portfolio/             four plates and one sphere
+│   ├── sections/              a concrete frame, floor by floor
+│   ├── cartesian/             a chair that assembles itself
+│   ├── ember/                 a candle that burns down
+│   └── lattice/               a ring cut two ways
+│       ├── product.cpp        parametric surfaces, materials, motion
+│       ├── views.json         hero and the catalogue views
+│       ├── index.html         the storefront
+│       ├── journey.json       the path verify.py walks
+│       └── design.md          concept, alternatives, gate, grade
 ├── assets/                    identité SVG et captures du build
 └── LICENSE
 ```

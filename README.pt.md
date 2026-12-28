@@ -6,7 +6,7 @@
 </p>
 
 <p align="center"><sub>
-<a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <b>Português</b>
+<a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md"><b>Português</b></a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a>
 </sub></p>
 
 # 🛠️ VITRINE: uma vitrine 3D feita só de código
@@ -258,14 +258,18 @@ VITRINE/
 │   ├── references/            studio-finish.md
 │   ├── .agents/skills/        cópia para Codex
 │   └── .claude/skills/        cópia para Claude Code
-├── examples/                  três produtos completos
-│   ├── cartesian/             uma cadeira que se monta sozinha
-│   ├── ember/                 uma vela que se consome
-│   └── lattice/               um anel cortado de duas maneiras
-│       ├── product.cpp        superfícies paramétricas, materiais, movimento
-│       ├── views.json         vista principal e vistas de catálogo
-│       ├── index.html         a vitrine
-│       └── journey.json       o caminho que verify.py percorre
+├── examples/                  six worked sites and products
+│   ├── gelato/                a storefront that builds a cup
+│   ├── portfolio/             four plates and one sphere
+│   ├── sections/              a concrete frame, floor by floor
+│   ├── cartesian/             a chair that assembles itself
+│   ├── ember/                 a candle that burns down
+│   └── lattice/               a ring cut two ways
+│       ├── product.cpp        parametric surfaces, materials, motion
+│       ├── views.json         hero and the catalogue views
+│       ├── index.html         the storefront
+│       ├── journey.json       the path verify.py walks
+│       └── design.md          concept, alternatives, gate, grade
 ├── assets/                    banner, diagramas do processo, capturas do build
 └── LICENSE
 ```
