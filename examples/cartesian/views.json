@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "size": [
+      1200,
+      1200
+    ],
+    "distance": 1.95,
+    "yaw": 0.62,
+    "pitch": 0.17,
+    "samples": 2,
+    "exposure": 1.08
+  },
+  "exploded": {
+    "size": [
+      900,
+      900
+    ],
+    "distance": 3.15,
+    "yaw": 0.55,
+    "pitch": 0.24,
+    "samples": 2,
+    "exposure": 1.08,
+    "progress": 1
+  },
+  "detail": {
+    "size": [
+      720,
+      720
+    ],
+    "distance": 1.7,
+    "yaw": 0.95,
+    "pitch": 0.06,
+    "samples": 2,
+    "exposure": 1.08
+  },
+  "ash": {
+    "size": [
+      720,
+      720
+    ],
+    "distance": 1.95,
+    "yaw": 0.62,
+    "pitch": 0.17,
+    "samples": 2,
+    "exposure": 1.08,
+    "colors": {
+      "seat": "#C8B79B",
+      "back": "#C8B79B",
+      "cushion": "#2E4A45",
+      "pad": "#2E4A45"
+    }
+  },
+  "ebony": {
+    "size": [
+      720,
+      720
+    ],
+    "distance": 1.95,
+    "yaw": 0.62,
+    "pitch": 0.17,
+    "samples": 2,
+    "exposure": 1.08,
+    "colors": {
+      "seat": "#2A2622",
+      "back": "#2A2622",
+      "cushion": "#B9A88C",
+      "pad": "#B9A88C"
+    }
+  },
+  "walnut": {
+    "size": [
+      720,
+      720
+    ],
+    "distance": 1.95,
+    "yaw": 0.62,
+    "pitch": 0.17,
+    "samples": 2,
+    "exposure": 1.08
+  },
+  "banner": {
+    "size": [
+      1600,
+      640
+    ],
+    "distance": 2.75,
+    "yaw": 0.78,
+    "pitch": 0.1,
+    "samples": 2,
+    "exposure": 1.28
+  }
+}

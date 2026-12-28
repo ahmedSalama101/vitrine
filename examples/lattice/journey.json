@@ -1,0 +1,3 @@
+[{"stage": "catalog", "items": ["round", "emerald", "open", "detail"]},
+ {"stage": "detail", "click": "#variant-noir", "items": ["emerald"]},
+ {"stage": "cart", "click": "#add", "items": ["open"]}]

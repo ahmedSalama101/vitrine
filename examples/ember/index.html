@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember No. 3 · VITRINE example storefront</title>
+<style>
+  :root{
+    --ink:#0f0d0b; --panel:#191512; --line:#302a24; --paper:#f5efe3;
+    --brass:#c49a4a; --wax:#f0e4c6; --muted:#a2968a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--paper);
+       font-family:system-ui,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+  header{display:flex;justify-content:space-between;align-items:center;
+         padding:18px 24px;border-bottom:1px solid var(--line);letter-spacing:.22em;font-size:11px}
+  header .mark{color:var(--brass)}
+  main{max-width:1180px;margin:0 auto;padding:24px}
+  .stage{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+  .viewport{position:relative;background:radial-gradient(110% 80% at 50% 30%,#241d16 0%,#0d0b09 74%);
+            border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  canvas{display:block;width:100%;height:58vh;min-height:330px;touch-action:none;cursor:grab}
+  canvas:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+  .fallback{display:none;width:100%;height:58vh;object-fit:contain}
+  .hint{position:absolute;left:14px;bottom:12px;font-size:11px;color:var(--muted);letter-spacing:.05em}
+  h1{font-size:clamp(30px,4.4vw,46px);margin:8px 0 10px;font-weight:400;letter-spacing:-.015em}
+  .kicker{color:var(--brass);letter-spacing:.26em;font-size:10px;margin:0;text-transform:uppercase}
+  .lede{color:var(--muted);line-height:1.7;font-size:15px}
+  .price{font-size:22px;margin:20px 0 6px;font-variant-numeric:tabular-nums}
+  .burn{margin-top:20px}
+  .burn label{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;
+              color:var(--muted);text-transform:uppercase}
+  .burn output{color:var(--brass)}
+  input[type=range]{width:100%;margin-top:12px;accent-color:var(--brass);height:22px}
+  .swatches{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+  .swatch{display:flex;align-items:center;gap:8px;background:transparent;color:var(--paper);
+          border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-size:12px;
+          cursor:pointer}
+  .swatch[aria-pressed="true"]{border-color:var(--brass);color:var(--brass)}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid #00000055}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .btn{font:inherit;font-size:14px;padding:13px 22px;border-radius:999px;cursor:pointer;
+       border:1px solid var(--brass);background:var(--brass);color:#1a1206}
+  .btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+  section.catalog{margin-top:50px}
+  h2{font-size:11px;letter-spacing:.24em;color:var(--muted);font-weight:500;text-transform:uppercase}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px}
+  .card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#141110;border-radius:3px}
+  .card p{margin:10px 0 0;font-size:12px;color:var(--muted)}
+  .cart{margin-top:40px;border-top:1px solid var(--line);padding-top:18px}
+  .line{display:flex;gap:14px;align-items:center}
+  .line img{width:64px;height:64px;object-fit:contain;background:#141110;border-radius:3px}
+  .count{color:var(--brass)}
+  footer{max-width:1180px;margin:44px auto 0;padding:18px 24px 40px;border-top:1px solid var(--line);
+         color:var(--muted);font-size:12px;line-height:1.7}
+  @media (max-width:820px){
+    .stage{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr 1fr}
+    canvas{height:46vh}
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="mark">EMBER</span>
+  <span>NO. 3 · <span id="bagcount">0</span> IN BAG</span>
+</header>
+
+<main>
+  <div class="stage">
+    <div class="viewport">
+      <canvas id="candle" tabindex="0" aria-label="Ember No. 3 candle, live 3D view"></canvas>
+      <img class="fallback" id="fallback" src="generated/hero.png" alt="Ember No. 3 candle, rendered by the C++ renderer">
+      <p class="hint">Drag to turn · pinch or scroll to zoom · space burns · R resets</p>
+    </div>
+
+    <div>
+      <p class="kicker">Coconut wax · brass beaker</p>
+      <h1>Ember No. 3</h1>
+      <p class="lede">A six-hour pillar in a turned brass beaker. The wax sleeve, its melted rim and
+        the wick share one axis, so burning is a translation: drag the slider and the wax sinks into
+        the beaker, carrying the flame line down with it. Every surface is a parametric patch
+        evaluated in C++; no photograph and no generated image appears on this page.</p>
+      <p class="price">$64</p>
+
+      <div class="burn">
+        <label for="burn">Burn time <output id="burnout">0.0 h</output></label>
+        <input id="burn" type="range" min="0" max="100" value="0" step="1"
+               aria-label="Burn time in hours">
+      </div>
+
+      <div class="swatches" role="group" aria-label="Wax">
+        <button class="swatch" id="variant-ivory" data-wax="ivory" aria-pressed="true">
+          <span class="dot" style="background:#F0E4C6"></span>Ivory</button>
+        <button class="swatch" id="variant-noir" data-wax="noir" aria-pressed="false">
+          <span class="dot" style="background:#2B2724"></span>Noir</button>
+        <button class="swatch" id="variant-rose" data-wax="rose" aria-pressed="false">
+          <span class="dot" style="background:#C08A84"></span>Rose</button>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="add">Add to bag</button>
+        <button class="btn ghost" id="lid" aria-pressed="false">Burn to the end</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="catalog" id="catalog">
+    <h2>Burn states</h2>
+    <div class="cards">
+      <article class="card">
+        <img data-vitrine-view="fresh" src="generated/fresh.png" alt="Ember No. 3, unlit">
+        <p>0 h · full pillar</p>
+      </article>
+      <article class="card">
+        <img data-vitrine-view="half" src="generated/half.png" alt="Ember No. 3 after three hours">
+        <p>3 h · half burned</p>
+      </article>
+      <article class="card">
+        <img data-vitrine-view="burned" src="generated/burned.png" alt="Ember No. 3 burned down">
+        <p>6 h · burned down</p>
+      </article>
+      <article class="card">
+        <img data-vitrine-view="detail" src="generated/detail.png" alt="Melted rim, close">
+        <p>Rim · melted detail</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cart" id="cart" hidden>
+    <h2>Your bag</h2>
+    <div class="line">
+      <img data-vitrine-view="fresh" id="cartimg" src="generated/fresh.png" alt="Selected wax">
+      <div>
+        <div>Ember No. 3 · <span id="cartname">Ivory</span></div>
+        <div class="count"><span id="cartqty">1</span> × $64</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Demo storefront for the VITRINE skill. Prices, bag and checkout are illustrative; nothing is charged
+  or shipped. Every image on this page is rendered by <code>engine/render.cpp</code> during
+  <code>python build.py</code>; the live view is <code>engine/viewer.js</code>.
+</footer>
+
+<script src="generated/scene.js"></script>
+<script src="engine/viewer.js"></script>
+<script>
+  const canvas = document.querySelector('#candle');
+  const fallback = document.querySelector('#fallback');
+  const waxes = {
+    ivory: {label: 'Ivory', color: '#F0E4C6'},
+    noir:  {label: 'Noir',  color: '#2B2724'},
+    rose:  {label: 'Rose',  color: '#C08A84'}
+  };
+  let view = null, wax = 'ivory', qty = 0;
+  try { view = vitrine(canvas, window.VITRINE_SCENE, {distance: 1.75}); }
+  catch (err) {
+    canvas.style.display = 'none';
+    fallback.style.display = 'block';
+  }
+
+  const burn = document.querySelector('#burn');
+  const out = document.querySelector('#burnout');
+  function setBurn(pct) {
+    if (view) view.setProgress(pct / 100);
+    out.textContent = (pct / 100 * 6).toFixed(1) + ' h';
+  }
+  burn.addEventListener('input', () => setBurn(Number(burn.value)));
+  setBurn(0);
+
+  document.querySelectorAll('[data-wax]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      wax = btn.dataset.wax;
+      document.querySelectorAll('[data-wax]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      if (view) view.setColors({wax: waxes[wax].color, rim: waxes[wax].color});
+      document.querySelector('#cartname').textContent = waxes[wax].label;
+    });
+  });
+
+  const lid = document.querySelector('#lid');
+  lid.addEventListener('click', () => {
+    const on = lid.getAttribute('aria-pressed') !== 'true';
+    lid.setAttribute('aria-pressed', String(on));
+    lid.textContent = on ? 'Relight a fresh one' : 'Burn to the end';
+    burn.value = on ? '100' : '0';
+    setBurn(on ? 100 : 0);
+  });
+
+  document.querySelector('#add').addEventListener('click', () => {
+    qty += 1;
+    document.querySelector('#cart').hidden = false;
+    document.querySelector('#bagcount').textContent = String(qty);
+    document.querySelector('#cartqty').textContent = String(qty);
+  });
+</script>
+</body>
+</html>

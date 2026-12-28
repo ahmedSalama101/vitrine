@@ -154,7 +154,9 @@ def verify():
         page.goto((root / 'index.html').as_uri())
         page.wait_for_timeout(400)
         check(page.locator('#fallback').is_visible(), 'fallback render must show without WebGL')
-        check(page.locator('img[data-vitrine-view="brass"]').first.is_visible(), 'catalog still needs renders')
+        first_view = next((i for s in steps for i in s.get('items', [])), None)
+        check(first_view and page.locator('img[data-vitrine-view="%s"]' % first_view).first.is_visible(),
+              'catalog still needs renders')
         blocked.close()
         browser.close()
 
