@@ -4,6 +4,11 @@
 
 # 🧊 صَقْل: متاجر تفاعلية ثلاثية الأبعاد… بالكود وحده
 
+<p align="center"><sub>
+<a href="README.md"><b>العربية</b></a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a>
+</sub></p>
+
+
 **📺 الحلقة على يوتيوب: [شاهدها على قناة Python Arabic](https://youtu.be/JKZITJka0wk)**
 
 هل رأيت متجرًا تنفتح فيه القطعة أمامك، تدوّرها بالفأرة، ويتغيّر لونها بضغطة؟ هذه الصفحات لم يُرسم فيها شيء بمولّد صور أو فيديو. كل مجسّم فيها مكتوب بلغة <bdi>C++</bdi>، ثم يعرضه المتصفح حيًّا بتقنية WebGL 2.
