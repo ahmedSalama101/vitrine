@@ -47,6 +47,17 @@ V sauce(double u, double v, double cx, double cz, double cy, double rad, double 
     return V{cx + r * cos(a), up(y - drip), cz - r * sin(a)};
 }
 
+
+// A skirt: the dark seam where one scoop sits on the cup or on the scoop below.
+// It is what separates one flavour from the next instead of letting two colours
+// meet with no edge.
+V skirt(double u, double v, double cx, double cz, double cy, double rad, double lump) {
+    double a = u * tau, t = v;
+    double wob = 1.0 + lump * (0.55 * sin(3.0 * a + 0.7) + 0.45 * sin(5.0 * a + 2.1));
+    double r = rad * (0.965 - 0.030 * t) * wob;
+    return V{cx + r * cos(a), up(cy - 0.008 + 0.012 * t), cz - r * sin(a)};
+}
+
 }  // namespace
 
 void product(vitrine::Scene& s) {
@@ -74,6 +85,23 @@ void product(vitrine::Scene& s) {
             [](double u, double v) { return dome(u, v, 0.086, -0.030, 0.505, 0.194, 0.80, 0.024); });
     s.patch("scoop-c", 96, 44, 0xE7A6B4, 0.60, 0.0, V{0, up(0.4), 0}, V{0, 0.372, 0}, V{0, 1, 0}, 0.0,
             [](double u, double v) { return dome(u, v, 0.000, 0.116, 0.118, 0.182, 0.76, 0.032); });
+
+    // --- inner wall: the cup read as a vessel, not a solid, with the shade the
+    // inside of a tub has when the light comes from one side.
+    s.patch("cup-inner", 132, 22, 0xDFD2BC, 0.56, 0.0, V{0, up(0.10), 0}, V{0, 0, 0}, V{0, 1, 0}, 0.0,
+            [](double u, double v) {
+                double a = u * tau, t = v;
+                double r = 0.1895 - 0.012 * t;
+                return V{r * cos(a), up(0.452 - 0.150 * t), -r * sin(a)};
+            });
+
+    // --- seams: one dark skirt under each scoop, so flavours meet on an edge.
+    s.patch("seam-a", 96, 6, 0xB08A52, 0.64, 0.0, V{0, up(0.4), 0}, V{0, 0, 0}, V{0, 1, 0}, 0.0,
+            [](double u, double v) { return skirt(u, v, -0.070, 0.020, 0.478, 0.202, 0.028); });
+    s.patch("seam-b", 96, 6, 0x4A2A1A, 0.60, 0.0, V{0, up(0.4), 0}, V{0, 0, 0}, V{0, 1, 0}, 0.0,
+            [](double u, double v) { return skirt(u, v, 0.086, -0.030, 0.505, 0.194, 0.024); });
+    s.patch("seam-c", 96, 6, 0xB06B7E, 0.62, 0.0, V{0, up(0.4), 0}, V{0, 0.372, 0}, V{0, 1, 0}, 0.0,
+            [](double u, double v) { return skirt(u, v, 0.000, 0.116, 0.118, 0.182, 0.032); });
 
     // --- sauce: a glossy cap that runs down the front of the front scoop.
     s.patch("sauce", 96, 26, 0x3A1E14, 0.16, 0.0, V{0, up(0.4), 0}, V{0, 0, 0}, V{0, 1, 0}, 0.0,

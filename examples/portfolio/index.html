@@ -55,6 +55,15 @@
     .row .yr{display:none}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* The studio sits behind the image, not inside it: every catalogue render keeps
+     its transparent background, and the page supplies the gradient and the faint
+     floor reflection. One rule, so the same PNG works on any page colour. */
+  img[data-vitrine-view] {
+    background: radial-gradient(closest-side at 50% 44%, #FCFAF6 0%, #F1EDE5 68%, #DFD9CE 100%);
+    -webkit-box-reflect: below 2px linear-gradient(rgba(0,0,0,0) 62%, rgba(0,0,0,.10));
+    box-shadow: 0 14px 30px -18px rgba(30,26,22,.35);
+  }
 </style>
 </head>
 <body>

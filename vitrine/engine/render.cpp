@@ -41,10 +41,19 @@ static const V FILL = V{0.55, 0.30, 0.85}.unit();
 static const V RIM = V{0.88, 0.34, -0.42}.unit();
 
 static inline V envRadiance(V d) {
-    V zenith{0.20, 0.24, 0.33}, horizon{0.46, 0.48, 0.52}, ground{0.10, 0.095, 0.09};
+    // Contrast, not brightness, is what makes a metal read as metal: a bright band
+    // just above the horizon, a large soft overhead box, and a dark floor with a
+    // hard-ish horizon line. A flat dome reflects as a flat tint, which is exactly
+    // what a metal looks like when it has nothing to reflect.
+    V zenith{0.26, 0.31, 0.42}, horizon{0.92, 0.92, 0.90}, ground{0.045, 0.043, 0.040};
     V c;
-    if (d.y >= 0) c = lerpv(horizon, zenith, pow(sat(d.y), 0.6));
-    else c = lerpv(horizon * 0.9, ground, pow(sat(-d.y), 0.45));
+    if (d.y >= 0) {
+        c = lerpv(horizon, zenith, pow(sat(d.y), 0.35));
+        c = c + V{0.30, 0.31, 0.33} * pow(sat(1.0 - d.y * 5.0), 5.0);
+        c = c + V{0.85, 0.83, 0.79} * (0.75 * pow(sat(d.y), 3.0));
+    } else {
+        c = lerpv(horizon * 0.42, ground, pow(sat(-d.y), 0.28));
+    }
     double kd = sat(dotd(d, KEY));
     c = c + V{1.00, 0.97, 0.92} * (8.0 * pow(kd, 90.0));
     double fd = sat(dotd(d, FILL));
@@ -323,6 +332,19 @@ int main() {
         double NoV = max(1e-4, dotd(n, v));
         V f0 = lerpv(V{0.045, 0.045, 0.045}, m.color, m.metal);
         double a = max(0.045, m.rough * m.rough);
+        // Two extra highlight lobes, added on top of the physical BRDF: a tight
+        // gloss on the direct reflection and a wide one on the silhouette. They are
+        // an art choice, not a physical model, and they are what makes metal read as
+        // metal at catalogue size. The weight follows the material, because a fixed
+        // weight whitens pale matte surfaces: full on metal, near zero on matte
+        // non-metal, moderate on glaze and glass.
+        double sharp = (1 - m.rough) * (1 - m.rough);
+        double metalRamp = sat((m.metal - 0.2) / 0.3);
+        double glaze = sat((0.45 - m.rough) / 0.30) * 0.55 * (1 - metalRamp);
+        double lobeW = max(metalRamp, glaze);
+        if (m.metal < 0.2 && m.rough > 0.45) lobeW = 0.01;
+        lobeW *= 0.075;
+
 
         // direct key light with soft shadow
         double NoL = sat(dotd(n, KEY));
@@ -335,7 +357,9 @@ int main() {
             double D = distributionGGX(NoH, a), G = geometrySmith(NoV, NoL, a);
             V spec = F * (D * G / (4 * NoV * NoL + 1e-6));
             V kd = (V{1, 1, 1} - F) * (1 - m.metal);
-            direct = (mulv(kd, m.color) * (1 / pi) + spec) * (NoL * vis * KEY_INTENSITY);
+            double gloss = pow(NoH, 4.0 + 112.0 * sharp) * 5.0;
+            direct = (mulv(kd, m.color) * (1 / pi) + spec) * (NoL * vis * KEY_INTENSITY)
+                     + V{gloss, gloss, gloss} * (lobeW * NoL * vis);
         }
         // broad fill light, no shadow: keeps the dark side readable
         double NoF = sat(dotd(n, FILL));
@@ -350,7 +374,9 @@ int main() {
         V pre = env.specular(r, m.rough);
         V specIBL = mulv(pre, f0 * scale + V{bias, bias, bias});
 
-        V c = direct + fill + (diffuseIBL + specIBL) * ao;
+        double edge = pow(1.0 - NoV, 3.0 + 46.0 * sharp) * 2.25;
+        V rim = mulv(f0 * 0.5 + V{0.5, 0.5, 0.5}, V{edge, edge, edge}) * (lobeW * 0.9);
+        V c = direct + fill + (diffuseIBL + specIBL) * ao + rim * ao;
         return c * (tint > 0 ? tint : 1.0);
     };
 
@@ -384,8 +410,16 @@ int main() {
             size_t o = size_t(x) * 4;
             if (!hits) { row[o] = row[o + 1] = row[o + 2] = row[o + 3] = 0; continue; }
             double dither = (BAYER[y & 3][x & 3] / 16.0 - 0.5) / 255.0;
+            const double LIFT = 0.030, WARM = 0.020;
+            const double shadowTint[3] = {0.92, 0.97, 1.04};
+            const double warmTint[3] = {1.00, 0.34, -0.62};
+            int chan = 0;
             auto enc = [&](double c) {
-                c = srgb(aces(c / hits * exposure)) + dither;
+                double t = aces(c / hits * exposure);
+                t = t + LIFT * (1 - t) * (1 - t) * shadowTint[chan];
+                t = t + WARM * t * t * warmTint[chan];
+                chan = (chan + 1) % 3;
+                c = srgb(t) + dither;
                 int q = int(0.5 + 255 * sat(c));
                 return (unsigned char)min(255, max(0, q));
             };

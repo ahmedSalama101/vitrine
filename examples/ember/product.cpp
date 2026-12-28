@@ -60,7 +60,17 @@ void product(vitrine::Scene& s) {
             [](double u, double v) {
                 double a = u * tau, t = v;
                 double r = 0.208 * (0.055 + 0.945 * t);
-                double y = 0.620 - 0.062 * (1.0 - t * t) - 0.007 * cos(7.0 * a) * (1.0 - t);
+                double y = 0.620 - 0.092 * (1.0 - t * t) - 0.012 * cos(7.0 * a) * (1.0 - t);
+                return V{r * cos(a), up(y), -r * sin(a)};
+            });
+    // Melted lip: the ring of wax that has run and set again at the edge. It is
+    // darker than the sleeve and sits a hair below the rim, which is what makes the
+    // top of a burnt candle read as burnt instead of cut.
+    s.patch("rim-melt", 140, 10, 0xD9C39A, 0.40, 0.0, V{0, up(0.22), 0}, V{0, BURN, 0}, V{0, 1, 0}, 0.0,
+            [](double u, double v) {
+                double a = u * tau, t = v;
+                double r = 0.209 - 0.016 * t + 0.0022 * sin(9.0 * a);
+                double y = 0.6165 - 0.010 * t - 0.006 * (1.0 - t) * cos(9.0 * a);
                 return V{r * cos(a), up(y), -r * sin(a)};
             });
     // Paper label wrapped on the beaker: the second material on the object.
@@ -73,9 +83,9 @@ void product(vitrine::Scene& s) {
     s.patch("wick", 24, 20, 0x2A2320, 0.82, 0.0, V{0, up(0.22), 0}, V{0, BURN, 0}, V{0, 1, 0}, 0.0,
             [](double u, double v) {
                 double a = u * tau, t = v;
-                double r = 0.0085 * (1.0 - 0.35 * t);
-                double bend = 0.026 * t * t;
-                return V{r * cos(a) + bend, up(0.556 + 0.086 * t), -r * sin(a)};
+                double r = 0.0125 * (1.0 - 0.42 * t);
+                double bend = 0.030 * t * t;
+                return V{r * cos(a) + bend, up(0.548 + 0.104 * t), -r * sin(a)};
             });
 
 }
