@@ -19,7 +19,7 @@
 
 - 可直接附加给代理的技能包：[`VITRINE-SKILL.zip`](VITRINE-SKILL.zip)。
 - 同样的文件，便于阅读：[`vitrine/`](vitrine/)。
-- 三个完整示例，见 [`examples/`](examples/)：一把自行组装的椅子、一支燃烧的蜡烛、一枚两种切工戒指。
+- 六个示例，见 [`examples/`](examples/)：冰淇淋店、作品集、建筑公司三个完整站点，另有一把自行组装的椅子、一支燃烧的蜡烛、一枚两种切工的戒指。
 
 > **关于示例的说明。** 示例中的价格、购物袋和结账仅作演示，不会扣款也不会发货。所有产品图片（包括上方横幅）都由 `vitrine/engine/render.cpp` 在 `python build.py` 时渲染。
 
@@ -39,25 +39,36 @@
 12. [版权与致谢](#rights)
 
 <a name="see"></a>
-## 🖼️ 1. 先看效果
+## 🖼️ 1. 先看，再读
 
-下面两张截图来自本仓库的示例店铺，在 Linux 上用 `g++` 构建并跑完校验后截取，不是效果图。
+本仓库自带三个完整站点：一个商店、一个作品集、一个公司页。每一个都在 Linux 上用 `g++` 构建、通过审计，并在 1440 px 和 390 px 下走完整条验证流程。下面的图片就是那几次运行的结果，不是示意图。
+
+### 用这套技能做出来的三个完整站点
+
+每个站点都走完了整条路：站点类型、写成文字的概念、艺术方向、构建、`build` / `audit` / `verify`，然后是一次带评分的批评。下面没有任何东西是手绘的或由模型生成的：每一张图都是该示例 `product.cpp` 里 C++ 几何的渲染。
+
+| 类型 | 想法 | 动起来的部分 | 文件 |
+| --- | --- | --- | --- |
+| **商店**<br><sub>Gelato</sub> | 一个在你眼前搭起来的杯子。你选的口味会改变球体的颜色**和形状**；球数会真的加上第三颗，并带自己的倾角。 | 口味按钮、球数滑块、加入购物袋 | [`examples/gelato`](examples/gelato) · <img src="assets/gelato.png" width="220" alt="冰淇淋店"> |
+| **作品集**<br><sub>Index</sub> | 四块板加一个球：合起来是一件雕塑，打开后每块板就是索引里的一个项目。安静、编辑式，没有价格也没有购物车。 | 拖动旋转，空格打开索引，列表行驱动分离 | [`examples/portfolio`](examples/portfolio) · <img src="assets/portfolio.png" width="220" alt="作品集页面"> |
+| **公司**<br><sub>Sections</sub> | 一副混凝土框架，按工地的顺序到场：六层楼板堆在基座上，四根柱已立起，涂装的核筒就位。按一下构建，每层依次升起。 | 构建框架、拖动旋转、楼层计数 | [`examples/sections`](examples/sections) · <img src="assets/sections.png" width="220" alt="建筑公司页面"> |
+
+每个示例目录里有 `product.cpp`（几何）、`views.json`（相机）、`journey.json`（验证器走的路径）和 `design.md`（写下的概念、被否掉的方案、独特性闸门和评分）。把四个文件复制到本包的一份拷贝里，运行 `python3 build.py && python3 audit.py && python3 verify.py` 就能复现下面的数字。
+
+| 示例 | 三角形 | 构建 | 最慢一帧（1440） | 自评 |
+| --- | --- | --- | --- | --- |
+| Gelato | 52,752 | 2.30 秒 | 89.7 毫秒 | 78 / 100 |
+| Portfolio | 41,616 | 3.41 秒 | 78.0 毫秒 | 79 / 100 |
+| Sections | 79,904 | 2.72 秒 | 193.0 毫秒 | 82 / 100 |
+
+<sub>单机软件 GL。真实 GPU 快得多；这些是实测数字，不是估算。</sub>
 
 <p align="center">
-  <img src="assets/example-desktop.png" alt="1440 像素宽下的示例店铺：实时三维视图、表面处理、购物袋" width="100%">
+  <img src="assets/example-desktop.png" alt="示例商店 1440 px" width="100%">
+  <img src="assets/example-mobile.png" alt="示例商店 390 px" width="42%">
 </p>
 
-<p align="center"><sub>1440 像素宽下的实时视图。画面中的花瓶由 WebGL 2 绘制，下方三张目录卡是 C++ 渲染器输出的 PNG。</sub></p>
-
-<p align="center">
-  <img src="assets/example-mobile.png" alt="390 像素宽下的示例店铺" width="52%">
-</p>
-
-<p align="center">
-  <img src="assets/example-exploded.png" alt="exploded view" width="100%">
-</p>
-
-<p align="center"><sub>爆炸视图：五个车削部件沿各自轴线分开，由一个进度值驱动。 同一页面点一下之后。每个部件都来自渲染所用的同一个场景。</sub></p>
+<p align="center"><sub>早先的例子保持原样：<b>Cartesian</b> 一把十六个零件的椅子，<b>Ember No. 3</b> 一支蜡体靠一次平移就烧下去的蜡烛，<b>Lattice</b> 一枚从同一份源码切出两种切工的戒指。每个零件都带自己的行程和轴，所以一个进度值就能把一堆散件推进榫口。</sub></p>
 
 <a name="what"></a>
 ## 🧠 2. VITRINE 是什么

@@ -19,7 +19,7 @@ Nada é baixado, nada é gerado por um modelo, e as imagens nunca saem da sua m�
 
 - O pacote da habilidade, pronto para anexar a um agente: [`VITRINE-SKILL.zip`](VITRINE-SKILL.zip).
 - Os mesmos arquivos, para leitura: [`vitrine/`](vitrine/).
-- Três exemplos completos em [`examples/`](examples/): uma cadeira que se monta sozinha, uma vela que se consome e um anel cortado de duas maneiras.
+- Seis exemplos em [`examples/`](examples/): uma sorveteria, um portfólio e uma construtora como sites completos, além de uma cadeira que se monta sozinha, uma vela que se consome e um anel cortado de duas maneiras.
 
 > **Nota honesta sobre as demos.** Preços, sacola e checkout nos exemplos são ilustrativos; nada é cobrado nem enviado. Toda imagem de produto, inclusive o banner acima, é renderizada por `vitrine/engine/render.cpp` durante `python build.py`.
 
@@ -41,36 +41,34 @@ Nada é baixado, nada é gerado por um modelo, e as imagens nunca saem da sua m�
 <a name="see"></a>
 ## 🖼️ 1. Veja antes de ler
 
-Três vitrines vêm neste repositório. Cada uma foi construída no Linux com `g++`, auditada e percorrida de ponta a ponta pela verificação em 1440 px e 390 px. As capturas abaixo são essas execuções, não maquetes.
+Três sites completos vêm neste repositório: uma loja, um portfólio e uma página de empresa. Cada um foi construído no Linux com `g++`, auditado e percorrido de ponta a ponta em 1440 px e 390 px. As imagens abaixo são dessas execuções, não são maquetes.
+
+### Três sites completos, construídos com a skill
+
+Cada um passou pelo caminho inteiro: tipo de site, conceito escrito, direção de arte, construção, `build` / `audit` / `verify` e uma crítica com nota. Nada aqui foi desenhado à mão nem gerado por um modelo: cada imagem é um render de geometria C++ no `product.cpp` daquele exemplo.
+
+| Tipo | A ideia | O que se move | Arquivos |
+| --- | --- | --- | --- |
+| **Loja**<br><sub>Gelato</sub> | Um copo que se constrói à sua frente. O sabor escolhido muda a cor **e a forma** da bola; o número de bolas acrescenta uma terceira real, com a inclinação dela. | Botões de sabor, controle de bolas, adicionar à sacola | [`examples/gelato`](examples/gelato) · <img src="assets/gelato.png" width="220" alt="Loja de sorvetes"> |
+| **Portfólio**<br><sub>Index</sub> | Quatro placas e uma esfera: fechadas são uma escultura, abertas cada placa é um projeto do índice. Silencioso e editorial, sem preços e sem carrinho. | Arraste para girar, espaço abre o índice, as linhas conduzem a separação | [`examples/portfolio`](examples/portfolio) · <img src="assets/portfolio.png" width="220" alt="Página de portfólio"> |
+| **Empresa**<br><sub>Sections</sub> | Uma estrutura de concreto que chega como chega no canteiro: seis lajes empilhadas sobre o radier, quatro pilares em pé, o núcleo pintado no lugar. Toque em construir e cada laje sobe na ordem. | Construir a estrutura, arrastar para girar, contador de pavimentos | [`examples/sections`](examples/sections) · <img src="assets/sections.png" width="220" alt="Página da construtora"> |
+
+Cada pasta de exemplo traz `product.cpp` (a geometria), `views.json` (as câmeras), `journey.json` (o percurso que o verificador faz) e `design.md` (o conceito escrito, as alternativas descartadas, a porta de unicidade e a nota). Copie os quatro arquivos para uma cópia deste pacote e rode `python3 build.py && python3 audit.py && python3 verify.py` para reproduzir os números.
+
+| Exemplo | Triângulos | Construção | Quadro mais lento (1440) | Nota |
+| --- | --- | --- | --- | --- |
+| Gelato | 52.752 | 2,30 s | 89,7 ms | 78 / 100 |
+| Portfolio | 41.616 | 3,41 s | 78,0 ms | 79 / 100 |
+| Sections | 79.904 | 2,72 s | 193,0 ms | 82 / 100 |
+
+<sub>GL por software, numa máquina. Uma GPU real é bem mais rápida; estes são números medidos, não estimativas.</sub>
 
 <p align="center">
-  <img src="assets/example-desktop.png" alt="Vitrine Cartesian em 1440 px: cadeira 3D ao vivo, amostras de madeira e estofado, sacola" width="100%">
+  <img src="assets/example-desktop.png" alt="Loja de exemplo em 1440 px" width="100%">
+  <img src="assets/example-mobile.png" alt="Loja de exemplo em 390 px" width="42%">
 </p>
 
-<p align="center"><sub><b>Cartesian</b> — uma poltrona de dezesseis peças. Assento, encosto, duas almofadas, quatro pernas torneadas, quatro travessas, quatro ponteiras de latão e um emblema. Cada peça carrega seu próprio deslocamento e giro, então um único valor de progresso leva a cadeira de uma pilha explodida até os encaixes. A vista ao vivo é WebGL 2; o catálogo abaixo dela são PNGs produzidos pelo renderizador em C++.</sub></p>
-
-<p align="center">
-  <img src="assets/example-chair.png" alt="Cadeira Cartesian, nogueira e vinho" width="31%">
-  <img src="assets/example-chair-exploded.png" alt="Cadeira Cartesian, explodida" width="31%">
-  <img src="assets/example-candle.png" alt="Vela Ember No. 3 em copo de latão" width="31%">
-</p>
-
-<p align="center"><sub>Esquerda e centro: a mesma cena em progresso 0 e 1 — montada e separada ao longo do eixo de cada peça. Direita: <b>Ember No. 3</b>, uma vela cuja camisa de cera, borda derretida e pavio compartilham um único eixo de deslocamento, então queimar é uma translação e o controle de queima é o mesmo número que o renderizador usou.</sub></p>
-
-<p align="center">
-  <img src="assets/example-ring.png" alt="Solitário Lattice, brilhante redondo" width="31%">
-  <img src="assets/example-ring-emerald.png" alt="Solitário Lattice, corte esmeralda" width="31%">
-  <img src="assets/example-mobile.png" alt="Vitrine Cartesian em 390 px" width="31%">
-</p>
-
-<p align="center"><sub><b>Lattice</b> — um aro de platina, uma garra de quatro pontas e dois cortes na mesma cena: um brilhante redondo de dezesseis facetas e um corte esmeralda renderizado a partir do mesmo código, omitindo a primeira pedra. Direita: a mesma vitrine em 390 px, onde a tela ocupa a primeira dobra e o catálogo passa a uma coluna.</sub></p>
-
-<p align="center">
-  <img src="assets/example-candle-page.png" alt="Vitrine Ember No. 3 em 1440 px" width="49%">
-  <img src="assets/example-ring-page.png" alt="Vitrine Lattice em 1440 px" width="49%">
-</p>
-
-<p align="center"><sub>Dois exemplos nunca compartilham silhueta nem paleta. Cada um é um arquétipo diferente — um móvel, um consumível, uma joia — com sua própria câmera, seu próprio movimento e seus próprios materiais: nogueira e couro, cera e latão, platina e pedra lapidada.</sub></p>
+<p align="center"><sub>Os exemplos anteriores ficam como estão: <b>Cartesian</b>, uma cadeira de dezesseis peças, <b>Ember No. 3</b>, uma vela cuja cera se consome numa única translação, e <b>Lattice</b>, um anel cortado de duas maneiras a partir da mesma fonte. Cada peça carrega seu próprio deslocamento e eixo, então um único valor de progresso leva a pilha até os encaixes.</sub></p>
 
 <a name="what"></a>
 ## 🧠 2. O que é o VITRINE
