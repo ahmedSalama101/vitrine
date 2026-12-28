@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian No. 01 · VITRINE example storefront</title>
+<style>
+  :root{
+    --ink:#0e1013; --panel:#15181d; --line:#262b33; --paper:#f2efe8;
+    --brass:#d8a94a; --muted:#9aa3ad;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--paper);
+       font-family:system-ui,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+  header{display:flex;justify-content:space-between;align-items:center;
+         padding:18px 24px;border-bottom:1px solid var(--line);letter-spacing:.18em;font-size:12px}
+  header .vitrine{color:var(--brass)}
+  main{max-width:1180px;margin:0 auto;padding:24px}
+  .stage{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+  .viewport{position:relative;background:radial-gradient(120% 90% at 50% 20%,#1c2027 0%,#0f1114 70%);
+            border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  canvas{display:block;width:100%;height:58vh;min-height:340px;touch-action:none;cursor:grab}
+  canvas:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+  .fallback{display:none;width:100%;height:58vh;object-fit:contain}
+  .hint{position:absolute;left:14px;bottom:12px;font-size:11px;color:var(--muted);letter-spacing:.06em}
+  h1{font-size:clamp(26px,4vw,40px);margin:6px 0 6px;font-weight:600}
+  .kicker{color:var(--brass);letter-spacing:.22em;font-size:11px;margin:0}
+  .lede{color:var(--muted);line-height:1.65;font-size:15px}
+  .price{font-size:22px;margin:18px 0 4px}
+  .swatches{display:flex;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+  .swatch{display:flex;align-items:center;gap:8px;background:transparent;color:var(--paper);
+          border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;
+          cursor:pointer}
+  .swatch[aria-pressed="true"]{border-color:var(--brass);color:var(--brass)}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{font:inherit;font-size:14px;padding:12px 20px;border-radius:999px;cursor:pointer;
+       border:1px solid var(--brass);background:var(--brass);color:#161208}
+  .btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+  section.catalog{margin-top:44px}
+  h2{font-size:13px;letter-spacing:.2em;color:var(--muted);font-weight:500;text-transform:uppercase}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#101317;border-radius:10px}
+  .card p{margin:10px 0 0;font-size:13px;color:var(--muted)}
+  .cart{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+  .line{display:flex;gap:14px;align-items:center}
+  .line img{width:64px;height:64px;object-fit:contain;background:#101317;border-radius:8px}
+  .count{color:var(--brass)}
+  footer{max-width:1180px;margin:40px auto 0;padding:18px 24px 40px;border-top:1px solid var(--line);
+         color:var(--muted);font-size:12px;line-height:1.7}
+  @media (max-width:820px){
+    .stage{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    canvas{height:46vh}
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="vitrine">MERIDIAN</span>
+  <span>VESSEL NO. 01 · <span id="bagcount">0</span> IN BAG</span>
+</header>
+
+<main>
+  <div class="stage">
+    <div class="viewport">
+      <canvas id="vessel" tabindex="0" aria-label="Meridian No. 01 vessel, live 3D view"></canvas>
+      <img class="fallback" id="fallback" src="generated/hero.png" alt="Meridian No. 01 vessel, rendered by the C++ renderer">
+      <p class="hint">Drag to turn · pinch or scroll to zoom · space opens the lid · R resets</p>
+    </div>
+
+    <div>
+      <p class="kicker">TURNED BRASS · 24 FLUTES</p>
+      <h1>Meridian No. 01</h1>
+      <p class="lede">A lidded vessel turned from a single profile. Every flute, the lip and the ring
+        pull are evaluated in C++ at build time, then drawn live in WebGL 2. No photograph and no
+        generated image is used anywhere on this page.</p>
+      <p class="price">$180</p>
+      <div class="swatches" role="group" aria-label="Finish">
+        <button class="swatch" id="variant-brass" data-view="brass" aria-pressed="true">
+          <span class="dot" style="background:#C08A2E"></span>Brass</button>
+        <button class="swatch" id="variant-verdigris" data-view="verdigris" aria-pressed="false">
+          <span class="dot" style="background:#3E7F6E"></span>Verdigris</button>
+        <button class="swatch" id="variant-noir" data-view="noir" aria-pressed="false">
+          <span class="dot" style="background:#2B2C31"></span>Noir</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="add">Add to bag</button>
+        <button class="btn ghost" id="lid" aria-pressed="false">Open the lid</button>
+        <button class="btn ghost" id="explode" aria-pressed="false">Exploded view</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="catalog" id="catalog">
+    <h2>Finishes</h2>
+    <div class="cards">
+      <article class="card">
+        <img data-vitrine-view="brass" src="generated/brass.png" alt="Brass finish">
+        <p>Brass · satin turned</p>
+      </article>
+      <article class="card">
+        <img data-vitrine-view="verdigris" src="generated/verdigris.png" alt="Verdigris finish">
+        <p>Verdigris · patinated</p>
+      </article>
+      <article class="card">
+        <img data-vitrine-view="noir" src="generated/noir.png" alt="Noir finish">
+        <p>Noir · brushed dark metal</p>
+      </article>
+      <article class="card">
+        <img data-vitrine-view="exploded" src="generated/exploded.png" alt="Exploded view of the five turned parts">
+        <p>Exploded · five turned parts</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cart" id="cart" hidden>
+    <h2>Your bag</h2>
+    <div class="line">
+      <img data-vitrine-view="brass" id="cartimg" src="generated/brass.png" alt="Selected finish">
+      <div>
+        <div>Meridian No. 01 · <span id="cartname">Brass</span></div>
+        <div class="count"><span id="cartqty">1</span> × $180</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Demo storefront for the VITRINE skill. Prices, bag and checkout are illustrative; nothing is charged
+  or shipped. The vessel images are rendered by <code>engine/render.cpp</code> during
+  <code>python build.py</code>; the live view is <code>engine/viewer.js</code>.
+</footer>
+
+<script src="generated/scene.js"></script>
+<script src="engine/viewer.js"></script>
+<script>
+  const canvas = document.querySelector('#vessel');
+  const fallback = document.querySelector('#fallback');
+  const finishes = {
+    brass:     {label: 'Brass',     colors: {body: '#C08A2E', lid: '#C08A2E', knob: '#C08A2E', foot: '#A9791F'}},
+    verdigris: {label: 'Verdigris', colors: {body: '#3E7F6E', lid: '#3E7F6E', knob: '#3E7F6E', foot: '#2F6A5C'}},
+    noir:      {label: 'Noir',      colors: {body: '#2B2C31', lid: '#2B2C31', knob: '#2B2C31', foot: '#232429'}}
+  };
+  let view = null, current = 'brass', qty = 0;
+  try { view = vitrine(canvas, window.VITRINE_SCENE, {distance: 3.7}); }
+  catch (err) {
+    canvas.style.display = 'none';
+    fallback.style.display = 'block';
+  }
+
+  document.querySelectorAll('[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      current = btn.dataset.view;
+      document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      if (view) view.setColors(finishes[current].colors);
+      document.querySelector('#cartname').textContent = finishes[current].label;
+      document.querySelector('#cartimg').src = 'generated/' + current + '.png';
+      document.querySelector('#cartimg').dataset.vitrineView = current;
+    });
+  });
+
+  const lid = document.querySelector('#lid');
+  lid.addEventListener('click', () => {
+    const open = lid.getAttribute('aria-pressed') !== 'true';
+    lid.setAttribute('aria-pressed', String(open));
+    lid.textContent = open ? 'Close the lid' : 'Open the lid';
+    if (view) open ? view.open() : view.close();
+  });
+
+  const explode = document.querySelector('#explode');
+  explode.addEventListener('click', () => {
+    const on = explode.getAttribute('aria-pressed') !== 'true';
+    explode.setAttribute('aria-pressed', String(on));
+    lid.setAttribute('aria-pressed', String(on));
+    lid.textContent = on ? 'Close the lid' : 'Open the lid';
+    if (view) { view.state.distance = on ? 5.0 : 3.7; view.setProgress(on ? 1 : 0); }
+  });
+
+  document.querySelector('#add').addEventListener('click', () => {
+    qty += 1;
+    document.querySelector('#cart').hidden = false;
+    document.querySelector('#bagcount').textContent = String(qty);
+    document.querySelector('#cartqty').textContent = String(qty);
+  });
+</script>
+</body>
+</html>

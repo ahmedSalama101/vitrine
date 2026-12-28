@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vitrine · C++ only"
+  short_description: "3D storefronts whose imagery is rendered from C++ geometry, with no image generation"
+  default_prompt: "Use $vitrine to build the storefront with every product image rendered from C++ geometry. No image generators or imported imagery at any stage. Test the first screen, the catalogue, the finish switch and the bag."

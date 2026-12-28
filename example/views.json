@@ -1,0 +1,10 @@
+{
+  "hero": {"size": [1200, 1200], "distance": 4.3, "yaw": 0.38, "pitch": 0.10, "samples": 2, "exposure": 1.05},
+  "brass": {"size": [720, 720], "distance": 4.4, "yaw": 0.30, "pitch": 0.08, "samples": 2, "exposure": 1.05},
+  "verdigris": {"size": [720, 720], "distance": 4.4, "yaw": 0.30, "pitch": 0.08, "samples": 2, "exposure": 1.05,
+                "colors": {"body": "#3E7F6E", "lid": "#3E7F6E", "knob": "#3E7F6E", "foot": "#2F6A5C"}},
+  "noir": {"size": [720, 720], "distance": 4.4, "yaw": 0.30, "pitch": 0.08, "samples": 2, "exposure": 1.05,
+           "colors": {"body": "#2B2C31", "lid": "#2B2C31", "knob": "#2B2C31", "foot": "#232429"}},
+  "exploded": {"size": [900, 900], "distance": 6.0, "yaw": 0.42, "pitch": 0.12, "samples": 2, "exposure": 1.05,
+               "progress": 1}
+}
