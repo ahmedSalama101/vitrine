@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banner.jpg" alt="Saql：只用代码搭建的交互式 3D 商店" width="100%">
+  <img src="images/banner.jpg" alt="Vitrine：只用代码搭建的交互式 3D 商店" width="100%">
 </p>
 
 <p align="center"><sub>

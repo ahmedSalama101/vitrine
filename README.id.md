@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banner.jpg" alt="Saql: toko 3D interaktif yang dibangun murni dari kode" width="100%">
+  <img src="images/banner.jpg" alt="Vitrine: toko 3D interaktif yang dibangun murni dari kode" width="100%">
 </p>
 
 <p align="center"><sub>

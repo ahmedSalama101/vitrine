@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banner.jpg" alt="Saql: 코드만으로 만든 인터랙티브 3D 스토어" width="100%">
+  <img src="images/banner.jpg" alt="Vitrine: 코드만으로 만든 인터랙티브 3D 스토어" width="100%">
 </p>
 
 <p align="center"><sub>

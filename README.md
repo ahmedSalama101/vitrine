@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banner.jpg" alt="صقل: متاجر تفاعلية ثلاثية الأبعاد بالكود وحده" width="100%">
+  <img src="images/banner.jpg" alt="Vitrine: متاجر تفاعلية ثلاثية الأبعاد بالكود وحده" width="100%">
 </p>
 
 # 🧊 صَقْل: متاجر تفاعلية ثلاثية الأبعاد… بالكود وحده

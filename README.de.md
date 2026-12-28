@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banner.jpg" alt="Saql: interaktive 3D-Shops, allein aus Code gebaut" width="100%">
+  <img src="images/banner.jpg" alt="Vitrine: interaktive 3D-Shops, allein aus Code gebaut" width="100%">
 </p>
 
 <p align="center"><sub>
