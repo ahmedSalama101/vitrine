@@ -1,5 +1,0 @@
-[
-  {"stage": "catalog", "items": ["brass", "verdigris", "noir"]},
-  {"stage": "detail", "click": "#variant-verdigris", "items": ["verdigris"]},
-  {"stage": "cart", "click": "#add", "items": ["verdigris"]}
-]

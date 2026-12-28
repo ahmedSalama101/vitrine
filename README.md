@@ -141,18 +141,18 @@ The same thing by hand, from the repository:
 ```bash
 git clone https://github.com/USER/VITRINE.git
 cd VITRINE
-mkdir shop && cp -r vitrine/. shop/ && cp example/* shop/
+mkdir shop && cp -r vitrine/. shop/ && cp examples/cartesian/* shop/
 cd shop
 python vitrine.py build    # compile, validate, render
 python vitrine.py audit    # prove the files on disk came from the build
 python vitrine.py serve    # http://localhost:8000
 ```
 
-Then open `http://localhost:8000`. On Windows, copy the contents of `vitrine/` and `example/` into a new folder and run the last two commands.
+Then open `http://localhost:8000`. On Windows, copy the contents of `vitrine/` and `examples/cartesian/` into a new folder and run the last two commands.
 
 **What you need:** Python 3 and a C++17 compiler (`g++`, `clang++` or MSVC; set `CXX` to choose one). No libraries, no downloads, no network. `python vitrine.py verify` additionally needs Playwright and a Chromium-based browser.
 
-> **Time.** The example builds in about two seconds on a laptop, and renders 33,792 triangles into four images. A first full storefront from a brief takes an agent tens of minutes, not seconds — most of it is the design decisions, not the compile.
+> **Time.** The chair example builds in about two seconds on a laptop, and renders a six-view catalogue from 72,288 triangles. A first full storefront from a brief takes an agent tens of minutes, not seconds — most of it is the design decisions, not the compile.
 
 <a name="package"></a>
 ## 🧩 6. What is in the package

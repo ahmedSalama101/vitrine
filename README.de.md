@@ -128,7 +128,7 @@ Dasselbe von Hand, aus dem Repository:
 ```bash
 git clone https://github.com/USER/VITRINE.git
 cd VITRINE
-mkdir shop && cp -r vitrine/. shop/ && cp example/* shop/
+mkdir shop && cp -r vitrine/. shop/ && cp examples/cartesian/* shop/
 cd shop
 python vitrine.py build    # compile, validate, render
 python vitrine.py audit    # prove the files on disk came from the build
