@@ -6,175 +6,131 @@
 <a href="README.md">العربية</a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md"><b>Bahasa Indonesia</b></a>
 </sub></p>
 
-# 🧊 Vitrine: toko 3D interaktif… dari kode saja
+# Vitrine: toko 3D interaktif, dibangun dari kode
 
-**📺 Episode di YouTube: [tonton di kanal Python Arabic](https://youtu.be/JKZITJka0wk)**
+Vitrine adalah skill untuk agen koding. Anda lampirkan, jelaskan toko dalam satu baris, lalu ia menulis produk sebagai geometri C++, merender gambarnya dengan mesin sendiri, dan memberi halaman tempat produk berputar, terbuka, dan berganti warna di WebGL 2.
 
-Pernah melihat toko yang produknya terbuka di depan Anda, berputar dengan mouse, dan berubah warna dengan satu klik? Tidak ada satu pun bagian halaman itu yang digambar oleh generator gambar atau video. Setiap model ditulis dengan <bdi>C++</bdi>, lalu browser menampilkannya hidup lewat WebGL 2.
+## Isi
 
-Repositori ini adalah yang kami janjikan di episode:
-
-- Paket skill "Vitrine" persis seperti yang kami lampirkan ke Codex di episode: [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip).
-- Berkas yang sama, terbuka di folder [`skill/`](skill/) supaya Anda baca sebelum memakainya.
-- Contoh kecil siap dicoba di komputer Anda: lampu dari tiga permukaan di folder [`example/`](example/).
-- Tautan kelima toko dari episode untuk Anda coba sendiri.
-
-## 📑 Daftar isi
-
-1. [Coba tokonya sendiri](#stores)
-2. [Apa itu "Vitrine"?](#what)
-3. [Mulai di Codex seperti di episode](#codex)
-4. [Terbitkan toko Anda di Hostinger lewat Hostinger Connector](#hostinger)
-5. [Skill yang sama dengan agen gratis: OpenCode](#opencode)
-6. [Coba contoh kecilnya di komputer Anda](#example)
-7. [Sebelum mulai](#notes)
-8. [Isi repositori](#files)
-9. [Hak](#rights)
-10. [Dukung karya ini](#support)
-
-<a name="stores"></a>
-## 🛍️ 1. Coba tokonya sendiri
-
-<p align="center"><img src="images/stores.jpg" alt="Kelima toko" width="100%"></p>
-
-| Toko | Apa yang Anda coba | Tautan |
-| --- | --- | --- |
-| Luqayma | Permennya terbuka dan isiannya memanjang; seret untuk memutar dan ganti rasa | [3d.pythonation.com/luqayma](https://3d.pythonation.com/luqayma/) |
-| Wathb | Sepatu terurai jadi bagian-bagiannya, dan Anda menyesuaikan satu sepatu saja | [3d.pythonation.com/wathb](https://3d.pythonation.com/wathb/) |
-| Sada | Ganti warna speaker dan perhatikan pantulan serta bayangannya | [3d.pythonation.com/sada](https://3d.pythonation.com/sada/) |
-| Mawj One | Pengalaman suara yang dihasilkan dari kode: nyalakan dan matikan isolasinya | [3d.pythonation.com/mawj-one](https://3d.pythonation.com/mawj-one/) |
-| Rajja | Pilih rasa, kocok botolnya sampai dua lapisan bercampur, lalu klik dan keduanya terpisah | [3d.pythonation.com/rajja](https://3d.pythonation.com/rajja/) |
-
-Semua toko dalam satu halaman: [3d.pythonation.com](https://3d.pythonation.com)
-
-Dan toko yang dibangun Codex di depan Anda dalam episode lalu diterbitkan lewat Hostinger: [abajoura.pythonation.com](https://abajoura.pythonation.com)
-
-> Ini toko demo: harga dan keranjang hanya untuk tampilan, dan tidak ada pembayaran sungguhan. Suara "Mawj One" adalah simulasi, bukan uji nyata isolasi speaker.
+1. [Apa itu Vitrine](#what)
+2. [Demo langsung](#demos)
+3. [Instalasi](#install)
+4. [Cara pakai](#use)
+5. [Apa yang dibangun](#builds)
+6. [Cara build bekerja](#how)
+7. [Struktur proyek](#layout)
+8. [Periksa hasilnya](#check)
+9. [Bahasa](#languages)
+10. [Lisensi](#license)
 
 <a name="what"></a>
-## 🧠 2. Apa itu "Vitrine"?
+## 1. 1. Apa itu Vitrine
 
-Skill adalah berkas instruksi dan mesin kecil yang dibaca agen coding (Codex, Claude Code, atau OpenCode) sebelum mulai. Aturan pertamanya sederhana: **tidak ada generator gambar di tahap mana pun.** Setiap gambar dan setiap model di halaman keluar dari kode <bdi>C++</bdi>.
+- **Geometri, bukan gambar.** Produknya adalah fungsi C++: titik, segitiga, material, cahaya. Build mengompilasinya dan merender gambarnya sendiri.
+- **Satu perintah.** `python build.py` mengompilasi scene, merender setiap gambar yang dibutuhkan halaman, dan menulis JavaScript yang dijalankan browser.
+- **Interaktif sejak awal.** Geometri yang sama digambar langsung di WebGL 2: seret untuk memutar, klik untuk membuka, ganti warna atau rasa.
+- **Deterministik.** Sumber yang sama memberi hash build dan gambar yang sama, setiap kali, di mesin mana pun.
+- **Tanpa layanan luar.** Tanpa akun, tanpa kunci API, tanpa font atau pustaka yang diunduh dari internet.
 
-<p align="center"><img src="images/how_it_works.jpg" alt="Bagaimana halaman dibangun" width="100%"></p>
+<a name="demos"></a>
+## 2. 2. Demo langsung
 
-1. Agen menulis `product.cpp` dan menjelaskan produk di sana sebagai permukaan matematis: bentuk tiap bagian, material dan warnanya, dan sumbu geraknya.
-2. Agen menjalankan `python build.py`, yang mengompilasi dan menjalankan kode, memeriksa mesh, lalu merender gambar diam dengan renderer <bdi>C++</bdi> di `engine/render.cpp`.
-3. Hasilnya berkas model `generated/scene.js` dan gambar PNG untuk halaman serta pilihan warna.
-4. `engine/viewer.js` menampilkan model yang sama secara hidup di browser lewat WebGL 2: putar, buka, ganti warna.
-5. `audit.py` membuktikan setiap gambar di situs berasal dari build, dan `verify.py` membuka halaman pada lebar desktop dan ponsel lalu menjalani perjalanan sampai ke keranjang.
+Tiga toko yang dibangun dengan skill ini, berjalan dari repositori ini di GitHub Pages:
 
-<a name="codex"></a>
-## 🚀 3. Mulai di Codex seperti di episode
+| Demo | Yang bisa Anda lakukan | Tautan |
+| --- | --- | --- |
+| Gelato | Tiga scoop terbentuk di depan Anda: seret untuk memutar cup, ganti rasa, tambah scoop | [ahmedsalama101.github.io/vitrine/gelato](https://ahmedsalama101.github.io/vitrine/gelato/) |
+| Portofolio | Indeks studio tempat tiap proyek adalah objek yang bisa diputar dan dibuka | [ahmedsalama101.github.io/vitrine/portfolio](https://ahmedsalama101.github.io/vitrine/portfolio/) |
+| Konstruksi | Rangka sebelum finishing: tekan bangun dan lantai terpasang satu per satu | [ahmedsalama101.github.io/vitrine/construction](https://ahmedsalama101.github.io/vitrine/construction/) |
 
-<p align="center"><img src="images/codex.jpg" alt="Melampirkan skill di Codex dan meminta toko lampu" width="70%"></p>
+Ketiganya dalam satu halaman: [ahmedsalama101.github.io/vitrine](https://ahmedsalama101.github.io/vitrine/)
 
-1. Unduh [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip) dari repositori ini.
-2. Buka proyek kosong baru di [Codex](https://openai.com/codex/).
-3. Lampirkan berkasnya dan tulis permintaan Anda, walau hanya dua kata: "toko lampu".
-4. Tunggu build selesai, lalu buka pratinjau lokal dan coba tokonya.
+<a name="install"></a>
+## 3. 3. Instalasi
 
-Ada cara kedua: salin isi folder [`skill/`](skill/) ke akar proyek Anda. Di dalamnya ada `AGENTS.md` untuk Codex, `CLAUDE.md` untuk Claude Code, dan `GEMINI.md`, semuanya menunjuk ke `SKILL.md`. Ada juga salinan skill siap pakai di `.agents/skills/vitrine` dan `.claude/skills/vitrine`.
-
-**Yang Anda butuhkan di komputer:** Python 3 dan kompiler <bdi>C++17</bdi> seperti g++, clang++ atau MSVC. Untuk menunjuk kompiler tertentu, setel variabel `CXX`. Tanpa pustaka eksternal dan tanpa unduhan. Hanya pemeriksaan otomatis di `verify.py` yang memerlukan Playwright.
-
-**Waktu:** di episode Codex bekerja sekitar setengah jam sampai versi lengkap pertama keluar, jadi jangan terburu-buru.
-
-<a name="hostinger"></a>
-## 🔌 4. Terbitkan toko Anda di Hostinger lewat Hostinger Connector
-
-**🎁 Kampanye Tahun Baru Hostinger: [hostg.xyz/SHKXT](https://www.hostg.xyz/SHKXT), dan pakai kode `PYTHONARABIC10` untuk diskon tambahan.**
-
-<p align="center"><img src="images/connector.jpg" alt="Perintah penghubung dari panel Hostinger" width="100%"></p>
-
-1. Dari dasbor hPanel buka **Dev tools**, lalu **API**, lalu **Connect your tools**.
-2. Pilih agen Anda (di episode kami memilih Codex), lalu **Manual setup**, dan salin perintah penghubungnya. Inilah perintah yang ditampilkan kepada kami:
+Anda perlu Python 3.10 atau lebih baru, kompiler C++ (`g++`, `clang++`, atau MSVC), dan browser dengan WebGL 2. Tidak ada lagi.
 
 ```bash
-codex mcp add hostinger -- npx -y @hostinger/mcp
+git clone https://github.com/ahmedSalama101/vitrine.git
+cd vitrine
 ```
 
-3. Jalankan perintahnya (di episode kami menempelkannya langsung di percakapan Codex), lalu setujui masuk dari halaman Hostinger di browser. Anda tidak perlu menyalin kunci API apa pun.
-4. Pastikan koneksinya bekerja: minta Codex "tampilkan domain di akun saya".
-5. Minta penerbitan: "terbitkan toko lampu di subdomain domain saya".
-6. Untuk mengubah nanti: minta perubahannya ke Codex dan tinjau, lalu suruh "dorong pembaruannya ke situs".
+Atau unduh `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip` dari repositori ini lalu ekstrak. Zip berisi folder skill apa adanya.
 
-<p align="center"><img src="images/before_after.jpg" alt="Sebelum dan sesudah pembaruan" width="100%"></p>
+<a name="use"></a>
+## 4. 4. Cara pakai
 
-<a name="opencode"></a>
-## 🆓 5. Skill yang sama dengan agen gratis: OpenCode
+Lampirkan folder `skill/`, atau zip-nya, ke agen koding Anda, lalu jelaskan toko dalam satu baris.
 
-<p align="center"><img src="images/opencode.jpg" alt="Dar Al-Bariwat dari OpenCode" width="100%"></p>
+**Codex** — lampirkan folder di proyek baru, lalu tulis:
 
-Di akhir episode kami berikan paket yang sama ke [OpenCode](https://opencode.ai) dengan model gratis (DeepSeek V4.1 Flash dari daftar OpenCode Free), dan ia membangun toko baru sepenuhnya: "Dar Al-Bariwat". Caranya sama: lampirkan berkasnya dan tulis permintaan Anda.
+```
+متجر أباجورة
+```
 
-> ⚠️ **Peringatan:** skill ini bisa memakai token dalam jumlah besar, dan bisa menghabiskan kuota gratis harian.
+**Claude Code** — taruh `skill/` di proyek dan tulis baris yang sama.
 
-<a name="example"></a>
-## 🧪 6. Coba contoh kecilnya di komputer Anda
+**OpenCode** — skill sama, baris sama, model gratis.
 
-<p align="center"><img src="images/example_lamp.jpg" alt="Contoh lampu" width="100%"></p>
+Agen membaca skill, menulis `product.cpp`, menjalankan build, dan memberi halaman yang bisa Anda buka.
 
-Di folder [`example/`](example/) ada lampu dari tiga permukaan (kap, tiang, dan alas), plus halaman dengan penampil hidup: seret untuk memutar, pilih warna kap, lalu buka. Satukan berkas skill dan contohnya dalam satu folder, lalu build dan jalankan:
+<a name="builds"></a>
+## 5. 5. Apa yang dibangun
+
+| Berkas | Isinya |
+| --- | --- |
+| `product.cpp` | Produk sebagai geometri: satu fungsi yang mengisi scene dengan bagian, material, dan cahaya |
+| `views.json` | Kamera untuk setiap gambar yang dibutuhkan halaman |
+| `build.py` | Build: mengompilasi C++, merender gambar, menulis scene untuk browser |
+| `engine/` | Renderer C++ dan viewer JavaScript |
+| `generated/` | Gambar, scene, dan laporan build yang ditulis build |
+
+<a name="how"></a>
+## 6. 6. Cara build bekerja
+
+<p align="center"><img src="images/how_it_works.jpg" alt="Bagaimana halaman Vitrine dibangun" width="100%"></p>
+
+1. **Prompt.** Anda menulis toko dalam satu baris, skill membaca folder dan memilih tata letak.
+2. **`product.cpp`.** Produk ditulis sebagai geometri: lampu, cup, rangka, dari titik dan segitiga.
+3. **`python build.py`.** Build mengompilasi C++, merender setiap gambar di halaman, dan menulis berkas scene.
+4. **`viewer.js`.** Browser menggambar geometri yang sama di WebGL 2: seret untuk memutar, klik untuk membuka, pilih warna.
+
+<a name="layout"></a>
+## 7. 7. Struktur proyek
+
+```
+vitrine/
+├─ skill/            skill yang Anda lampirkan ke agen
+│  ├─ SKILL.md       alur yang diikuti agen
+│  ├─ build.py       build
+│  ├─ engine/        renderer dan viewer
+│  ├─ references/    catatan art direction dan penilaian
+│  └─ agents/        adaptor Codex, Claude Code, dan OpenCode
+├─ example/          proyek terkecil: satu lampu, tiga gambar
+├─ images/           gambar untuk README ini
+└─ VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   skill, siap dilampirkan
+```
+
+<a name="check"></a>
+## 8. 8. Periksa hasilnya
 
 ```bash
-mkdir lamp
-cp -r skill/. lamp/
-cp example/* lamp/
-cd lamp
-python build.py
-python -m http.server 8000
+cd example
+python ../skill/build.py     # membangun scene dan gambar
+python ../skill/audit.py     # memeriksa tiap gambar yang diminta halaman ada dan cocok dengan build
+python ../skill/verify.py    # membuka halaman di browser dan memeriksa scene tergambar
 ```
 
-Lalu buka `http://localhost:8000` di browser. Di Windows, salin isi `skill` dan berkas `example` ke folder baru dengan cara Anda sendiri, lalu jalankan dua perintah terakhir.
+`build.py` mencetak laporan build: hash, bagian, jumlah vertex dan segitiga, serta ukuran dan hash tiap gambar yang ditulis.
 
-Kami menguji contoh ini di Linux dengan g++ dan Python 3: build menghasilkan `generated/hero.png` dan dua gambar untuk dua warna, dan halamannya berjalan di WebGL 2.
+<a name="languages"></a>
+## 9. 9. Bahasa
 
-<a name="notes"></a>
-## ⚠️ 7. Sebelum mulai
+README ini ada dalam 14 bahasa: العربية, English, 简体中文, Español, Français, Deutsch, Português, Italiano, Русский, Türkçe, 日本語, 한국어, हिन्दी, Bahasa Indonesia. Bilah di atas tiap berkas untuk berpindah, dan semua versi memuat bagian yang sama.
 
-- Pemakaian token besar, terutama dengan model gratis.
-- Build bisa lama, dan tinjau apa yang ditulis agen sebelum menjalankannya di komputer Anda.
-- Toko di sini adalah demo: harga dan keranjang hanya untuk tampilan, dan tidak ada pembayaran sungguhan.
-- Tampilan hidup butuh browser yang mendukung WebGL 2. Bila tidak ada, gambar hasil render tetap di tempatnya.
+Skill-nya menjawab dalam bahasa yang Anda pakai. Perintah, nama berkas, dan kode tetap seperti adanya.
 
-<a name="files"></a>
-## 📁 8. Isi repositori
+<a name="license"></a>
+## 10. 10. Lisensi
 
-```
-vitrine-3d-stores/
-├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   paket persis seperti yang kami lampirkan di episode
-├── skill/                          paket yang sama, terbuka untuk dibaca
-│   ├── SKILL.md                    instruksi skill
-│   ├── README.md                   panduan mesin dan verifikasi
-│   ├── AGENTS.md · CLAUDE.md · GEMINI.md
-│   ├── build.py · native.py        build dan render
-│   ├── audit.py · verify.py        pemeriksaan aset dan halaman
-│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
-│   ├── references/studio-polish.md
-│   ├── agents/openai.yaml
-│   ├── .agents/skills/vitrine/        salinan untuk Codex
-│   └── .claude/skills/vitrine/        salinan untuk Claude Code
-├── example/                        contoh lampu
-│   ├── product.cpp
-│   ├── views.json
-│   └── index.html
-├── images/
-└── LICENSE
-```
-
-<a name="rights"></a>
-## 🙏 9. Hak
-
-- Episode ini disponsori Hostinger (kemitraan berbayar).
-- Codex adalah alat dari OpenAI, dan OpenCode proyek sumber terbuka; masing-masing punya ketentuannya sendiri.
-- Berkas di repositori ini berlisensi MIT (lihat [`LICENSE`](LICENSE)).
-
-<a name="support"></a>
-## 🤝 10. Dukung karya ini
-
-- Beri ⭐ pada repositori jika bermanfaat, dan buka Issue jika menemukan kesalahan atau punya perbaikan.
-- Dukung kanalnya di [Patreon](https://www.patreon.com/pythonation) atau [PayPal](https://www.paypal.me/pythonation).
-- Ikuti kami: [GitHub](https://github.com/ahmedSalama101/vitrine)
-
-Toko apa yang akan Anda bangun pertama? Tulis di komentar episode.
+MIT. Lihat [LICENSE](LICENSE).

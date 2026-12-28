@@ -6,175 +6,131 @@
 <a href="README.md">العربية</a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md"><b>Deutsch</b></a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a>
 </sub></p>
 
-# 🧊 Vitrine: interaktive 3D-Shops… allein aus Code
+# Vitrine: interaktive 3D-Shops, gebaut aus Code
 
-**📺 Die Folge auf YouTube: [auf dem Kanal Python Arabic ansehen](https://youtu.be/JKZITJka0wk)**
+Vitrine ist ein Skill für Coding-Agenten. Du hängst ihn an, beschreibst den Shop in einer Zeile, und er schreibt das Produkt als Geometrie in C++, rendert die Bilder mit seiner eigenen Engine und liefert eine Seite, auf der sich das Produkt in WebGL 2 dreht, öffnet und die Farbe wechselt.
 
-Schon einmal einen Shop gesehen, in dem sich das Stück vor dir öffnet, sich mit der Maus dreht und sich per Klick verfärbt? Nichts auf diesen Seiten wurde von einem Bild- oder Videogenerator gezeichnet. Jedes Modell ist in <bdi>C++</bdi> geschrieben, und der Browser zeigt es live über WebGL 2.
+## Inhalt
 
-Dieses Repository ist das, was wir in der Folge versprochen haben:
-
-- Das Skill-Paket „Vitrine“, genau so, wie wir es in der Folge an Codex angehängt haben: [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip).
-- Dieselben Dateien, offen im Ordner [`skill/`](skill/), damit du sie lesen kannst, bevor du sie benutzt.
-- Ein kleines Beispiel, bereit für deinen Rechner: eine Lampe aus drei Flächen im Ordner [`example/`](example/).
-- Die Links zu den fünf Shops aus der Folge, damit du sie selbst ausprobieren kannst.
-
-## 📑 Inhalt
-
-1. [Probiere die Shops selbst aus](#stores)
-2. [Was ist „Vitrine“?](#what)
-3. [In Codex starten wie in der Folge](#codex)
-4. [Deinen Shop über Hostinger Connector auf Hostinger veröffentlichen](#hostinger)
-5. [Derselbe Skill mit einem kostenlosen Agenten: OpenCode](#opencode)
-6. [Das kleine Beispiel auf deinem Rechner ausprobieren](#example)
-7. [Bevor du beginnst](#notes)
-8. [Inhalt des Repositories](#files)
-9. [Rechte](#rights)
-10. [Die Arbeit unterstützen](#support)
-
-<a name="stores"></a>
-## 🛍️ 1. Probiere die Shops selbst aus
-
-<p align="center"><img src="images/stores.jpg" alt="Die fünf Shops" width="100%"></p>
-
-| Shop | Was du dort ausprobierst | Link |
-| --- | --- | --- |
-| Luqayma | Die Süßigkeit öffnet sich und die Füllung zieht sich; ziehe zum Drehen und wechsle die Sorten | [3d.pythonation.com/luqayma](https://3d.pythonation.com/luqayma/) |
-| Wathb | Der Schuh zerfällt in seine Teile, und du gestaltest einen Schuh, aber nicht den anderen | [3d.pythonation.com/wathb](https://3d.pythonation.com/wathb/) |
-| Sada | Wechsle die Farben des Lautsprechers und achte auf Reflexe und Schatten | [3d.pythonation.com/sada](https://3d.pythonation.com/sada/) |
-| Mawj One | Ein aus Code erzeugtes Klangerlebnis: schalte die Isolation ein und aus | [3d.pythonation.com/mawj-one](https://3d.pythonation.com/mawj-one/) |
-| Rajja | Wähle die Sorte, schüttle die Flasche, bis sich die zwei Schichten mischen, und klicke dann, damit sie sich trennen | [3d.pythonation.com/rajja](https://3d.pythonation.com/rajja/) |
-
-Alle Shops auf einer Seite: [3d.pythonation.com](https://3d.pythonation.com)
-
-Und der Shop, den Codex in der Folge vor dir gebaut und dann über Hostinger veröffentlicht hat: [abajoura.pythonation.com](https://abajoura.pythonation.com)
-
-> Das sind Demo-Shops: Preise und Warenkorb dienen nur der Anzeige, es findet keine echte Zahlung statt. Der Klang von „Mawj One“ ist eine Simulation, kein echter Test der Lautsprecherisolation.
+1. [Was Vitrine ist](#what)
+2. [Live-Demos](#demos)
+3. [Installation](#install)
+4. [Benutzung](#use)
+5. [Was er baut](#builds)
+6. [Wie der Build läuft](#how)
+7. [Projektaufbau](#layout)
+8. [Ergebnis prüfen](#check)
+9. [Sprachen](#languages)
+10. [Lizenz](#license)
 
 <a name="what"></a>
-## 🧠 2. Was ist „Vitrine“?
+## 1. 1. Was Vitrine ist
 
-Ein Skill ist eine Sammlung von Anweisungen und eine kleine Engine, die ein Coding-Agent (Codex, Claude Code oder OpenCode) vor dem Start liest. Seine erste Regel ist einfach: **kein Bildgenerator in keiner Phase.** Jedes Bild und jedes Modell auf der Seite kommt aus <bdi>C++</bdi>-Code.
+- **Geometrie, keine Bilder.** Das Produkt ist eine C++-Funktion: Punkte, Dreiecke, Materialien, Lichter. Der Build kompiliert sie und rendert die Bilder selbst.
+- **Ein Befehl.** `python build.py` kompiliert die Szene, rendert jedes Bild, das die Seite braucht, und schreibt das JavaScript für den Browser.
+- **Interaktiv von Anfang an.** Dieselbe Geometrie wird live in WebGL 2 gezeichnet: ziehen zum Drehen, klicken zum Öffnen, Farbe oder Sorte wechseln.
+- **Deterministisch.** Dieselbe Quelle ergibt denselben Build-Hash und dieselben Bilder, jedes Mal, auf jeder Maschine.
+- **Ohne externe Dienste.** Keine Konten, keine API-Schlüssel, keine Schriften oder Bibliotheken aus dem Netz.
 
-<p align="center"><img src="images/how_it_works.jpg" alt="Wie die Seite entsteht" width="100%"></p>
+<a name="demos"></a>
+## 2. 2. Live-Demos
 
-1. Der Agent schreibt `product.cpp` und beschreibt dort das Produkt als mathematische Flächen: die Form jedes Teils, sein Material und seine Farbe und die Achse, um die es sich bewegt.
-2. Er führt `python build.py` aus, das den Code kompiliert und startet, das Mesh prüft und dann die Standbilder mit dem <bdi>C++</bdi>-Renderer in `engine/render.cpp` rendert.
-3. Das Ergebnis sind die Modelldatei `generated/scene.js` und PNG-Bilder für die Seite und die Farbvarianten.
-4. `engine/viewer.js` zeigt dasselbe Modell live im Browser über WebGL 2: drehen, öffnen, Farben wechseln.
-5. `audit.py` belegt, dass jedes Bild der Seite aus dem Build stammt, und `verify.py` öffnet die Seite in Desktop- und Mobilbreite und geht den Weg bis zum Warenkorb.
+Drei Shops, mit diesem Skill gebaut, laufen aus diesem Repository auf GitHub Pages:
 
-<a name="codex"></a>
-## 🚀 3. In Codex starten wie in der Folge
+| Demo | Was du machen kannst | Link |
+| --- | --- | --- |
+| Eis | Drei Kugeln entstehen vor dir: ziehen zum Drehen des Bechers, Sorte wechseln, eine Kugel dazu | [ahmedsalama101.github.io/vitrine/gelato](https://ahmedsalama101.github.io/vitrine/gelato/) |
+| Portfolio | Ein Studio-Index, in dem jedes Projekt ein Objekt ist, das du drehst und öffnest | [ahmedsalama101.github.io/vitrine/portfolio](https://ahmedsalama101.github.io/vitrine/portfolio/) |
+| Bau | Das Tragwerk vor dem Ausbau: Bauen drücken, und die Geschosse landen nacheinander | [ahmedsalama101.github.io/vitrine/construction](https://ahmedsalama101.github.io/vitrine/construction/) |
 
-<p align="center"><img src="images/codex.jpg" alt="Den Skill in Codex anhängen und einen Lampenshop verlangen" width="70%"></p>
+Alle drei auf einer Seite: [ahmedsalama101.github.io/vitrine](https://ahmedsalama101.github.io/vitrine/)
 
-1. Lade [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip) aus diesem Repository herunter.
-2. Öffne ein neues, leeres Projekt in [Codex](https://openai.com/codex/).
-3. Hänge die Datei an und schreibe deine Anfrage, auch wenn sie nur zwei Wörter hat: „Lampenshop“.
-4. Warte, bis der Build fertig ist, öffne dann die lokale Vorschau und probiere den Shop aus.
+<a name="install"></a>
+## 3. 3. Installation
 
-Es gibt einen zweiten Weg: Kopiere den Inhalt des Ordners [`skill/`](skill/) in das Wurzelverzeichnis deines Projekts. Dort findest du `AGENTS.md` für Codex, `CLAUDE.md` für Claude Code und `GEMINI.md`, alle verweisen auf `SKILL.md`. Außerdem liegt eine fertige Kopie des Skills in `.agents/skills/vitrine` und `.claude/skills/vitrine`.
-
-**Was du auf deinem Rechner brauchst:** Python 3 und einen <bdi>C++17</bdi>-Compiler wie g++, clang++ oder MSVC. Um einen bestimmten Compiler zu wählen, setze die Variable `CXX`. Keine externen Bibliotheken und keine Downloads. Nur die automatische Prüfung in `verify.py` braucht Playwright.
-
-**Zeit:** In der Folge arbeitete Codex etwa eine halbe Stunde, bis die erste vollständige Version fertig war, also habe keine Eile.
-
-<a name="hostinger"></a>
-## 🔌 4. Deinen Shop über Hostinger Connector auf Hostinger veröffentlichen
-
-**🎁 Hostingers Neujahrsaktion: [hostg.xyz/SHKXT](https://www.hostg.xyz/SHKXT), und mit dem Code `PYTHONARABIC10` gibt es einen zusätzlichen Rabatt.**
-
-<p align="center"><img src="images/connector.jpg" alt="Der Verbindungsbefehl aus dem Hostinger-Panel" width="100%"></p>
-
-1. Öffne im hPanel-Dashboard **Dev tools**, dann **API**, dann **Connect your tools**.
-2. Wähle deinen Agenten (in der Folge haben wir Codex gewählt), dann **Manual setup**, und kopiere den Verbindungsbefehl. Das ist der Befehl, der uns angezeigt wurde:
+Du brauchst Python 3.10 oder neuer, einen C++-Compiler (`g++`, `clang++` oder MSVC) und einen Browser mit WebGL 2. Sonst nichts.
 
 ```bash
-codex mcp add hostinger -- npx -y @hostinger/mcp
+git clone https://github.com/ahmedSalama101/vitrine.git
+cd vitrine
 ```
 
-3. Führe den Befehl aus (in der Folge haben wir ihn direkt in die Codex-Unterhaltung eingefügt) und bestätige dann die Anmeldung auf der Hostinger-Seite im Browser. Du musst keinen API-Schlüssel kopieren.
-4. Prüfe, ob die Verbindung funktioniert: Bitte Codex, „die Domains in meinem Konto anzuzeigen“.
-5. Bitte um die Veröffentlichung: „veröffentliche den Lampenshop auf einer Subdomain meiner Domain“.
-6. Für spätere Änderungen: Bitte Codex um die Änderung, prüfe sie, und sage dann „schiebe das Update auf die Seite“.
+Oder lade `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip` aus diesem Repository und entpacke es. Das Zip enthält den Skill-Ordner unverändert.
 
-<p align="center"><img src="images/before_after.jpg" alt="Vor und nach dem Update" width="100%"></p>
+<a name="use"></a>
+## 4. 4. Benutzung
 
-<a name="opencode"></a>
-## 🆓 5. Derselbe Skill mit einem kostenlosen Agenten: OpenCode
+Hänge den Ordner `skill/` oder das Zip an deinen Coding-Agenten und beschreibe den Shop in einer Zeile.
 
-<p align="center"><img src="images/opencode.jpg" alt="Dar Al-Bariwat von OpenCode" width="100%"></p>
+**Codex** — hänge den Ordner in einem neuen Projekt an und schreibe:
 
-Am Ende der Folge gaben wir dasselbe Paket an [OpenCode](https://opencode.ai) mit einem kostenlosen Modell (DeepSeek V4.1 Flash aus der OpenCode-Free-Liste), und es baute einen ganz neuen Shop: „Dar Al-Bariwat“. Die Methode ist dieselbe: Datei anhängen und die Anfrage schreiben.
+```
+متجر أباجورة
+```
 
-> ⚠️ **Hinweis:** Dieser Skill kann sehr viele Tokens verbrauchen und das kostenlose Tageskontingent aufbrauchen.
+**Claude Code** — lege `skill/` ins Projekt und schreibe dieselbe Zeile.
 
-<a name="example"></a>
-## 🧪 6. Das kleine Beispiel auf deinem Rechner ausprobieren
+**OpenCode** — derselbe Skill, dieselbe Zeile, kostenloses Modell.
 
-<p align="center"><img src="images/example_lamp.jpg" alt="Das Lampenbeispiel" width="100%"></p>
+Der Agent liest den Skill, schreibt `product.cpp`, startet den Build und gibt dir eine Seite, die du öffnen kannst.
 
-Im Ordner [`example/`](example/) liegt eine Lampe aus drei Flächen (Schirm, Stab und Fuß) und eine Seite mit einem Live-Viewer: ziehen zum Drehen, Schirmfarbe wählen, dann öffnen. Lege die Skill-Dateien und das Beispiel in einen Ordner, dann bauen und starten:
+<a name="builds"></a>
+## 5. 5. Was er baut
+
+| Datei | Was sie ist |
+| --- | --- |
+| `product.cpp` | Das Produkt als Geometrie: eine Funktion, die die Szene mit Teilen, Materialien und Lichtern füllt |
+| `views.json` | Die Kamera für jedes Bild, das die Seite braucht |
+| `build.py` | Der Build: kompiliert das C++, rendert die Bilder und schreibt die Szene für den Browser |
+| `engine/` | Der Renderer in C++ und der Viewer in JavaScript |
+| `generated/` | Die Bilder, die Szene und der Build-Bericht |
+
+<a name="how"></a>
+## 6. 6. Wie der Build läuft
+
+<p align="center"><img src="images/how_it_works.jpg" alt="Wie eine Vitrine-Seite gebaut wird" width="100%"></p>
+
+1. **Prompt.** Du schreibst den Shop in einer Zeile, der Skill liest den Ordner und wählt das Layout.
+2. **`product.cpp`.** Das Produkt wird als Geometrie geschrieben: eine Lampe, ein Becher, ein Rahmen, aus Punkten und Dreiecken.
+3. **`python build.py`.** Der Build kompiliert das C++, rendert jedes Bild der Seite und schreibt die Szenendatei.
+4. **`viewer.js`.** Der Browser zeichnet dieselbe Geometrie in WebGL 2: ziehen zum Drehen, klicken zum Öffnen, Farbe wählen.
+
+<a name="layout"></a>
+## 7. 7. Projektaufbau
+
+```
+vitrine/
+├─ skill/            der Skill, den du an deinen Agenten hängst
+│  ├─ SKILL.md       der Ablauf, dem der Agent folgt
+│  ├─ build.py       der Build
+│  ├─ engine/        Renderer und Viewer
+│  ├─ references/    Notizen zu Art Direction und Bewertung
+│  └─ agents/        Adapter für Codex, Claude Code und OpenCode
+├─ example/          das kleinste Projekt: eine Lampe, drei Bilder
+├─ images/           die Bilder für dieses README
+└─ VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   der Skill, fertig zum Anhängen
+```
+
+<a name="check"></a>
+## 8. 8. Ergebnis prüfen
 
 ```bash
-mkdir lamp
-cp -r skill/. lamp/
-cp example/* lamp/
-cd lamp
-python build.py
-python -m http.server 8000
+cd example
+python ../skill/build.py     # baut die Szene und die Bilder
+python ../skill/audit.py     # prüft, ob jedes Bild der Seite existiert und zum Build passt
+python ../skill/verify.py    # öffnet die Seite im Browser und prüft, ob die Szene gezeichnet wird
 ```
 
-Öffne dann `http://localhost:8000` im Browser. Unter Windows kopierst du den Inhalt von `skill` und die Dateien von `example` wie es dir lieber ist in einen neuen Ordner und führst die letzten beiden Befehle aus.
+`build.py` gibt einen Build-Bericht aus: Hash, Teile, Anzahl der Vertices und Dreiecke sowie Größe und Hash jedes geschriebenen Bildes.
 
-Wir haben dieses Beispiel unter Linux mit g++ und Python 3 getestet: Der Build erzeugt `generated/hero.png` und zwei Bilder für die zwei Farben, und die Seite läuft mit WebGL 2.
+<a name="languages"></a>
+## 9. 9. Sprachen
 
-<a name="notes"></a>
-## ⚠️ 7. Bevor du beginnst
+Dieses README gibt es in 14 Sprachen: العربية, English, 简体中文, Español, Français, Deutsch, Português, Italiano, Русский, Türkçe, 日本語, 한국어, हिन्दी, Bahasa Indonesia. Die Leiste oben in jeder Datei schaltet um, und alle Fassungen decken dieselben Abschnitte ab.
 
-- Der Tokenverbrauch ist hoch, besonders mit kostenlosen Modellen.
-- Der Build kann dauern; lies, was der Agent schreibt, bevor du es auf deinem Rechner ausführst.
-- Die Shops hier sind Demos: Preise und Warenkorb dienen nur der Anzeige, es findet keine echte Zahlung statt.
-- Die Live-Ansicht braucht einen Browser mit WebGL 2. Ist das nicht verfügbar, bleibt das gerenderte Bild an seiner Stelle.
+Der Skill antwortet in der Sprache, in der du ihn ansprichst. Befehle, Dateinamen und Code bleiben wie sie sind.
 
-<a name="files"></a>
-## 📁 8. Inhalt des Repositories
+<a name="license"></a>
+## 10. 10. Lizenz
 
-```
-vitrine-3d-stores/
-├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   das Paket, genau wie in der Folge angehängt
-├── skill/                          dasselbe Paket, offen zum Lesen
-│   ├── SKILL.md                    die Skill-Anweisungen
-│   ├── README.md                   der Leitfaden zu Engine und Prüfung
-│   ├── AGENTS.md · CLAUDE.md · GEMINI.md
-│   ├── build.py · native.py        Bauen und Rendern
-│   ├── audit.py · verify.py        Prüfungen von Assets und Seite
-│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
-│   ├── references/studio-polish.md
-│   ├── agents/openai.yaml
-│   ├── .agents/skills/vitrine/        Kopie für Codex
-│   └── .claude/skills/vitrine/        Kopie für Claude Code
-├── example/                        das Lampenbeispiel
-│   ├── product.cpp
-│   ├── views.json
-│   └── index.html
-├── images/
-└── LICENSE
-```
-
-<a name="rights"></a>
-## 🙏 9. Rechte
-
-- Die Folge wird von Hostinger gesponsert (eine bezahlte Partnerschaft).
-- Codex ist ein Werkzeug von OpenAI, OpenCode ein Open-Source-Projekt; jedes hat seine eigenen Bedingungen.
-- Die Dateien dieses Repositories stehen unter der MIT-Lizenz (siehe [`LICENSE`](LICENSE)).
-
-<a name="support"></a>
-## 🤝 10. Die Arbeit unterstützen
-
-- Gib dem Repository einen ⭐, wenn es dir geholfen hat, und öffne ein Issue, wenn du einen Fehler findest oder eine Verbesserung hast.
-- Unterstütze den Kanal auf [Patreon](https://www.patreon.com/pythonation) oder [PayPal](https://www.paypal.me/pythonation).
-- Folge uns: [GitHub](https://github.com/ahmedSalama101/vitrine)
-
-Welchen Shop baust du zuerst? Schreib es uns in die Kommentare der Folge.
+MIT. Siehe [LICENSE](LICENSE).

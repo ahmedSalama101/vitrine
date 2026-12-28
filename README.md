@@ -2,180 +2,137 @@
   <img src="images/banner.jpg" alt="Vitrine: متاجر تفاعلية ثلاثية الأبعاد بالكود وحده" width="100%">
 </p>
 
-# 🧊 صَقْل: متاجر تفاعلية ثلاثية الأبعاد… بالكود وحده
-
 <p align="center"><sub>
 <a href="README.md"><b>العربية</b></a> · <a href="README.en.md">English</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a>
 </sub></p>
 
+# Vitrine: متاجر تفاعلية ثلاثية الأبعاد، بالكود وحده
 
-**📺 الحلقة على يوتيوب: [شاهدها على قناة Python Arabic](https://youtu.be/JKZITJka0wk)**
+Vitrine مهارة لوكلاء البرمجة. ترفقها، وتكتب طلبك في سطر واحد، فتكتب لك المنتج هندسةً بلغة C++، وتصيّر الصور بمحرّكها الخاص، وتسلّمك صفحة يدور فيها المنتج ويتفتح ويتغيّر لونه في WebGL 2.
 
-هل رأيت متجرًا تنفتح فيه القطعة أمامك، تدوّرها بالفأرة، ويتغيّر لونها بضغطة؟ هذه الصفحات لم يُرسم فيها شيء بمولّد صور أو فيديو. كل مجسّم فيها مكتوب بلغة <bdi>C++</bdi>، ثم يعرضه المتصفح حيًّا بتقنية WebGL 2.
+لا مولّد صور، لا صورة جاهزة، لا برنامج تصميم ثلاثي الأبعاد. كل بكسل في هذه الصفحات خرج من كود في هذا المستودع.
 
-هذا المستودع هو ما وعدناكم به في الحلقة:
+## المحتويات
 
-- حزمة السكيل «صَقْل» كما أرفقناها لـ Codex في الحلقة: [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip).
-- الملفات نفسها مفتوحة في المجلد [`skill/`](skill/) لتقرأها قبل أن تستخدمها.
-- مثال صغير جاهز للتجربة على جهازك: أباجورة من ثلاثة أسطح في المجلد [`example/`](example/).
-- روابط المتاجر الخمسة من الحلقة لتجرّبها بنفسك.
-
-## 📑 المحتويات
-
-1. [جرّب المتاجر بنفسك](#stores)
-2. [ما هي «صَقْل»؟](#what)
-3. [ابدأ في Codex كما في الحلقة](#codex)
-4. [انشر متجرك على Hostinger عبر Hostinger Connector](#hostinger)
-5. [نفس السكيل مع وكيل مجاني: OpenCode](#opencode)
-6. [جرّب المثال الصغير على جهازك](#example)
-7. [قبل أن تبدأ](#notes)
-8. [محتوى المستودع](#files)
-9. [الحقوق](#rights)
-10. [ادعم المحتوى](#support)
-
-<a name="stores"></a>
-## 🛍️ 1. جرّب المتاجر بنفسك
-
-<p align="center"><img src="images/stores.jpg" alt="المتاجر الخمسة" width="100%"></p>
-
-| المتجر | ماذا تجرّب فيه؟ | الرابط |
-| --- | --- | --- |
-| لُقيمة | تنفتح الحلوى وتتمدّد الحشوة، تدوّرها بالسحب وتبدّل النكهات | [3d.pythonation.com/luqayma](https://3d.pythonation.com/luqayma/) |
-| وَثْب | تفكّك الحذاء إلى أجزائه، وتخصّص فردة واحدة دون الأخرى | [3d.pythonation.com/wathb](https://3d.pythonation.com/wathb/) |
-| صدى | تبدّل ألوان السماعة وتلاحظ الانعكاسات والظلال | [3d.pythonation.com/sada](https://3d.pythonation.com/sada/) |
-| موج ون | تجربة صوتية مولّدة بالكود: شغّل العزل وأطفئه | [3d.pythonation.com/mawj-one](https://3d.pythonation.com/mawj-one/) |
-| رَجّة | تختار النكهة، ترجّ القارورة فتختلط الطبقتان، ثم تنقر فتفترقان | [3d.pythonation.com/rajja](https://3d.pythonation.com/rajja/) |
-
-كل المتاجر في صفحة واحدة: [3d.pythonation.com](https://3d.pythonation.com)
-
-والمتجر الذي بناه Codex أمامكم في الحلقة ثم نشره عبر Hostinger: [abajoura.pythonation.com](https://abajoura.pythonation.com)
-
-> هذه متاجر تجريبية: الأسعار والسلة للعرض فقط، ولا يوجد دفع حقيقي. وصوت «موج ون» محاكاة، وليس اختبارًا حقيقيًّا لعزل السماعة.
+1. [ما هي Vitrine](#what)
+2. [أمثلة حية](#demos)
+3. [التنصيب](#install)
+4. [طريقة الاستخدام](#use)
+5. [ماذا تبني](#builds)
+6. [كيف يعمل البناء](#how)
+7. [مكوّنات المشروع](#layout)
+8. [تحقّق من الناتج](#check)
+9. [اللغات](#languages)
+10. [الترخيص](#license)
 
 <a name="what"></a>
-## 🧠 2. ما هي «صَقْل»؟
+## ١. ما هي Vitrine
 
-السكيل ملف تعليمات ومحرّك صغير يقرؤه وكيل البرمجة (Codex أو Claude Code أو OpenCode) قبل أن يبدأ. قاعدتها الأولى بسيطة: **لا مولّد صور في أي مرحلة**. كل صورة وكل مجسّم في الصفحة يخرج من كود <bdi>C++</bdi>.
+- **هندسة، لا صور.** المنتج دالة بلغة C++: نقاط ومثلثات وخامات وإضاءة. البناء يترجمها ويصيّر الصور بنفسه.
+- **أمر واحد.** `python build.py` يترجم المشهد، ويصيّر كل صورة تحتاجها الصفحة، ويكتب ملف الجافاسكربت الذي يشغّله المتصفح.
+- **تفاعلية في الأساس.** نفس الهندسة تُرسم حيًّا في WebGL 2: اسحب لتدويرها، اضغط لتفتحها، بدّل لونًا أو نكهة.
+- **حتمية.** نفس المصدر يعطي نفس بصمة البناء ونفس الصور، في كل مرة وعلى كل جهاز.
+- **بلا خدمات خارجية.** لا حسابات، لا مفاتيح API، ولا خطوط أو مكتبات تُحمَّل من الإنترنت.
 
-<p align="center"><img src="images/how_it_works.jpg" alt="كيف تبنى الصفحة" width="100%"></p>
+<a name="demos"></a>
+## ٢. أمثلة حية
 
-1. يكتب الوكيل الملف `product.cpp`، ويصف فيه المنتج بأسطح رياضية: شكل كل جزء وخامته ولونه، والمحور الذي يتحرك حوله.
-2. يشغّل الأمر `python build.py`، فيترجم الكود ويشغّله ويتحقق من الشبكة، ثم يصيّر الصور الثابتة بمصيّر <bdi>C++</bdi> في `engine/render.cpp`.
-3. الناتج ملف المجسّمات `generated/scene.js` وصور PNG للواجهة والخيارات.
-4. يعرض الملف `engine/viewer.js` المجسّم نفسه حيًّا في المتصفح بـ WebGL 2: تدوير، فتح، وتبديل ألوان.
-5. يتحقق `audit.py` أن كل صورة في الموقع خرجت من البناء، ويفتح `verify.py` الصفحة بعرضي الحاسوب والجوال ويجرّب الرحلة حتى السلة.
+ثلاثة متاجر مبنية بهذه المهارة، تعمل من هذا المستودع على GitHub Pages:
 
-<a name="codex"></a>
-## 🚀 3. ابدأ في Codex كما في الحلقة
+| المثال | ماذا تجرّب فيه؟ | الرابط |
+| --- | --- | --- |
+| جيلاتو | ثلاث كرات تتبني قدامك: اسحب لتدوير الكوب، بدّل النكهة، زوّد كرة | [ahmedsalama101.github.io/vitrine/gelato](https://ahmedsalama101.github.io/vitrine/gelato/) |
+| بورتفوليو | فهرس استوديو، وكل مشروع فيه مجسّم تقدر تدوّره وتفتحه | [ahmedsalama101.github.io/vitrine/portfolio](https://ahmedsalama101.github.io/vitrine/portfolio/) |
+| إنشاءات | الهيكل قبل التشطيبات: اضغط زر البناء والأدوار بتنزل دور ورا دور | [ahmedsalama101.github.io/vitrine/construction](https://ahmedsalama101.github.io/vitrine/construction/) |
 
-<p align="center"><img src="images/codex.jpg" alt="نرفق السكيل في Codex ونكتب متجر أباجورة" width="70%"></p>
+التلاتة في صفحة واحدة: [ahmedsalama101.github.io/vitrine](https://ahmedsalama101.github.io/vitrine/)
 
-1. حمّل الملف [`VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`](VITRINE-CPP-ONLY-NO-IMAGEGEN.zip) من هذا المستودع.
-2. افتح مشروعًا جديدًا فارغًا في [Codex](https://openai.com/codex/).
-3. أرفق الملف واكتب طلبك، ولو كان كلمتين فقط: «متجر أباجورة».
-4. انتظر حتى ينتهي البناء، ثم افتح المعاينة المحلية وجرّب المتجر.
+<a name="install"></a>
+## ٣. التنصيب
 
-وهناك طريقة ثانية: انسخ محتوى المجلد [`skill/`](skill/) إلى جذر مشروعك. ستجد فيه `AGENTS.md` لـ Codex و`CLAUDE.md` لـ Claude Code و`GEMINI.md`، وكلها تشير إلى `SKILL.md`. وفيه أيضًا نسخة جاهزة من السكيل في `.agents/skills/vitrine` و`.claude/skills/vitrine`.
-
-**ما تحتاجه على جهازك:** Python 3 ومترجم <bdi>C++17</bdi> مثل g++ أو clang++ أو MSVC. لتحديد مسار المترجم استخدم المتغير `CXX`. لا مكتبات خارجية ولا تحميلات. الفحص الآلي في `verify.py` وحده يحتاج Playwright.
-
-**الوقت:** في الحلقة عمل Codex قرابة نصف ساعة حتى خرجت أول نسخة كاملة، فلا تستعجل.
-
-<a name="hostinger"></a>
-## 🔌 4. انشر متجرك على Hostinger عبر Hostinger Connector
-
-**🎁 حملة العام الجديد من Hostinger: [hostg.xyz/SHKXT](https://www.hostg.xyz/SHKXT)، واستخدم الكود `PYTHONARABIC10` لخصم إضافي.**
-
-<p align="center"><img src="images/connector.jpg" alt="أمر الربط من لوحة Hostinger" width="100%"></p>
-
-1. من لوحة hPanel افتح **Dev tools** ثم **API**، ثم **Connect your tools**.
-2. اختر وكيلك (في الحلقة اخترنا Codex)، ثم **Manual setup**، وانسخ أمر الربط. هذا الأمر الذي ظهر لنا:
+تحتاج Python 3.10 أو أحدث، ومترجم C++ (`g++` أو `clang++` أو MSVC)، ومتصفحًا يدعم WebGL 2. لا شيء غير ذلك.
 
 ```bash
-codex mcp add hostinger -- npx -y @hostinger/mcp
+git clone https://github.com/ahmedSalama101/vitrine.git
+cd vitrine
 ```
 
-3. شغّل الأمر (في الحلقة لصقناه في محادثة Codex نفسها)، ثم وافق على تسجيل الدخول من صفحة Hostinger في المتصفح. لا تحتاج إلى نسخ أي مفتاح API.
-4. تأكّد أن الربط يعمل: اطلب من Codex «اعرض النطاقات في حسابي».
-5. اطلب النشر: «انشر متجر أباجورة على نطاق فرعي من نطاقي».
-6. للتعديل لاحقًا: اطلب التغيير من Codex وراجعه، ثم قل له «قم بدفع التحديث للموقع».
+أو نزّل `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip` من هذا المستودع وفكّ ضغطه. الملف يحتوي مجلد المهارة كما هو.
 
-<p align="center"><img src="images/before_after.jpg" alt="قبل وبعد التحديث" width="100%"></p>
+<a name="use"></a>
+## ٤. طريقة الاستخدام
 
-<a name="opencode"></a>
-## 🆓 5. نفس السكيل مع وكيل مجاني: OpenCode
+أرفق مجلد `skill/` أو ملف الـzip إلى وكيل البرمجة عندك، ثم اكتب طلبك في سطر واحد.
 
-<p align="center"><img src="images/opencode.jpg" alt="دار البريوات من OpenCode" width="100%"></p>
+**Codex** — أرفق المجلد في مشروع جديد، ثم اكتب:
 
-في نهاية الحلقة أعطينا الحزمة نفسها لـ [OpenCode](https://opencode.ai) مع نموذج مجاني (DeepSeek V4.1 Flash من قائمة OpenCode Free)، فبنى متجرًا جديدًا بالكامل: «دار البريوات». الطريقة نفسها: أرفق الملف واكتب طلبك.
+```
+متجر أباجورة
+```
 
-> ⚠️ **تنبيه:** قد تستهلك هذه المهارة عددًا كبيرًا من التوكنز، وقد تستنفد الحصة المجانية اليومية.
+**Claude Code** — ضع `skill/` داخل المشروع واكتب نفس السطر.
 
-<a name="example"></a>
-## 🧪 6. جرّب المثال الصغير على جهازك
+**OpenCode** — نفس المهارة ونفس السطر، بموديل مجاني.
 
-<p align="center"><img src="images/example_lamp.jpg" alt="مثال الأباجورة" width="100%"></p>
+الوكيل يقرأ المهارة، ويكتب `product.cpp`، ويشغّل البناء، ويعطيك صفحة تفتحها.
 
-في المجلد [`example/`](example/) أباجورة من ثلاثة أسطح (غطاء وعمود وقاعدة)، وصفحة فيها عارض حيّ: اسحب للتدوير، واختر لون الغطاء، ثم افتحها. اجمع ملفات السكيل والمثال في مجلد واحد، ثم ابنِ وشغّل:
+<a name="builds"></a>
+## ٥. ماذا تبني
+
+| الملف | ما هو |
+| --- | --- |
+| `product.cpp` | المنتج هندسةً: دالة واحدة تملأ المشهد بالأجزاء والخامات والإضاءة |
+| `views.json` | الكاميرا لكل صورة تحتاجها الصفحة |
+| `build.py` | البناء: يترجم C++، ويصيّر الصور، ويكتب المشهد للمتصفح |
+| `engine/` | المصيّر بلغة C++ والعارض بالجافاسكربت |
+| `generated/` | الصور والمشهد وتقرير البناء الذي يكتبه البناء |
+
+<a name="how"></a>
+## ٦. كيف يعمل البناء
+
+<p align="center"><img src="images/how_it_works.jpg" alt="كيف تُبنى صفحة Vitrine" width="100%"></p>
+
+1. **الطلب.** تكتب المتجر في سطر واحد، والمهارة تقرأ المجلد وتختار التخطيط.
+2. **`product.cpp`.** المنتج يُكتب هندسةً: أباجورة أو كوب أو هيكل، من نقاط ومثلثات.
+3. **`python build.py`.** البناء يترجم C++، ويصيّر كل صورة في الصفحة، ويكتب ملف المشهد.
+4. **`viewer.js`.** المتصفح يرسم نفس الهندسة في WebGL 2: اسحب لتدويرها، اضغط لتفتحها، اختر لونًا.
+
+<a name="layout"></a>
+## ٧. مكوّنات المشروع
+
+```
+vitrine/
+├─ skill/            المهارة التي ترفقها للوكيل
+│  ├─ SKILL.md       الخطوات التي يتبعها الوكيل
+│  ├─ build.py       البناء
+│  ├─ engine/        المصيّر والعارض
+│  ├─ references/    ملاحظات الإخراج الفني والتقييم
+│  └─ agents/        وصلات Codex وClaude Code وOpenCode
+├─ example/          أصغر مشروع: أباجورة واحدة وثلاث صور
+├─ images/           الصور التي يستخدمها هذا الملف
+└─ VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   المهارة جاهزة للإرفاق
+```
+
+<a name="check"></a>
+## ٨. تحقّق من الناتج
 
 ```bash
-mkdir lamp
-cp -r skill/. lamp/
-cp example/* lamp/
-cd lamp
-python build.py
-python -m http.server 8000
+cd example
+python ../skill/build.py     # بناء المشهد والصور
+python ../skill/audit.py     # التأكد أن كل صورة تطلبها الصفحة موجودة ومطابقة للبناء
+python ../skill/verify.py    # فتح الصفحة في متصفح والتأكد أن المشهد يُرسم
 ```
 
-ثم افتح `http://localhost:8000` في المتصفح. على ويندوز انسخ محتوى `skill` ثم ملفات `example` إلى مجلد جديد بالطريقة التي تفضّلها، وشغّل آخر أمرين.
+`build.py` يطبع تقرير البناء: البصمة، والأجزاء، وعدد النقاط والمثلثات، وحجم وبصمة كل صورة كتبها.
 
-جرّبنا هذا المثال على Linux مع g++ وPython 3: البناء ينتج `generated/hero.png` وصورتين للونين، والصفحة تعمل بـ WebGL 2.
+<a name="languages"></a>
+## ٩. اللغات
 
-<a name="notes"></a>
-## ⚠️ 7. قبل أن تبدأ
+هذا الملف موجود بـ14 لغة: العربية، English، 简体中文، Español، Français، Deutsch، Português، Italiano، Русский، Türkçe، 日本語، 한국어، हिन्दी، Bahasa Indonesia. الشريط في أعلى كل ملف ينقلك بينها، وكل نسخة تغطي نفس الأقسام.
 
-- استهلاك التوكنز كبير، خصوصًا مع النماذج المجانية.
-- البناء قد يطول، وراجع ما يكتبه الوكيل قبل تشغيله على جهازك.
-- المتاجر هنا تجريبية: الأسعار والسلة للعرض فقط، ولا يوجد دفع حقيقي.
-- العرض الحي يحتاج متصفحًا يدعم WebGL 2. إن لم يتوفر، تبقى الصورة المصيّرة مكانه.
+المهارة نفسها ترد باللغة التي تكتب بها إليها. الأوامر وأسماء الملفات والكود تبقى كما هي.
 
-<a name="files"></a>
-## 📁 8. محتوى المستودع
+<a name="license"></a>
+## ١٠. الترخيص
 
-```
-vitrine-3d-stores/
-├── VITRINE-CPP-ONLY-NO-IMAGEGEN.zip   الحزمة كما أرفقناها في الحلقة
-├── skill/                          الحزمة نفسها مفتوحة للقراءة
-│   ├── SKILL.md                    تعليمات السكيل
-│   ├── README.md                   دليل المحرّك والتحقق
-│   ├── AGENTS.md · CLAUDE.md · GEMINI.md
-│   ├── build.py · native.py        البناء والتصيير
-│   ├── audit.py · verify.py        فحص الأصول والصفحة
-│   ├── engine/                     vitrine.hpp · render.cpp · viewer.js
-│   ├── references/studio-polish.md
-│   ├── agents/openai.yaml
-│   ├── .agents/skills/vitrine/        نسخة لـ Codex
-│   └── .claude/skills/vitrine/        نسخة لـ Claude Code
-├── example/                        مثال الأباجورة
-│   ├── product.cpp
-│   ├── views.json
-│   └── index.html
-├── images/
-└── LICENSE
-```
-
-<a name="rights"></a>
-## 🙏 9. الحقوق
-
-- الحلقة برعاية Hostinger (شراكة مدفوعة).
-- الأداة Codex من OpenAI، وOpenCode مشروع مفتوح المصدر، ولكل منهما شروطه.
-- ملفات هذا المستودع بترخيص MIT (انظر [`LICENSE`](LICENSE)).
-
-<a name="support"></a>
-## 🤝 10. ادعم المحتوى
-
-- ضع ⭐ للمستودع إذا أفادك، وافتح Issue إذا وجدت خطأً أو عندك تحسين.
-- ادعم القناة على [Patreon](https://www.patreon.com/pythonation) أو [PayPal](https://www.paypal.me/pythonation).
-- تابعنا: [GitHub](https://github.com/ahmedSalama101/vitrine)
-
-ما المتجر الذي ستبنيه أولًا؟ اكتب لنا في تعليقات الحلقة.
+MIT. راجع [LICENSE](LICENSE).
