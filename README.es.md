@@ -19,9 +19,9 @@ No se descarga nada, nada lo genera un modelo y las imágenes no salen de tu ord
 
 - El paquete de la habilidad, listo para adjuntar a un agente: [`VITRINE-SKILL.zip`](VITRINE-SKILL.zip).
 - Los mismos archivos, legibles: [`vitrine/`](vitrine/).
-- Un ejemplo que funciona: una vasija con tapa y tres acabados, en [`example/`](example/).
+- Tres ejemplos completos en [`examples/`](examples/): una silla que se arma sola, una vela que se consume y un anillo cortado de dos maneras.
 
-> **Nota honesta sobre la demo.** Los precios, la cesta y el pago del ejemplo son ilustrativos; no se cobra ni se envía nada. Las imágenes de la vasija las renderiza `vitrine/engine/render.cpp` durante `python build.py`.
+> **Nota honesta sobre la demo.** Los precios, la cesta y el pago del ejemplo son ilustrativos; no se cobra ni se envía nada. Todas las imágenes de producto, incluido el banner de arriba, las renderiza `vitrine/engine/render.cpp` durante `python build.py`.
 
 ## 📑 Contenido
 
@@ -135,7 +135,7 @@ python vitrine.py audit    # prove the files on disk came from the build
 python vitrine.py serve    # http://localhost:8000
 ```
 
-Luego abre `http://localhost:8000`. En Windows, copia el contenido de `vitrine/` y `example/` a una carpeta nueva y ejecuta los dos últimos comandos.
+Luego abre `http://localhost:8000`. En Windows, copia el contenido de `vitrine/` y `examples/cartesian/` a una carpeta nueva y ejecuta los dos últimos comandos.
 
 **Qué necesitas:** Python 3 y un compilador C++17 (`g++`, `clang++` o MSVC; elige con `CXX`). Sin librerías, sin descargas, sin red. `python vitrine.py verify` necesita además Playwright y un navegador basado en Chromium.
 
@@ -247,7 +247,7 @@ VITRINE/
 │   ├── references/            studio-finish.md
 │   ├── .agents/skills/        copia para Codex
 │   └── .claude/skills/        copia para Claude Code
-├── example/                   la vasija con tapa
+├── examples/                  tres productos completos
 │   ├── product.cpp            superficies paramétricas
 │   ├── views.json             vista principal y los tres acabados
 │   ├── index.html             la tienda
@@ -261,7 +261,7 @@ VITRINE/
 
 - Este proyecto es un fork de la habilidad **Saql** de **Python Arabic** — [github.com/Pythonation/saql-3d-stores](https://github.com/Pythonation/saql-3d-stores) — y conserva su licencia MIT sin cambios en [`LICENSE`](LICENSE).
 - Las cinco tiendas de demostración que el autor original publicó en [3d.pythonation.com](https://3d.pythonation.com) son su trabajo. Sus imágenes y enlaces siguen atribuidos a él y no se modifican aquí.
-- Los activos de identidad de [`assets/`](assets/) se generan como SVG en este repositorio; las capturas son renders del ejemplo en [`example/`](example/).
+- Los diagramas y marcas de [`assets/`](assets/) son SVG generados en este repositorio. El banner y las capturas son renders de los productos de [`examples/`](examples/), producidos por `vitrine/engine/render.cpp`.
 - Publicado bajo **licencia MIT**. Ver [`LICENSE`](LICENSE).
 
 ---

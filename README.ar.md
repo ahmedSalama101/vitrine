@@ -19,9 +19,9 @@
 
 - حزمة السكيل جاهزة للإرفاق بوكيل: [`VITRINE-SKILL.zip`](VITRINE-SKILL.zip).
 - الملفات نفسها للقراءة: [`vitrine/`](vitrine/).
-- مثال يعمل: مزهرية بغطاء وثلاث خامات، في [`example/`](example/).
+- ثلاثة أمثلة جاهزة في [`examples/`](examples/): كرسي يجمّع نفسه، شمعة تحترق، وخاتم مقطوع بطريقتين.
 
-> **ملاحظة صريحة عن المثال.** الأسعار والسلة والدفع في المثال للعرض فقط؛ لا يُخصم ولا يُشحن شيء. صور المزهرية يصيّرها `vitrine/engine/render.cpp` أثناء `python build.py`.
+> **ملاحظة صريحة عن المثال.** الأسعار والسلة والدفع في المثال للعرض فقط؛ لا يُخصم ولا يُشحن شيء. كل صور المنتجات، ومنها البانر أعلاه، يصيّرها `vitrine/engine/render.cpp` أثناء `python build.py`.
 
 ## 📑 المحتويات
 
@@ -135,7 +135,7 @@ python vitrine.py audit    # prove the files on disk came from the build
 python vitrine.py serve    # http://localhost:8000
 ```
 
-ثم افتح `http://localhost:8000`. على ويندوز انسخ محتوى `vitrine/` و`example/` إلى مجلد جديد وشغّل الأمرين الأخيرين.
+ثم افتح `http://localhost:8000`. على ويندوز انسخ محتوى `vitrine/` و`examples/cartesian/` إلى مجلد جديد وشغّل الأمرين الأخيرين.
 
 **ما تحتاجه:** بايثون 3 ومترجم C++17 (`g++` أو `clang++` أو MSVC، ويمكن اختيار المترجم بالمتغير `CXX`). لا مكتبات، ولا تحميلات، ولا شبكة. و`python vitrine.py verify` يحتاج إضافةً Playwright ومتصفحًا مبنيًا على Chromium.
 
@@ -247,7 +247,7 @@ VITRINE/
 │   ├── references/            studio-finish.md
 │   ├── .agents/skills/        نسخة لـ Codex
 │   └── .claude/skills/        نسخة لـ Claude Code
-├── example/                   المزهرية بغطاء
+├── examples/                  ثلاثة منتجات جاهزة
 │   ├── product.cpp            أسطح بارامترية
 │   ├── views.json             الزاوية الرئيسية والخامات الثلاث
 │   ├── index.html             المتجر
@@ -261,7 +261,7 @@ VITRINE/
 
 - هذا المشروع فورك لسكيل **صَقْل** من **Python Arabic** — [github.com/Pythonation/saql-3d-stores](https://github.com/Pythonation/saql-3d-stores) — ويحتفظ بترخيصه MIT كما هو في [`LICENSE`](LICENSE).
 - المتاجر الخمسة التجريبية التي نشرها المؤلف الأصلي على [3d.pythonation.com](https://3d.pythonation.com) من عمله. صورها وروابطها تبقى منسوبة إليه ولا تُعدَّل هنا.
-- أصول الهوية في [`assets/`](assets/) مولّدة كملفات SVG داخل هذا المستودع، واللقطات صور مصيّرة للمثال في [`example/`](example/).
+- المخططات والعلامات في [`assets/`](assets/) ملفات SVG مولّدة داخل هذا المستودع. البانر ولقطات المنتجات رندرات لمنتجات [`examples/`](examples/) أنتجها `vitrine/engine/render.cpp`.
 - يصدر تحت **ترخيص MIT**. انظر [`LICENSE`](LICENSE).
 
 ---

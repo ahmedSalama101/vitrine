@@ -19,9 +19,9 @@ Rien n'est téléchargé, rien n'est produit par un modèle, et les images ne qu
 
 - Le paquet de la compétence, prêt à joindre à un agent : [`VITRINE-SKILL.zip`](VITRINE-SKILL.zip).
 - Les mêmes fichiers, lisibles : [`vitrine/`](vitrine/).
-- Un exemple qui fonctionne : un vase à couvercle et trois finitions, dans [`example/`](example/).
+- Trois exemples complets dans [`examples/`](examples/) : une chaise qui s'assemble, une bougie qui se consume, une bague taillée de deux façons.
 
-> **Note honnête sur la démo.** Les prix, le panier et le paiement de l'exemple sont illustratifs ; rien n'est facturé ni expédié. Les images du vase sont rendues par `vitrine/engine/render.cpp` pendant `python build.py`.
+> **Note honnête sur la démo.** Les prix, le panier et le paiement de l'exemple sont illustratifs ; rien n'est facturé ni expédié. Toutes les images produit, bannière comprise, sont rendues par `vitrine/engine/render.cpp` pendant `python build.py`.
 
 ## 📑 Sommaire
 
@@ -135,7 +135,7 @@ python vitrine.py audit    # prove the files on disk came from the build
 python vitrine.py serve    # http://localhost:8000
 ```
 
-Puis ouvrez `http://localhost:8000`. Sous Windows, copiez le contenu de `vitrine/` et `example/` dans un nouveau dossier et lancez les deux dernières commandes.
+Puis ouvrez `http://localhost:8000`. Sous Windows, copiez le contenu de `vitrine/` et `examples/cartesian/` dans un nouveau dossier et lancez les deux dernières commandes.
 
 **Ce qu'il faut :** Python 3 et un compilateur C++17 (`g++`, `clang++` ou MSVC ; choisissez avec `CXX`). Aucune bibliothèque, aucun téléchargement, aucun réseau. `python vitrine.py verify` demande en plus Playwright et un navigateur basé sur Chromium.
 
@@ -247,7 +247,7 @@ VITRINE/
 │   ├── references/            studio-finish.md
 │   ├── .agents/skills/        copie pour Codex
 │   └── .claude/skills/        copie pour Claude Code
-├── example/                   le vase à couvercle
+├── examples/                  trois produits complets
 │   ├── product.cpp            surfaces paramétriques
 │   ├── views.json             vue principale et les trois finitions
 │   ├── index.html             la boutique
@@ -261,7 +261,7 @@ VITRINE/
 
 - Ce projet est un fork de la compétence **Saql** de **Python Arabic** — [github.com/Pythonation/saql-3d-stores](https://github.com/Pythonation/saql-3d-stores) — et conserve sa licence MIT inchangée dans [`LICENSE`](LICENSE).
 - Les cinq boutiques de démonstration publiées par l'auteur original sur [3d.pythonation.com](https://3d.pythonation.com) sont son travail. Leurs images et liens restent attribués à lui et ne sont pas modifiés ici.
-- Les ressources d'identité de [`assets/`](assets/) sont générées en SVG dans ce dépôt ; les captures sont des rendus de l'exemple dans [`example/`](example/).
+- Les schémas et les marques de [`assets/`](assets/) sont des SVG générés dans ce dépôt. La bannière et les captures sont des rendus des produits de [`examples/`](examples/), produits par `vitrine/engine/render.cpp`.
 - Publié sous **licence MIT**. Voir [`LICENSE`](LICENSE).
 
 ---

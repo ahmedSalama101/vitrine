@@ -19,9 +19,9 @@ Nichts wird heruntergeladen, nichts von einem Modell erzeugt, und die Bilder ver
 
 - Das Skill-Paket, bereit zum Anhängen an einen Agenten: [`VITRINE-SKILL.zip`](VITRINE-SKILL.zip).
 - Dieselben Dateien, lesbar: [`vitrine/`](vitrine/).
-- Ein lauffähiges Beispiel: ein Gefäß mit Deckel in drei Finishes, in [`example/`](example/).
+- Drei vollständige Beispiele in [`examples/`](examples/): ein Stuhl, der sich zusammensetzt, eine Kerze, die abbrennt, ein Ring mit zwei Schliffen.
 
-> **Ehrlicher Hinweis zur Demo.** Preise, Warenkorb und Bezahlung im Beispiel sind illustrativ; es wird nichts berechnet oder versendet. Die Bilder des Gefäßes rendert `vitrine/engine/render.cpp` während `python build.py`.
+> **Ehrlicher Hinweis zur Demo.** Preise, Warenkorb und Bezahlung im Beispiel sind illustrativ; es wird nichts berechnet oder versendet. Alle Produktbilder, auch der Banner oben, rendert `vitrine/engine/render.cpp` während `python build.py`.
 
 ## 📑 Inhalt
 
@@ -135,7 +135,7 @@ python vitrine.py audit    # prove the files on disk came from the build
 python vitrine.py serve    # http://localhost:8000
 ```
 
-Dann `http://localhost:8000` öffnen. Unter Windows den Inhalt von `vitrine/` und `example/` in einen neuen Ordner kopieren und die letzten beiden Befehle ausführen.
+Dann `http://localhost:8000` öffnen. Unter Windows den Inhalt von `vitrine/` und `examples/cartesian/` in einen neuen Ordner kopieren und die letzten beiden Befehle ausführen.
 
 **Was du brauchst:** Python 3 und einen C++17-Compiler (`g++`, `clang++` oder MSVC; Auswahl über `CXX`). Keine Bibliotheken, keine Downloads, kein Netz. `python vitrine.py verify` braucht zusätzlich Playwright und einen Chromium-Browser.
 
@@ -247,7 +247,7 @@ VITRINE/
 │   ├── references/            studio-finish.md
 │   ├── .agents/skills/        Kopie für Codex
 │   └── .claude/skills/        Kopie für Claude Code
-├── example/                   das Gefäß mit Deckel
+├── examples/                  drei vollständige Produkte
 │   ├── product.cpp            parametrische Flächen
 │   ├── views.json             Hauptansicht und die drei Finishes
 │   ├── index.html             der Shop
@@ -261,7 +261,7 @@ VITRINE/
 
 - Dieses Projekt ist ein Fork des **Saql**-Skills von **Python Arabic** — [github.com/Pythonation/saql-3d-stores](https://github.com/Pythonation/saql-3d-stores) — und behält seine MIT-Lizenz unverändert in [`LICENSE`](LICENSE).
 - Die fünf Demo-Shops, die der ursprüngliche Autor auf [3d.pythonation.com](https://3d.pythonation.com) veröffentlicht hat, sind seine Arbeit. Ihre Bilder und Links bleiben ihm zugeordnet und werden hier nicht verändert.
-- Die Identitätsdateien in [`assets/`](assets/) entstehen als reines SVG in diesem Repository; die Screenshots sind Renderings des Beispiels in [`example/`](example/).
+- Die Diagramme und Marken in [`assets/`](assets/) sind reines SVG aus diesem Repository. Banner und Screenshots sind Renderings der Produkte aus [`examples/`](examples/), erzeugt von `vitrine/engine/render.cpp`.
 - Veröffentlicht unter der **MIT-Lizenz**. Siehe [`LICENSE`](LICENSE).
 
 ---

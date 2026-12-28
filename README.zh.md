@@ -19,9 +19,9 @@
 
 - 可直接附加给代理的技能包：[`VITRINE-SKILL.zip`](VITRINE-SKILL.zip)。
 - 同样的文件，便于阅读：[`vitrine/`](vitrine/)。
-- 一个可运行的示例：带盖花瓶，三种表面处理，在 [`example/`](example/)。
+- 三个完整示例，见 [`examples/`](examples/)：一把自行组装的椅子、一支燃烧的蜡烛、一枚两种切工戒指。
 
-> **关于示例的说明。** 示例中的价格、购物袋和结账仅作演示，不会扣款也不会发货。花瓶图片由 `vitrine/engine/render.cpp` 在 `python build.py` 时渲染。
+> **关于示例的说明。** 示例中的价格、购物袋和结账仅作演示，不会扣款也不会发货。所有产品图片（包括上方横幅）都由 `vitrine/engine/render.cpp` 在 `python build.py` 时渲染。
 
 ## 📑 目录
 
@@ -135,7 +135,7 @@ python vitrine.py audit    # prove the files on disk came from the build
 python vitrine.py serve    # http://localhost:8000
 ```
 
-然后打开 `http://localhost:8000`。在 Windows 上，把 `vitrine/` 与 `example/` 的内容复制到新文件夹，再运行最后两条命令。
+然后打开 `http://localhost:8000`。在 Windows 上，把 `vitrine/` 与 `examples/cartesian/` 的内容复制到新文件夹，再运行最后两条命令。
 
 **你需要：** Python 3 与 C++17 编译器（`g++`、`clang++` 或 MSVC；用 `CXX` 选择）。没有第三方库、没有下载、不联网。`python vitrine.py verify` 另需 Playwright 与基于 Chromium 的浏览器。
 
@@ -247,7 +247,7 @@ VITRINE/
 │   ├── references/            studio-finish.md
 │   ├── .agents/skills/        给 Codex 的副本
 │   └── .claude/skills/        给 Claude Code 的副本
-├── example/                   带盖花瓶
+├── examples/                  三个完整产品
 │   ├── product.cpp            参数化曲面
 │   ├── views.json             主视角与三种表面
 │   ├── index.html             店铺页面
@@ -261,7 +261,7 @@ VITRINE/
 
 - 本项目是 **Python Arabic** 的 **Saql** 技能的分支 — [github.com/Pythonation/saql-3d-stores](https://github.com/Pythonation/saql-3d-stores) — 并原样保留其 MIT 许可证，见 [`LICENSE`](LICENSE)。
 - 原作者在 [3d.pythonation.com](https://3d.pythonation.com) 发布的五个演示店铺是他的作品。其图片与链接保持署名，此处不作修改。
-- [`assets/`](assets/) 中的品牌资产由本仓库以纯 SVG 生成；截图是 [`example/`](example/) 的渲染结果。
+- [`assets/`](assets/) 中的图表与标记由本仓库以纯 SVG 生成。横幅与产品截图是 [`examples/`](examples/) 的渲染结果，由 `vitrine/engine/render.cpp` 产出。
 - 以 **MIT 许可证**发布。见 [`LICENSE`](LICENSE)。
 
 ---
