@@ -13,15 +13,14 @@ Vitrine はコーディングエージェント向けのスキルです。添付
 ## 目次
 
 1. [Vitrine とは](#what)
-2. [ライブデモ](#demos)
-3. [インストール](#install)
-4. [使い方](#use)
-5. [何を作るか](#builds)
-6. [ビルドの流れ](#how)
-7. [プロジェクト構成](#layout)
-8. [出力を確認する](#check)
-9. [言語](#languages)
-10. [ライセンス](#license)
+2. [インストール](#install)
+3. [使い方](#use)
+4. [何を作るか](#builds)
+5. [ビルドの流れ](#how)
+6. [プロジェクト構成](#layout)
+7. [出力を確認する](#check)
+8. [言語](#languages)
+9. [ライセンス](#license)
 
 <a name="what"></a>
 ## 1. 1. Vitrine とは
@@ -32,21 +31,8 @@ Vitrine はコーディングエージェント向けのスキルです。添付
 - **決定論的。** 同じソースからは、どのマシンでも毎回同じビルドハッシュと同じ画像が出ます。
 - **外部サービス不要。** アカウントも API キーも、ネットから読み込むフォントやライブラリもありません。
 
-<a name="demos"></a>
-## 2. 2. ライブデモ
-
-このスキルで作った三つのストアが、このリポジトリから GitHub Pages で動いています。
-
-| デモ | できること | リンク |
-| --- | --- | --- |
-| ジェラート | 三つのスクープが目の前で組み上がります。ドラッグでカップを回し、フレーバーを変え、スクープを追加 | [ahmedsalama101.github.io/vitrine/gelato](https://ahmedsalama101.github.io/vitrine/gelato/) |
-| ポートフォリオ | 各プロジェクトが回して開ける物体になっているスタジオの索引 | [ahmedsalama101.github.io/vitrine/portfolio](https://ahmedsalama101.github.io/vitrine/portfolio/) |
-| 建設 | 仕上げの前の躯体。建設を押すと階が一つずつ収まります | [ahmedsalama101.github.io/vitrine/construction](https://ahmedsalama101.github.io/vitrine/construction/) |
-
-三つとも一つのページに： [ahmedsalama101.github.io/vitrine](https://ahmedsalama101.github.io/vitrine/)
-
 <a name="install"></a>
-## 3. 3. インストール
+## 2. 3. インストール
 
 Python 3.10 以降、C++ コンパイラ（`g++`、`clang++`、MSVC のいずれか）、WebGL 2 対応のブラウザが必要です。それ以外は要りません。
 
@@ -58,7 +44,7 @@ cd vitrine
 または、このリポジトリから `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip` をダウンロードして展開してください。スキルのフォルダがそのまま入っています。
 
 <a name="use"></a>
-## 4. 4. 使い方
+## 3. 4. 使い方
 
 `skill/` フォルダ、または zip をコーディングエージェントに添付し、ストアを一行で伝えます。
 
@@ -75,7 +61,7 @@ cd vitrine
 エージェントがスキルを読み、`product.cpp` を書き、ビルドを実行し、開けるページを渡します。
 
 <a name="builds"></a>
-## 5. 5. 何を作るか
+## 4. 5. 何を作るか
 
 | ファイル | 内容 |
 | --- | --- |
@@ -86,7 +72,7 @@ cd vitrine
 | `generated/` | ビルドが書き出す画像、シーン、ビルドレポート |
 
 <a name="how"></a>
-## 6. 6. ビルドの流れ
+## 5. 6. ビルドの流れ
 
 <p align="center"><img src="images/how_it_works.jpg" alt="Vitrine のページがどう作られるか" width="100%"></p>
 
@@ -96,7 +82,7 @@ cd vitrine
 4. **`viewer.js`。** ブラウザが同じジオメトリを WebGL 2 で描きます。ドラッグで回転、クリックで開く、色を選ぶ。
 
 <a name="layout"></a>
-## 7. 7. プロジェクト構成
+## 6. 7. プロジェクト構成
 
 ```
 vitrine/
@@ -112,7 +98,7 @@ vitrine/
 ```
 
 <a name="check"></a>
-## 8. 8. 出力を確認する
+## 7. 8. 出力を確認する
 
 ```bash
 cd example
@@ -124,13 +110,13 @@ python ../skill/verify.py    # ブラウザでページを開き、シーンが�
 `build.py` はビルドレポートを出力します。ハッシュ、部品、頂点と三角形の数、書き出した各画像のサイズとハッシュ。
 
 <a name="languages"></a>
-## 9. 9. 言語
+## 8. 9. 言語
 
 この README は 14 言語あります：العربية、English、简体中文、Español、Français、Deutsch、Português、Italiano、Русский、Türkçe、日本語、한국어、हिन्दी、Bahasa Indonesia。各ファイル上部のバーで切り替えられ、どの版も同じ章を扱っています。
 
 スキル自体は、書いた言語で答えます。コマンド、ファイル名、コードはそのままです。
 
 <a name="license"></a>
-## 10. 10. ライセンス
+## 9. 10. ライセンス
 
 MIT。[LICENSE](LICENSE) を参照してください。

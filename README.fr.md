@@ -13,15 +13,14 @@ Vitrine est une compétence pour agents de code. Vous l'attachez, vous décrivez
 ## Sommaire
 
 1. [Qu'est-ce que Vitrine](#what)
-2. [Démos en ligne](#demos)
-3. [Installation](#install)
-4. [Utilisation](#use)
-5. [Ce qu'elle construit](#builds)
-6. [Comment se passe la compilation](#how)
-7. [Structure du projet](#layout)
-8. [Vérifier le résultat](#check)
-9. [Langues](#languages)
-10. [Licence](#license)
+2. [Installation](#install)
+3. [Utilisation](#use)
+4. [Ce qu'elle construit](#builds)
+5. [Comment se passe la compilation](#how)
+6. [Structure du projet](#layout)
+7. [Vérifier le résultat](#check)
+8. [Langues](#languages)
+9. [Licence](#license)
 
 <a name="what"></a>
 ## 1. 1. Qu'est-ce que Vitrine
@@ -32,21 +31,8 @@ Vitrine est une compétence pour agents de code. Vous l'attachez, vous décrivez
 - **Déterministe.** La même source donne la même empreinte de compilation et les mêmes images, à chaque fois, sur chaque machine.
 - **Sans services externes.** Pas de compte, pas de clé d'API, pas de police ni de bibliothèque téléchargée d'internet.
 
-<a name="demos"></a>
-## 2. 2. Démos en ligne
-
-Trois boutiques construites avec cette compétence, servies depuis ce dépôt sur GitHub Pages :
-
-| Démo | Ce que vous pouvez faire | Lien |
-| --- | --- | --- |
-| Glacier | Trois boules se montent devant vous : faites glisser pour tourner le pot, changez le parfum, ajoutez une boule | [ahmedsalama101.github.io/vitrine/gelato](https://ahmedsalama101.github.io/vitrine/gelato/) |
-| Portfolio | Un index de studio où chaque projet est un objet que vous tournez et ouvrez | [ahmedsalama101.github.io/vitrine/portfolio](https://ahmedsalama101.github.io/vitrine/portfolio/) |
-| Construction | La structure avant les finitions : lancez la construction et les étages arrivent un par un | [ahmedsalama101.github.io/vitrine/construction](https://ahmedsalama101.github.io/vitrine/construction/) |
-
-Les trois sur une seule page : [ahmedsalama101.github.io/vitrine](https://ahmedsalama101.github.io/vitrine/)
-
 <a name="install"></a>
-## 3. 3. Installation
+## 2. 3. Installation
 
 Il faut Python 3.10 ou plus, un compilateur C++ (`g++`, `clang++` ou MSVC) et un navigateur avec WebGL 2. Rien d'autre.
 
@@ -58,7 +44,7 @@ cd vitrine
 Ou téléchargez `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip` depuis ce dépôt et décompressez-le. L'archive contient le dossier de la compétence tel quel.
 
 <a name="use"></a>
-## 4. 4. Utilisation
+## 3. 4. Utilisation
 
 Attachez le dossier `skill/`, ou l'archive, à votre agent de code, puis décrivez la boutique en une ligne.
 
@@ -75,7 +61,7 @@ Attachez le dossier `skill/`, ou l'archive, à votre agent de code, puis décriv
 L'agent lit la compétence, écrit `product.cpp`, lance la compilation et vous donne une page à ouvrir.
 
 <a name="builds"></a>
-## 5. 5. Ce qu'elle construit
+## 4. 5. Ce qu'elle construit
 
 | Fichier | Ce que c'est |
 | --- | --- |
@@ -86,7 +72,7 @@ L'agent lit la compétence, écrit `product.cpp`, lance la compilation et vous d
 | `generated/` | Les images, la scène et le rapport écrits par la compilation |
 
 <a name="how"></a>
-## 6. 6. Comment se passe la compilation
+## 5. 6. Comment se passe la compilation
 
 <p align="center"><img src="images/how_it_works.jpg" alt="Comment une page Vitrine est construite" width="100%"></p>
 
@@ -96,7 +82,7 @@ L'agent lit la compétence, écrit `product.cpp`, lance la compilation et vous d
 4. **`viewer.js`.** Le navigateur dessine la même géométrie en WebGL 2 : faites glisser pour tourner, cliquez pour ouvrir, choisissez une couleur.
 
 <a name="layout"></a>
-## 7. 7. Structure du projet
+## 6. 7. Structure du projet
 
 ```
 vitrine/
@@ -112,7 +98,7 @@ vitrine/
 ```
 
 <a name="check"></a>
-## 8. 8. Vérifier le résultat
+## 7. 8. Vérifier le résultat
 
 ```bash
 cd example
@@ -124,13 +110,13 @@ python ../skill/verify.py    # ouvre la page dans un navigateur et vérifie que 
 `build.py` affiche un rapport : l'empreinte, les pièces, le nombre de sommets et de triangles, et la taille et l'empreinte de chaque image écrite.
 
 <a name="languages"></a>
-## 9. 9. Langues
+## 8. 9. Langues
 
 Ce README existe en 14 langues : العربية, English, 简体中文, Español, Français, Deutsch, Português, Italiano, Русский, Türkçe, 日本語, 한국어, हिन्दी, Bahasa Indonesia. La barre en haut de chaque fichier permet de changer, et toutes les versions couvrent les mêmes sections.
 
 La compétence répond dans la langue dans laquelle vous lui écrivez. Les commandes, les noms de fichiers et le code restent tels quels.
 
 <a name="license"></a>
-## 10. 10. Licence
+## 9. 10. Licence
 
 MIT. Voir [LICENSE](LICENSE).

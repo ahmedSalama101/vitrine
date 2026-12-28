@@ -13,15 +13,14 @@ Vitrine adalah skill untuk agen koding. Anda lampirkan, jelaskan toko dalam satu
 ## Isi
 
 1. [Apa itu Vitrine](#what)
-2. [Demo langsung](#demos)
-3. [Instalasi](#install)
-4. [Cara pakai](#use)
-5. [Apa yang dibangun](#builds)
-6. [Cara build bekerja](#how)
-7. [Struktur proyek](#layout)
-8. [Periksa hasilnya](#check)
-9. [Bahasa](#languages)
-10. [Lisensi](#license)
+2. [Instalasi](#install)
+3. [Cara pakai](#use)
+4. [Apa yang dibangun](#builds)
+5. [Cara build bekerja](#how)
+6. [Struktur proyek](#layout)
+7. [Periksa hasilnya](#check)
+8. [Bahasa](#languages)
+9. [Lisensi](#license)
 
 <a name="what"></a>
 ## 1. 1. Apa itu Vitrine
@@ -32,21 +31,8 @@ Vitrine adalah skill untuk agen koding. Anda lampirkan, jelaskan toko dalam satu
 - **Deterministik.** Sumber yang sama memberi hash build dan gambar yang sama, setiap kali, di mesin mana pun.
 - **Tanpa layanan luar.** Tanpa akun, tanpa kunci API, tanpa font atau pustaka yang diunduh dari internet.
 
-<a name="demos"></a>
-## 2. 2. Demo langsung
-
-Tiga toko yang dibangun dengan skill ini, berjalan dari repositori ini di GitHub Pages:
-
-| Demo | Yang bisa Anda lakukan | Tautan |
-| --- | --- | --- |
-| Gelato | Tiga scoop terbentuk di depan Anda: seret untuk memutar cup, ganti rasa, tambah scoop | [ahmedsalama101.github.io/vitrine/gelato](https://ahmedsalama101.github.io/vitrine/gelato/) |
-| Portofolio | Indeks studio tempat tiap proyek adalah objek yang bisa diputar dan dibuka | [ahmedsalama101.github.io/vitrine/portfolio](https://ahmedsalama101.github.io/vitrine/portfolio/) |
-| Konstruksi | Rangka sebelum finishing: tekan bangun dan lantai terpasang satu per satu | [ahmedsalama101.github.io/vitrine/construction](https://ahmedsalama101.github.io/vitrine/construction/) |
-
-Ketiganya dalam satu halaman: [ahmedsalama101.github.io/vitrine](https://ahmedsalama101.github.io/vitrine/)
-
 <a name="install"></a>
-## 3. 3. Instalasi
+## 2. 3. Instalasi
 
 Anda perlu Python 3.10 atau lebih baru, kompiler C++ (`g++`, `clang++`, atau MSVC), dan browser dengan WebGL 2. Tidak ada lagi.
 
@@ -58,7 +44,7 @@ cd vitrine
 Atau unduh `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip` dari repositori ini lalu ekstrak. Zip berisi folder skill apa adanya.
 
 <a name="use"></a>
-## 4. 4. Cara pakai
+## 3. 4. Cara pakai
 
 Lampirkan folder `skill/`, atau zip-nya, ke agen koding Anda, lalu jelaskan toko dalam satu baris.
 
@@ -75,7 +61,7 @@ Lampirkan folder `skill/`, atau zip-nya, ke agen koding Anda, lalu jelaskan toko
 Agen membaca skill, menulis `product.cpp`, menjalankan build, dan memberi halaman yang bisa Anda buka.
 
 <a name="builds"></a>
-## 5. 5. Apa yang dibangun
+## 4. 5. Apa yang dibangun
 
 | Berkas | Isinya |
 | --- | --- |
@@ -86,7 +72,7 @@ Agen membaca skill, menulis `product.cpp`, menjalankan build, dan memberi halama
 | `generated/` | Gambar, scene, dan laporan build yang ditulis build |
 
 <a name="how"></a>
-## 6. 6. Cara build bekerja
+## 5. 6. Cara build bekerja
 
 <p align="center"><img src="images/how_it_works.jpg" alt="Bagaimana halaman Vitrine dibangun" width="100%"></p>
 
@@ -96,7 +82,7 @@ Agen membaca skill, menulis `product.cpp`, menjalankan build, dan memberi halama
 4. **`viewer.js`.** Browser menggambar geometri yang sama di WebGL 2: seret untuk memutar, klik untuk membuka, pilih warna.
 
 <a name="layout"></a>
-## 7. 7. Struktur proyek
+## 6. 7. Struktur proyek
 
 ```
 vitrine/
@@ -112,7 +98,7 @@ vitrine/
 ```
 
 <a name="check"></a>
-## 8. 8. Periksa hasilnya
+## 7. 8. Periksa hasilnya
 
 ```bash
 cd example
@@ -124,13 +110,13 @@ python ../skill/verify.py    # membuka halaman di browser dan memeriksa scene te
 `build.py` mencetak laporan build: hash, bagian, jumlah vertex dan segitiga, serta ukuran dan hash tiap gambar yang ditulis.
 
 <a name="languages"></a>
-## 9. 9. Bahasa
+## 8. 9. Bahasa
 
 README ini ada dalam 14 bahasa: العربية, English, 简体中文, Español, Français, Deutsch, Português, Italiano, Русский, Türkçe, 日本語, 한국어, हिन्दी, Bahasa Indonesia. Bilah di atas tiap berkas untuk berpindah, dan semua versi memuat bagian yang sama.
 
 Skill-nya menjawab dalam bahasa yang Anda pakai. Perintah, nama berkas, dan kode tetap seperti adanya.
 
 <a name="license"></a>
-## 10. 10. Lisensi
+## 9. 10. Lisensi
 
 MIT. Lihat [LICENSE](LICENSE).

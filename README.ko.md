@@ -13,15 +13,14 @@ Vitrine은 코딩 에이전트를 위한 스킬입니다. 붙이고 스토어를
 ## 목차
 
 1. [Vitrine이란](#what)
-2. [라이브 데모](#demos)
-3. [설치](#install)
-4. [사용법](#use)
-5. [무엇을 만드는가](#builds)
-6. [빌드 과정](#how)
-7. [프로젝트 구조](#layout)
-8. [결과 확인](#check)
-9. [언어](#languages)
-10. [라이선스](#license)
+2. [설치](#install)
+3. [사용법](#use)
+4. [무엇을 만드는가](#builds)
+5. [빌드 과정](#how)
+6. [프로젝트 구조](#layout)
+7. [결과 확인](#check)
+8. [언어](#languages)
+9. [라이선스](#license)
 
 <a name="what"></a>
 ## 1. 1. Vitrine이란
@@ -32,21 +31,8 @@ Vitrine은 코딩 에이전트를 위한 스킬입니다. 붙이고 스토어를
 - **결정적.** 같은 소스는 어느 기기에서든 매번 같은 빌드 해시와 같은 이미지를 냅니다.
 - **외부 서비스 없음.** 계정도, API 키도, 인터넷에서 받아오는 폰트나 라이브러리도 없습니다.
 
-<a name="demos"></a>
-## 2. 2. 라이브 데모
-
-이 스킬로 만든 세 스토어가 이 저장소에서 GitHub Pages로 돌아갑니다.
-
-| 데모 | 할 수 있는 것 | 링크 |
-| --- | --- | --- |
-| 젤라토 | 세 스쿱이 눈앞에서 만들어집니다. 끌어서 컵을 돌리고, 맛을 바꾸고, 스쿱을 더합니다 | [ahmedsalama101.github.io/vitrine/gelato](https://ahmedsalama101.github.io/vitrine/gelato/) |
-| 포트폴리오 | 각 프로젝트가 돌리고 열 수 있는 물체인 스튜디오 인덱스 | [ahmedsalama101.github.io/vitrine/portfolio](https://ahmedsalama101.github.io/vitrine/portfolio/) |
-| 건설 | 마감 전의 골조. 짓기를 누르면 층이 하나씩 올라갑니다 | [ahmedsalama101.github.io/vitrine/construction](https://ahmedsalama101.github.io/vitrine/construction/) |
-
-셋 다 한 페이지에: [ahmedsalama101.github.io/vitrine](https://ahmedsalama101.github.io/vitrine/)
-
 <a name="install"></a>
-## 3. 3. 설치
+## 2. 3. 설치
 
 Python 3.10 이상, C++ 컴파일러(`g++`, `clang++`, MSVC 중 하나), WebGL 2를 지원하는 브라우저가 필요합니다. 그 외에는 없습니다.
 
@@ -58,7 +44,7 @@ cd vitrine
 또는 이 저장소에서 `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip`을 받아 풀면 됩니다. 스킬 폴더가 그대로 들어 있습니다.
 
 <a name="use"></a>
-## 4. 4. 사용법
+## 3. 4. 사용법
 
 `skill/` 폴더나 zip을 코딩 에이전트에 붙이고 스토어를 한 줄로 설명하세요.
 
@@ -75,7 +61,7 @@ cd vitrine
 에이전트가 스킬을 읽고 `product.cpp`를 쓰고 빌드를 돌려 열 수 있는 페이지를 줍니다.
 
 <a name="builds"></a>
-## 5. 5. 무엇을 만드는가
+## 4. 5. 무엇을 만드는가
 
 | 파일 | 설명 |
 | --- | --- |
@@ -86,7 +72,7 @@ cd vitrine
 | `generated/` | 빌드가 쓰는 이미지, 장면, 빌드 리포트 |
 
 <a name="how"></a>
-## 6. 6. 빌드 과정
+## 5. 6. 빌드 과정
 
 <p align="center"><img src="images/how_it_works.jpg" alt="Vitrine 페이지가 만들어지는 과정" width="100%"></p>
 
@@ -96,7 +82,7 @@ cd vitrine
 4. **`viewer.js`.** 브라우저가 같은 지오메트리를 WebGL 2로 그립니다. 끌어서 돌리고, 눌러서 열고, 색을 고릅니다.
 
 <a name="layout"></a>
-## 7. 7. 프로젝트 구조
+## 6. 7. 프로젝트 구조
 
 ```
 vitrine/
@@ -112,7 +98,7 @@ vitrine/
 ```
 
 <a name="check"></a>
-## 8. 8. 결과 확인
+## 7. 8. 결과 확인
 
 ```bash
 cd example
@@ -124,13 +110,13 @@ python ../skill/verify.py    # 브라우저에서 페이지를 열어 장면이 
 `build.py`는 빌드 리포트를 출력합니다. 해시, 부품, 정점과 삼각형 수, 쓴 각 이미지의 크기와 해시.
 
 <a name="languages"></a>
-## 9. 9. 언어
+## 8. 9. 언어
 
 이 README는 14개 언어로 있습니다: العربية, English, 简体中文, Español, Français, Deutsch, Português, Italiano, Русский, Türkçe, 日本語, 한국어, हिन्दी, Bahasa Indonesia. 각 파일 위의 막대로 바꿀 수 있고, 모든 판이 같은 절을 다룹니다.
 
 스킬 자체는 당신이 쓴 언어로 답합니다. 명령, 파일 이름, 코드는 그대로입니다.
 
 <a name="license"></a>
-## 10. 10. 라이선스
+## 9. 10. 라이선스
 
 MIT. [LICENSE](LICENSE)를 보세요.

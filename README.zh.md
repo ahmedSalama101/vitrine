@@ -13,15 +13,14 @@ Vitrine 是给编程智能体用的技能。附上它，用一句话描述商店
 ## 目录
 
 1. [Vitrine 是什么](#what)
-2. [在线示例](#demos)
-3. [安装](#install)
-4. [使用](#use)
-5. [它构建什么](#builds)
-6. [构建怎么跑](#how)
-7. [项目结构](#layout)
-8. [检查输出](#check)
-9. [语言](#languages)
-10. [许可证](#license)
+2. [安装](#install)
+3. [使用](#use)
+4. [它构建什么](#builds)
+5. [构建怎么跑](#how)
+6. [项目结构](#layout)
+7. [检查输出](#check)
+8. [语言](#languages)
+9. [许可证](#license)
 
 <a name="what"></a>
 ## 1. 1. Vitrine 是什么
@@ -32,21 +31,8 @@ Vitrine 是给编程智能体用的技能。附上它，用一句话描述商店
 - **确定性。** 同一份源码在每台机器上给出同样的构建指纹和同样的图片。
 - **不依赖外部服务。** 没有账号、没有 API 密钥，也不从网上加载字体或库。
 
-<a name="demos"></a>
-## 2. 2. 在线示例
-
-用这个技能搭的三个商店，直接从本仓库在 GitHub Pages 上运行：
-
-| 示例 | 你能做什么 | 链接 |
-| --- | --- | --- |
-| 冰淇淋 | 三球在你眼前搭起来：拖动旋转杯子，切换口味，再加一球 | [ahmedsalama101.github.io/vitrine/gelato](https://ahmedsalama101.github.io/vitrine/gelato/) |
-| 作品集 | 工作室索引，每个项目都是可以旋转和打开的物体 | [ahmedsalama101.github.io/vitrine/portfolio](https://ahmedsalama101.github.io/vitrine/portfolio/) |
-| 建筑 | 饰面之前的结构：按下建造，楼层一层层落下 | [ahmedsalama101.github.io/vitrine/construction](https://ahmedsalama101.github.io/vitrine/construction/) |
-
-三个都在一个页面里： [ahmedsalama101.github.io/vitrine](https://ahmedsalama101.github.io/vitrine/)
-
 <a name="install"></a>
-## 3. 3. 安装
+## 2. 3. 安装
 
 需要 Python 3.10 或更新版本、一个 C++ 编译器（`g++`、`clang++` 或 MSVC），以及支持 WebGL 2 的浏览器。别的都不需要。
 
@@ -58,7 +44,7 @@ cd vitrine
 或者从本仓库下载 `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip` 解压。压缩包里就是技能目录本身。
 
 <a name="use"></a>
-## 4. 4. 使用
+## 3. 4. 使用
 
 把 `skill/` 目录或压缩包附给你的编程智能体，然后用一句话描述商店。
 
@@ -75,7 +61,7 @@ cd vitrine
 智能体读技能、写 `product.cpp`、跑构建，交给你一个能打开的页面。
 
 <a name="builds"></a>
-## 5. 5. 它构建什么
+## 4. 5. 它构建什么
 
 | 文件 | 是什么 |
 | --- | --- |
@@ -86,7 +72,7 @@ cd vitrine
 | `generated/` | 构建写出的图片、场景和构建报告 |
 
 <a name="how"></a>
-## 6. 6. 构建怎么跑
+## 5. 6. 构建怎么跑
 
 <p align="center"><img src="images/how_it_works.jpg" alt="Vitrine 页面是怎么搭起来的" width="100%"></p>
 
@@ -96,7 +82,7 @@ cd vitrine
 4. **`viewer.js`。** 浏览器用 WebGL 2 绘制同一份几何体：拖动旋转、点击打开、选择颜色。
 
 <a name="layout"></a>
-## 7. 7. 项目结构
+## 6. 7. 项目结构
 
 ```
 vitrine/
@@ -112,7 +98,7 @@ vitrine/
 ```
 
 <a name="check"></a>
-## 8. 8. 检查输出
+## 7. 8. 检查输出
 
 ```bash
 cd example
@@ -124,13 +110,13 @@ python ../skill/verify.py    # 在浏览器打开页面并检查场景确实画�
 `build.py` 会打印构建报告：指纹、部件、顶点和三角形数量，以及它写出的每张图的尺寸和指纹。
 
 <a name="languages"></a>
-## 9. 9. 语言
+## 8. 9. 语言
 
 本 README 有 14 种语言：العربية、English、简体中文、Español、Français、Deutsch、Português、Italiano、Русский、Türkçe、日本語、한국어、हिन्दी、Bahasa Indonesia。每个文件顶部的语言条用来切换，所有版本覆盖同样的章节。
 
 技能本身用你写给它的语言回答。命令、文件名和代码保持不变。
 
 <a name="license"></a>
-## 10. 10. 许可证
+## 9. 10. 许可证
 
 MIT。见 [LICENSE](LICENSE)。

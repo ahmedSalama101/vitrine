@@ -15,15 +15,14 @@ No image generator, no stock photo, no 3D editor. Every pixel comes from code in
 ## Contents
 
 1. [What Vitrine is](#what)
-2. [Live demos](#demos)
-3. [Install](#install)
-4. [Use it](#use)
-5. [What it builds](#builds)
-6. [How the build works](#how)
-7. [Project layout](#layout)
-8. [Check the output](#check)
-9. [Languages](#languages)
-10. [License](#license)
+2. [Install](#install)
+3. [Use it](#use)
+4. [What it builds](#builds)
+5. [How the build works](#how)
+6. [Project layout](#layout)
+7. [Check the output](#check)
+8. [Languages](#languages)
+9. [License](#license)
 
 <a name="what"></a>
 ## 1. What Vitrine is
@@ -34,21 +33,8 @@ No image generator, no stock photo, no 3D editor. Every pixel comes from code in
 - **Deterministic.** The same source gives the same build hash and the same images, every time, on every machine.
 - **Free of external services.** No accounts, no API keys, no fonts or libraries fetched from the internet.
 
-<a name="demos"></a>
-## 2. Live demos
-
-Three stores built with this skill, running from this repository on GitHub Pages:
-
-| Demo | What you can do | Link |
-| --- | --- | --- |
-| Gelato | Three scoops build in front of you: drag to turn the cup, switch the flavour, add a scoop | [ahmedsalama101.github.io/vitrine/gelato](https://ahmedsalama101.github.io/vitrine/gelato/) |
-| Portfolio | A studio index where every project is an object you turn and open | [ahmedsalama101.github.io/vitrine/portfolio](https://ahmedsalama101.github.io/vitrine/portfolio/) |
-| Construction | The frame before the finishes: press build and the floors land one at a time | [ahmedsalama101.github.io/vitrine/construction](https://ahmedsalama101.github.io/vitrine/construction/) |
-
-All three in one page: [ahmedsalama101.github.io/vitrine](https://ahmedsalama101.github.io/vitrine/)
-
 <a name="install"></a>
-## 3. Install
+## 2. Install
 
 You need Python 3.10 or newer, a C++ compiler (`g++`, `clang++` or MSVC), and a browser with WebGL 2. Nothing else.
 
@@ -60,7 +46,7 @@ cd vitrine
 Or download `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip` from this repository and unpack it. The zip holds the skill folder as it is.
 
 <a name="use"></a>
-## 4. Use it
+## 3. Use it
 
 Attach the `skill/` folder, or the zip, to your coding agent, then describe the store in one line.
 
@@ -77,7 +63,7 @@ Attach the `skill/` folder, or the zip, to your coding agent, then describe the 
 The agent reads the skill, writes `product.cpp`, runs the build, and gives you a page you can open.
 
 <a name="builds"></a>
-## 5. What it builds
+## 4. What it builds
 
 | File | What it is |
 | --- | --- |
@@ -88,7 +74,7 @@ The agent reads the skill, writes `product.cpp`, runs the build, and gives you a
 | `generated/` | The images, the scene and the build report the build writes |
 
 <a name="how"></a>
-## 6. How the build works
+## 5. How the build works
 
 <p align="center"><img src="images/how_it_works.jpg" alt="How a Vitrine page is built" width="100%"></p>
 
@@ -98,7 +84,7 @@ The agent reads the skill, writes `product.cpp`, runs the build, and gives you a
 4. **`viewer.js`.** The browser draws the same geometry in WebGL 2: drag to turn, click to open, pick a colour.
 
 <a name="layout"></a>
-## 7. Project layout
+## 6. Project layout
 
 ```
 vitrine/
@@ -114,7 +100,7 @@ vitrine/
 ```
 
 <a name="check"></a>
-## 8. Check the output
+## 7. Check the output
 
 ```bash
 cd example
@@ -126,13 +112,13 @@ python ../skill/verify.py    # open the page in a browser and check the scene dr
 `build.py` prints a build report: the hash, the parts, the vertex and triangle counts, and the size and hash of every image it wrote.
 
 <a name="languages"></a>
-## 9. Languages
+## 8. Languages
 
 This README exists in 14 languages: العربية, English, 简体中文, Español, Français, Deutsch, Português, Italiano, Русский, Türkçe, 日本語, 한국어, हिन्दी, Bahasa Indonesia. The bar at the top of every file switches between them, and every version covers the same sections.
 
 The skill itself answers in the language you write to it in. Commands, file names and code stay as they are.
 
 <a name="license"></a>
-## 10. License
+## 9. License
 
 MIT. See [LICENSE](LICENSE).

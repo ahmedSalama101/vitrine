@@ -13,15 +13,14 @@ Vitrine è una skill per agenti di codice. La alleghi, descrivi il negozio in un
 ## Indice
 
 1. [Che cos'è Vitrine](#what)
-2. [Demo dal vivo](#demos)
-3. [Installazione](#install)
-4. [Come si usa](#use)
-5. [Che cosa costruisce](#builds)
-6. [Come funziona la build](#how)
-7. [Struttura del progetto](#layout)
-8. [Controlla il risultato](#check)
-9. [Lingue](#languages)
-10. [Licenza](#license)
+2. [Installazione](#install)
+3. [Come si usa](#use)
+4. [Che cosa costruisce](#builds)
+5. [Come funziona la build](#how)
+6. [Struttura del progetto](#layout)
+7. [Controlla il risultato](#check)
+8. [Lingue](#languages)
+9. [Licenza](#license)
 
 <a name="what"></a>
 ## 1. 1. Che cos'è Vitrine
@@ -32,21 +31,8 @@ Vitrine è una skill per agenti di codice. La alleghi, descrivi il negozio in un
 - **Deterministica.** Lo stesso sorgente dà lo stesso hash di build e le stesse immagini, ogni volta, su ogni macchina.
 - **Senza servizi esterni.** Niente account, niente chiavi API, niente font o librerie scaricate da internet.
 
-<a name="demos"></a>
-## 2. 2. Demo dal vivo
-
-Tre negozi costruiti con questa skill, serviti da questo repository su GitHub Pages:
-
-| Demo | Che cosa puoi fare | Link |
-| --- | --- | --- |
-| Gelateria | Tre palline si compongono davanti a te: trascina per girare la coppetta, cambia gusto, aggiungi una pallina | [ahmedsalama101.github.io/vitrine/gelato](https://ahmedsalama101.github.io/vitrine/gelato/) |
-| Portfolio | Un indice di studio dove ogni progetto è un oggetto che giri e apri | [ahmedsalama101.github.io/vitrine/portfolio](https://ahmedsalama101.github.io/vitrine/portfolio/) |
-| Costruzioni | La struttura prima delle finiture: premi costruisci e i piani arrivano uno alla volta | [ahmedsalama101.github.io/vitrine/construction](https://ahmedsalama101.github.io/vitrine/construction/) |
-
-Tutti e tre in una pagina: [ahmedsalama101.github.io/vitrine](https://ahmedsalama101.github.io/vitrine/)
-
 <a name="install"></a>
-## 3. 3. Installazione
+## 2. 3. Installazione
 
 Serve Python 3.10 o superiore, un compilatore C++ (`g++`, `clang++` o MSVC) e un browser con WebGL 2. Nient'altro.
 
@@ -58,7 +44,7 @@ cd vitrine
 Oppure scarica `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip` da questo repository e scompattalo. Lo zip contiene la cartella della skill così com'è.
 
 <a name="use"></a>
-## 4. 4. Come si usa
+## 3. 4. Come si usa
 
 Allega la cartella `skill/`, o lo zip, al tuo agente di codice, poi descrivi il negozio in una riga.
 
@@ -75,7 +61,7 @@ Allega la cartella `skill/`, o lo zip, al tuo agente di codice, poi descrivi il 
 L'agente legge la skill, scrive `product.cpp`, lancia la build e ti dà una pagina da aprire.
 
 <a name="builds"></a>
-## 5. 5. Che cosa costruisce
+## 4. 5. Che cosa costruisce
 
 | File | Che cos'è |
 | --- | --- |
@@ -86,7 +72,7 @@ L'agente legge la skill, scrive `product.cpp`, lancia la build e ti dà una pagi
 | `generated/` | Le immagini, la scena e il report scritti dalla build |
 
 <a name="how"></a>
-## 6. 6. Come funziona la build
+## 5. 6. Come funziona la build
 
 <p align="center"><img src="images/how_it_works.jpg" alt="Come nasce una pagina Vitrine" width="100%"></p>
 
@@ -96,7 +82,7 @@ L'agente legge la skill, scrive `product.cpp`, lancia la build e ti dà una pagi
 4. **`viewer.js`.** Il browser disegna la stessa geometria in WebGL 2: trascina per girare, clicca per aprire, scegli un colore.
 
 <a name="layout"></a>
-## 7. 7. Struttura del progetto
+## 6. 7. Struttura del progetto
 
 ```
 vitrine/
@@ -112,7 +98,7 @@ vitrine/
 ```
 
 <a name="check"></a>
-## 8. 8. Controlla il risultato
+## 7. 8. Controlla il risultato
 
 ```bash
 cd example
@@ -124,13 +110,13 @@ python ../skill/verify.py    # apre la pagina nel browser e controlla che la sce
 `build.py` stampa un report: l'hash, le parti, il numero di vertici e triangoli, e dimensione e hash di ogni immagine scritta.
 
 <a name="languages"></a>
-## 9. 9. Lingue
+## 8. 9. Lingue
 
 Questo README esiste in 14 lingue: العربية, English, 简体中文, Español, Français, Deutsch, Português, Italiano, Русский, Türkçe, 日本語, 한국어, हिन्दी, Bahasa Indonesia. La barra in alto di ogni file serve a cambiare, e tutte le versioni coprono le stesse sezioni.
 
 La skill risponde nella lingua in cui le scrivi. Comandi, nomi dei file e codice restano come sono.
 
 <a name="license"></a>
-## 10. 10. Licenza
+## 9. 10. Licenza
 
 MIT. Vedi [LICENSE](LICENSE).

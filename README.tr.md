@@ -13,15 +13,14 @@ Vitrine, kod ajanları için bir beceridir. Eklersiniz, mağazayı tek satırda 
 ## İçindekiler
 
 1. [Vitrine nedir](#what)
-2. [Canlı örnekler](#demos)
-3. [Kurulum](#install)
-4. [Nasıl kullanılır](#use)
-5. [Neyi inşa eder](#builds)
-6. [Derleme nasıl çalışır](#how)
-7. [Proje yapısı](#layout)
-8. [Sonucu denetle](#check)
-9. [Diller](#languages)
-10. [Lisans](#license)
+2. [Kurulum](#install)
+3. [Nasıl kullanılır](#use)
+4. [Neyi inşa eder](#builds)
+5. [Derleme nasıl çalışır](#how)
+6. [Proje yapısı](#layout)
+7. [Sonucu denetle](#check)
+8. [Diller](#languages)
+9. [Lisans](#license)
 
 <a name="what"></a>
 ## 1. 1. Vitrine nedir
@@ -32,21 +31,8 @@ Vitrine, kod ajanları için bir beceridir. Eklersiniz, mağazayı tek satırda 
 - **Belirlenimci.** Aynı kaynak her makinede aynı derleme özetini ve aynı görselleri verir.
 - **Dış servis yok.** Hesap yok, API anahtarı yok, internetten indirilen yazı tipi veya kitaplık yok.
 
-<a name="demos"></a>
-## 2. 2. Canlı örnekler
-
-Bu beceriyle yapılmış üç mağaza, bu depodan GitHub Pages üzerinde çalışıyor:
-
-| Örnek | Neler yapabilirsiniz | Bağlantı |
-| --- | --- | --- |
-| Dondurma | Üç top gözünüzün önünde oluşur: sürükleyip bardağı çevirin, aromayı değiştirin, top ekleyin | [ahmedsalama101.github.io/vitrine/gelato](https://ahmedsalama101.github.io/vitrine/gelato/) |
-| Portfolyo | Her projenin çevirip açabileceğiniz bir nesne olduğu stüdyo dizini | [ahmedsalama101.github.io/vitrine/portfolio](https://ahmedsalama101.github.io/vitrine/portfolio/) |
-| İnşaat | Kaplamadan önce karkas: inşa et düğmesine basın, katlar tek tek yerine oturur | [ahmedsalama101.github.io/vitrine/construction](https://ahmedsalama101.github.io/vitrine/construction/) |
-
-Üçü tek sayfada: [ahmedsalama101.github.io/vitrine](https://ahmedsalama101.github.io/vitrine/)
-
 <a name="install"></a>
-## 3. 3. Kurulum
+## 2. 3. Kurulum
 
 Python 3.10 veya üstü, bir C++ derleyicisi (`g++`, `clang++` veya MSVC) ve WebGL 2 destekleyen bir tarayıcı gerekiyor. Başka bir şey gerekmiyor.
 
@@ -58,7 +44,7 @@ cd vitrine
 Ya da bu depodan `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip` dosyasını indirip açın. Arşivde beceri klasörü olduğu gibi durur.
 
 <a name="use"></a>
-## 4. 4. Nasıl kullanılır
+## 3. 4. Nasıl kullanılır
 
 `skill/` klasörünü ya da arşivi kod ajanınıza ekleyin, sonra mağazayı tek satırda anlatın.
 
@@ -75,7 +61,7 @@ Ya da bu depodan `VITRINE-CPP-ONLY-NO-IMAGEGEN.zip` dosyasını indirip açın. 
 Ajan beceriyi okur, `product.cpp` yazar, derlemeyi çalıştırır ve size açabileceğiniz bir sayfa verir.
 
 <a name="builds"></a>
-## 5. 5. Neyi inşa eder
+## 4. 5. Neyi inşa eder
 
 | Dosya | Nedir |
 | --- | --- |
@@ -86,7 +72,7 @@ Ajan beceriyi okur, `product.cpp` yazar, derlemeyi çalıştırır ve size açab
 | `generated/` | Derlemenin yazdığı görseller, sahne ve derleme raporu |
 
 <a name="how"></a>
-## 6. 6. Derleme nasıl çalışır
+## 5. 6. Derleme nasıl çalışır
 
 <p align="center"><img src="images/how_it_works.jpg" alt="Bir Vitrine sayfası nasıl kurulur" width="100%"></p>
 
@@ -96,7 +82,7 @@ Ajan beceriyi okur, `product.cpp` yazar, derlemeyi çalıştırır ve size açab
 4. **`viewer.js`.** Tarayıcı aynı geometriyi WebGL 2 içinde çizer: sürükleyip döndürün, tıklayıp açın, renk seçin.
 
 <a name="layout"></a>
-## 7. 7. Proje yapısı
+## 6. 7. Proje yapısı
 
 ```
 vitrine/
@@ -112,7 +98,7 @@ vitrine/
 ```
 
 <a name="check"></a>
-## 8. 8. Sonucu denetle
+## 7. 8. Sonucu denetle
 
 ```bash
 cd example
@@ -124,13 +110,13 @@ python ../skill/verify.py    # sayfayı tarayıcıda açar ve sahnenin çizildi�
 `build.py` bir derleme raporu basar: özet, parçalar, köşe ve üçgen sayısı, yazdığı her görselin boyutu ve özeti.
 
 <a name="languages"></a>
-## 9. 9. Diller
+## 8. 9. Diller
 
 Bu README 14 dilde var: العربية, English, 简体中文, Español, Français, Deutsch, Português, Italiano, Русский, Türkçe, 日本語, 한국어, हिन्दी, Bahasa Indonesia. Her dosyanın başındaki şerit diller arasında geçiş yapar ve tüm sürümler aynı bölümleri kapsar.
 
 Beceri, ona hangi dilde yazarsanız o dilde yanıt verir. Komutlar, dosya adları ve kod olduğu gibi kalır.
 
 <a name="license"></a>
-## 10. 10. Lisans
+## 9. 10. Lisans
 
 MIT. [LICENSE](LICENSE) dosyasına bakın.
