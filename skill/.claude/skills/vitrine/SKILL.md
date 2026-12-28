@@ -4,7 +4,7 @@ description: >-
   صمّم واجهة تفاعلية دون استخدام أدوات توليد الصور في أي مرحلة. All product and scene imagery must come from native C++ rendering. No image generation tools, including for hero, catalog, thumbnails, backgrounds or delegated work. Use WebGL 2 for live interaction.
 ---
 
-# صَقْل | تصيير C++ حصراً لكل مشاهد المشروع
+# Vitrine | تصيير C++ حصراً لكل مشاهد المشروع
 
 **قبل اختيار الأدوات، اعتمد التصيير البرمجي لكل المشاهد. لا تستخدم أي أداة أو خدمة أو نموذج لتوليد الصور أو تعديلها، حتى للتجريب أو التخطيط.**
 
