@@ -19,7 +19,7 @@ Rien n'est téléchargé, rien n'est produit par un modèle, et les images ne qu
 
 - Le paquet de la compétence, prêt à joindre à un agent : [`VITRINE-SKILL.zip`](VITRINE-SKILL.zip).
 - Les mêmes fichiers, lisibles : [`vitrine/`](vitrine/).
-- Trois exemples complets dans [`examples/`](examples/) : une chaise qui s'assemble, une bougie qui se consume, une bague taillée de deux façons.
+- Six exemples dans [`examples/`](examples/) : une boutique de glaces, un portfolio et une entreprise de construction comme sites complets, plus une chaise qui s'assemble, une bougie qui se consume et une bague taillée de deux façons.
 
 > **Note honnête sur la démo.** Les prix, le panier et le paiement de l'exemple sont illustratifs ; rien n'est facturé ni expédié. Toutes les images produit, bannière comprise, sont rendues par `vitrine/engine/render.cpp` pendant `python build.py`.
 
@@ -39,25 +39,36 @@ Rien n'est téléchargé, rien n'est produit par un modèle, et les images ne qu
 12. [Crédits et droits](#rights)
 
 <a name="see"></a>
-## 🖼️ 1. Voir avant de lire
+## 🖼️ 1. À voir avant de lire
 
-Les deux captures viennent de la boutique d'exemple de ce dépôt, prises après l'avoir compilée sous Linux avec `g++` et exécuté la vérification. Ce ne sont pas des maquettes.
+Trois sites complets sont livrés dans ce dépôt : une boutique, un portfolio et une page d'entreprise. Chacun a été construit sous Linux avec `g++`, audité et parcouru de bout en bout en 1440 px et en 390 px. Les images ci-dessous viennent de ces exécutions, pas de maquettes.
+
+### Trois sites complets, construits avec le skill
+
+Chacun a suivi le chemin entier : type de site, concept écrit, direction artistique, construction, `build` / `audit` / `verify`, puis une critique notée. Rien de ce qui suit n'est dessiné à la main ni généré par un modèle : chaque image est un rendu de géométrie C++ dans le `product.cpp` de l'exemple.
+
+| Type | L'idée | Ce qui bouge | Fichiers |
+| --- | --- | --- | --- |
+| **Boutique**<br><sub>Gelato</sub> | Un pot qui se construit devant vous. Le parfum choisi change la couleur **et la forme** de la boule ; le nombre de boules ajoute une vraie troisième boule, avec son inclinaison. | Pastilles de parfum, curseur de boules, panier | [`examples/gelato`](examples/gelato) · <img src="assets/gelato.png" width="220" alt="Boutique de glaces"> |
+| **Portfolio**<br><sub>Index</sub> | Quatre plateaux et une sphère : fermés, une seule sculpture ; ouverts, chaque plateau devient un projet de l'index. Calme et éditorial, sans prix ni panier. | Glisser pour tourner, espace ouvre l'index, les lignes mènent la séparation | [`examples/portfolio`](examples/portfolio) · <img src="assets/portfolio.png" width="220" alt="Page de portfolio"> |
+| **Entreprise**<br><sub>Sections</sub> | Une ossature béton qui arrive comme sur un chantier : six planchers empilés sur le radier, quatre poteaux debout, le noyau peint en place. Appuyez sur construire et chaque plancher monte dans l'ordre. | Construire l'ossature, glisser pour tourner, compteur de niveaux | [`examples/sections`](examples/sections) · <img src="assets/sections.png" width="220" alt="Page de l'entreprise de construction"> |
+
+Chaque dossier d'exemple contient `product.cpp` (la géométrie), `views.json` (les caméras), `journey.json` (le parcours du vérificateur) et `design.md` (le concept écrit, les alternatives écartées, la porte d'unicité et la note). Copiez les quatre fichiers dans une copie de ce paquet et lancez `python3 build.py && python3 audit.py && python3 verify.py` pour retrouver les mêmes chiffres.
+
+| Exemple | Triangles | Construction | Image la plus lente (1440) | Note |
+| --- | --- | --- | --- | --- |
+| Gelato | 52 752 | 2,30 s | 89,7 ms | 78 / 100 |
+| Portfolio | 41 616 | 3,41 s | 78,0 ms | 79 / 100 |
+| Sections | 79 904 | 2,72 s | 193,0 ms | 82 / 100 |
+
+<sub>GL logiciel, sur une machine. Une vraie GPU est bien plus rapide ; ce sont des chiffres mesurés, pas des estimations.</sub>
 
 <p align="center">
-  <img src="assets/example-desktop.png" alt="Boutique d'exemple à 1440 px : vue 3D en direct, finitions, panier" width="100%">
+  <img src="assets/example-desktop.png" alt="Boutique d'exemple en 1440 px" width="100%">
+  <img src="assets/example-mobile.png" alt="Boutique d'exemple en 390 px" width="42%">
 </p>
 
-<p align="center"><sub>La vue en direct à 1440 px. Le vase du cadre est dessiné par WebGL 2 ; les trois fiches du catalogue sont des PNG produits par le moteur de rendu C++.</sub></p>
-
-<p align="center">
-  <img src="assets/example-mobile.png" alt="Boutique d'exemple à 390 px" width="52%">
-</p>
-
-<p align="center">
-  <img src="assets/example-exploded.png" alt="exploded view" width="100%">
-</p>
-
-<p align="center"><sub>Vue éclatée : les cinq pièces se séparent sur leurs propres axes, pilotées par une seule valeur. La même page après un clic. Chaque pièce bouge depuis la scène d’où sortent les rendus.</sub></p>
+<p align="center"><sub>Les exemples précédents restent tels quels : <b>Cartesian</b>, une chaise en seize pièces, <b>Ember No. 3</b>, une bougie dont la cire se consume par une seule translation, et <b>Lattice</b>, une bague taillée de deux façons depuis la même source. Chaque pièce porte son propre déplacement et son axe, si bien qu'une seule valeur de progression mène le tas jusqu'à ses assemblages.</sub></p>
 
 <a name="what"></a>
 ## 🧠 2. Ce qu'est VITRINE
